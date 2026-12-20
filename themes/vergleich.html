@@ -81,15 +81,16 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 .jade-hain .play svg{fill:#f6c531}
 .jade-hain[data-mode="0"] .play svg{fill:#164a41}
 .jade-kaktus .eyebrow span:last-child{background:var(--panelbg);padding:3px 6px}
+.jade-celtic{box-shadow:inset 0 0 0 1px var(--border)}.jade-celtic .active{color:var(--selText)}.jade-celtic .eq{fill:var(--selText)}
 </style>
 <main>
-<header><strong>Chroma</strong><span>03d &nbsp; / &nbsp; Theme-Studien &nbsp; · &nbsp; Purple Design System</span></header>
-<h1>Jade · Grün und Gold</h1>
-<p>02 Kaktus, 03 Farn und 04 Hain zeigen dieselbe Albumansicht wie 05 Salbei. «Vergleichen» stellt jeden neuen Entwurf neben Salbei. Chroma Bloom 01 und Parchment 07 sind ausgewählt. Die Musiktasten dienen der Ansicht.</p>
+<header><strong>Chroma</strong><span>03e &nbsp; / &nbsp; Theme-Studien &nbsp; · &nbsp; Purple Design System</span></header>
+<h1>Jade · Celtic Editorial</h1>
+<p>Jade Celtic in Hell und Dunkel. Wähle links oder rechts eine andere Variante zum Vergleich. Die Cover folgen der Farbpalette. «Einheitliches Cover» zeigt überall dasselbe Bild. Die Musiktasten dienen der Ansicht.</p>
 <div class="bar">
 <div class="group"><button id="all">Übersicht</button><button id="duo">Direktvergleich</button></div>
 <div class="group" id="modes"><button id="dark">Dunkel</button><button id="light">Hell</button></div>
-<button id="cover" aria-pressed="true">Einheitliches Cover</button><button id="star">Favoriten (0)</button><span id="count"></span>
+<button id="cover" aria-pressed="false">Einheitliches Cover</button><button id="star">Favoriten (0)</button><span id="count"></span>
 </div>
 <div id="grid"></div>
 <footer><span id="summary" aria-live="polite">Noch keine Favoriten</span><span>Die Auswahl gilt bis zum Neuladen der Seite.</span></footer>
@@ -102,7 +103,7 @@ const data=[
 ['Jade Farn','A',14,'303B25 414E32 FAF7E6 F6C531 A9B494','FAF7E6 FFFDF5 35442A F6C531 A9B494','B · Farn und Salbei auf Creme. Jasmingelb markiert die Auswahl, Safran die Aktion.'],
 ['Jade Hain','A',14,'133C32 214B3C FAF7E6 F8DE8C 9DC88D','E3EAD5 FAF7E6 164A41 164A41 F6C531','C · Tiefes Grün und warmes Papier. Ein kleiner gelber Akzent kennzeichnet die Auswahl.'],
 ['Jade Salbei','A',14,'142C1C 23452D F0FAEB A5DE85 66AB61','D6EBC9 F4FBEF 1C3921 30632F 72AD60','Kräftigeres Salbeigrün mit denselben Rundungen und derselben Schrift wie bisher.'],
-['Nebula','A',14,'090F1F 19243B F5F7FC 159BFF 7655E8','E9EEFF F9FAFF 111E40 1852C6 8062E1','MiiM · Blau und Violett teilen sich die Fläche.'],
+['Jade Celtic','A',14,null,null,'D · Originalfarben von Celtic Editorial aus Eolas. Waldgrün und Gold tauschen je nach Modus die Hauptrolle.'],
 ['Parchment','E',6,'2B2019 3A2C21 FAE8C6 EAC184 B68652','F1DFBD FBF0D8 402D20 733D24 C29355','Naturpapier und Sepiatinte mit feinen Fasern, Satzlinien und einem schmalen Buchfalz.'],
 ['Ember','A',14,'160E0B 281813 FFF7F0 FF8500 FFB347','FFF1E6 FFFAF5 391B0A C34600 FF9F30','Orange Pulse · Eine kräftige Aktion auf warmem Grund.'],
 ['Monochrome','B',6,'111111 242424 FAFAFA F5F5F5 969696','F3F3F3 FFFFFF 151515 161616 909090','Reduktion · Die Hierarchie entsteht allein aus Helligkeit und Schrift.'],
@@ -111,7 +112,8 @@ const data=[
 ['Chroma Spectrum','A',14,'111233 22254C FAF9FF 66F1CA FF6182','F5F3FF FFFFFF 1E164A 4321B0 FF586C','Acht Farbbänder ziehen sich durch das Cover. Die Farbreihe markiert den aktiven Titel.'],
 ['Jade Original','A',8,'071F1C 10342D EAFFF7 62E5B9 B3D767','E2F4EB F8FFFA 123B30 006649 91C658','Die bisherige Jade als Referenz mit kühlem Mint und Blattgrün.'],
 ['Jade Wald','E',6,'0D2013 193822 F2FAEC 92DC97 539D57','E3EEDA F7FAEF 16381D 20582C 71A450','Dichtes Tannengrün, Farn und eine ruhige Serifenschrift.'],
-['Jade Limette','B',6,'101B0A 203014 F4FFE8 B4F54A 5AB239','EDF9D7 FAFFF2 192D10 326019 9CDC31','Helles Limettengrün auf dunklem Blattgrün. Kompakte Konturen und technische Schrift.']
+['Jade Limette','B',6,'101B0A 203014 F4FFE8 B4F54A 5AB239','EDF9D7 FAFFF2 192D10 326019 9CDC31','Helles Limettengrün auf dunklem Blattgrün. Kompakte Konturen und technische Schrift.'],
+['Nebula','A',14,'090F1F 19243B F5F7FC 159BFF 7655E8','E9EEFF F9FAFF 111E40 1852C6 8062E1','MiiM · Blau und Violett teilen sich die Fläche.']
 ]
 </script>
 <script>
@@ -121,8 +123,9 @@ const hues=['#ffae16','#ff7624','#fa4034','#e72565','#ed298e','#c52fc3','#8624cc
 function petals(cx,cy,r){
  return hues.map((c,j)=>`<ellipse cx="${cx}" cy="${cy-r/2}" rx="${r*.23}" ry="${r/2}" transform="rotate(${22.5*j} ${cx} ${cy})" fill="${c}" fill-opacity=".79"/>`).join('')
 }
-let sameCover=true;function artwork(i){
+let sameCover=false;function artwork(i){
  if(sameCover)return art.replace('class="art"','class="art" style="--alt:#d8844c;--panelbg:#ffedb1;--accent:#ac4335;--ink:#47243e;--bg:#171d36"')
+ if(data[i][0]==='Jade Celtic')return art.replace('var(--alt)','var(--sky)').replace('var(--alt)','var(--leaf)').replace('var(--panelbg)','var(--alt)').replace('var(--accent)','var(--sel)').replace('var(--ink)','var(--shade)').replace('var(--bg)','var(--shade)').replace('stroke="var(--accent)"','stroke="var(--fg)"')
  if(i!==0 && i!==11)return art
  const shape=i===0?petals(90,90,84)+'<circle cx="90" cy="90" r="9" fill="#281827"/>':hues.filter((_,k)=>!(k%2)).map((c,j)=>`<path d="M-12 ${40+j*15}C80 ${40+j*15} 80 ${-15+j*15} 194 ${-15+j*15}" fill="none" stroke="${c}" stroke-width="17"/>`).join('')
  return `<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" fill="var(--panelbg)"/>${shape}</svg>`
@@ -137,7 +140,40 @@ const art=`<svg class="art" aria-hidden="true" viewBox="0 0 180 180">
 <path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="var(--accent)" stroke-width="3"/>
 </svg>`
 const mix=(a,b,v)=>'#'+a.slice(1).match(/../g).map((x,i)=>Math.round(parseInt(x,16)*(1-v)+parseInt(b.slice(1+2*i,3+2*i),16)*v).toString(16).padStart(2,'0')).join('')
+const celtic=[
+  {
+    "bg": "#101C17",
+    "panelbg": "#192822",
+    "fg": "#F1EBDD",
+    "accent": "#D7B76E",
+    "alt": "#C2A15A",
+    "ink": "#17291F",
+    "sel": "#294A38",
+    "selText": "#DEF0D8",
+    "muted": "#C5D1C5",
+    "border": "#34463B",
+    "sky": "#22352C",
+    "leaf": "#D7B76E",
+    "shade": "#14231C"
+  },
+  {
+    "bg": "#F7F2E6",
+    "panelbg": "#FFFCF5",
+    "fg": "#18382D",
+    "accent": "#0F3B2E",
+    "alt": "#C2A15A",
+    "ink": "#FFFFFF",
+    "sel": "#DAE8DA",
+    "selText": "#163C2B",
+    "muted": "#4B5E52",
+    "border": "#D9CEBA",
+    "sky": "#F0E9DA",
+    "leaf": "#337153",
+    "shade": "#0F3B2E"
+  }
+]
 function palette(i,m){
+ if(data[i][0]==="Jade Celtic")return celtic[m]
  const [bg,panelbg,fg,accent,alt]=data[i][3+m].split(' ').map(x=>'#'+x)
  if(i>=1&&i<=3){
  const ink=i===3&&m?'#FAF7E6':'#172619'
@@ -157,7 +193,7 @@ function study(i,m){
  <div class="track"><span>03</span>Am Zürichsee<span>05:06</span></div></div></article>
  <div class="note"><span>${profile} · ${[...new Set([title,body])].join(' + ')} &nbsp; / &nbsp; Radius ${r}</span><span class="swatch">${['bg','panelbg','fg','accent','alt'].map(k=>`<i style="--v:${colors[k]}" title="${colors[k]}"></i>`).join('')}</span></div>`
 }
-let view='all',mode=1,pair=[[1,1],[2,1]],stars=new Set()
+let view='duo',mode=1,pair=[[5,1],[5,0]],stars=new Set()
 function render(){
  const isPair=view==='duo'
  for(const id of ['all','duo','star'])el(id).setAttribute('aria-pressed',String(view===id))
@@ -181,7 +217,7 @@ el('grid').onchange=e=>{const id=e.target.id;pair[Number(id.slice(-1))][id.start
 el('grid').onclick=e=>{
  const {fav,compare:c,both}=e.target.dataset
  if(fav!==undefined){let i=+fav;stars.has(i)?stars.delete(i):stars.add(i);render();(el(e.target.id)||el('star')).focus()}
- if(c!==undefined)compare([+c,mode],[+c>=1&&+c<=3?4:(+c+1)%data.length,mode])
+ if(c!==undefined)compare([+c,mode],[+c>=1&&+c<=4?5:+c===5?4:(+c+1)%data.length,mode])
  if(both!==undefined)compare([+both,1],[+both,0])
 }
 render()

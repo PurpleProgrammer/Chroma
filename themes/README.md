@@ -1,10 +1,10 @@
-# Chroma · Jade 03d
+# Chroma · Jade 03e
 
 **Festgelegt aus 03c** · 01 Chroma Bloom und 07 Parchment bleiben in beiden Modi unverändert. Die ältere [Farbübersicht 03c](paletten.svg) bleibt als Referenz erhalten.
 
-![Drei Jade-Studien und Salbei zum Vergleich](jade.svg)
+![Fünf Jade-Studien zum Vergleich](jade.svg)
 
-[Interaktiver Vergleich](vergleich.html) · Nach dem Herunterladen des Repositorys die HTML-Datei öffnen. Die lokalen Schriften liegen in `assets/fonts`. Das einheitliche Albumcover erleichtert die Farbwahl. Die Musiktasten sind Anschauungsbeispiele.
+[Interaktiver Vergleich](vergleich.html) · Nach dem Herunterladen des Repositorys die HTML-Datei öffnen. Die lokalen Schriften liegen in `assets/fonts`. Die Ansicht startet mit Jade Celtic in Hell und Dunkel. Die Cover folgen dem Theme. „Einheitliches Cover“ schaltet auf ein gemeinsames Motiv in festen Farben um. Die Musiktasten sind Anschauungsbeispiele.
 
 | Studie | Ausgangspunkt | Verwendung |
 | --- | --- | --- |
@@ -12,5 +12,6 @@
 | B · 03 Farn | [Vorlage 2](https://i.pinimg.com/originals/32/c6/44/32c6448fb46f6aed8131774b4821644f.png) | Salbei, Creme, Jasmin und Safran mit dunklerer Schrift |
 | C · 04 Hain | Kombination | Grün und Creme mit kleiner gelber Auswahlmarkierung |
 | 05 Salbei | 06 aus 03c | Bisheriger Entwurf zum Vergleich |
+| D · 06 Celtic | Eolas · Celtic Editorial | Originalfarben in Hell und Dunkel, Inter und Radius 14 wie bei Jade |
 
-Die Farbstreifen zeigen die Ausgangspaletten. Für Lesbarkeit, Flächen und Dunkelmodus kommen abgeleitete Farbtöne hinzu. Die Grafik ist vereinfacht. Die HTML-Ansicht verwendet Inter für alle Jade-Studien. Die Auswahl für Jade ist offen.
+Die Farbwerte von Jade Celtic stammen direkt aus `themes/themes.json` im Eolas-Übergabepaket. Primäraktion, Text, Hintergrund, Akzent und Auswahl übernehmen die jeweiligen Originalwerte. Die Grafik zeigt vereinfachte Farbproben. Die HTML-Ansicht enthält die vollständigen Studien. Nebula ist jetzt unter 16 zu finden.
