@@ -70,15 +70,26 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 .bloom-fiesta .play{box-shadow:4px 4px #ff5273,8px 8px #6870ef}
 .bloom-fiesta .art{transform:rotate(-4deg)}
 .bloom .track.active{box-shadow:inset 5px 0 var(--alt)}
+.jade-kaktus{background:linear-gradient(112deg,var(--bg) 61%,#4D774E 90%,#9DC88D)}
+.jade-kaktus[data-mode="1"]{background:linear-gradient(112deg,#fff 0%,#ddedd5 58%,#9dc88d)}
+.jade-kaktus .play,.jade-farn .play{outline:1px solid var(--fg);outline-offset:2px}
+.jade-kaktus .active{box-shadow:inset 4px 0 #9dc88d}
+.jade-kaktus[data-mode="1"] .active{box-shadow:inset 4px 0 #164a41}
+.jade-farn .record{border-bottom:2px solid #a9b494;padding-bottom:16px}
+.jade-farn[data-mode="1"] .active{box-shadow:inset 4px 0 #587042}
+.jade-hain .active{box-shadow:inset 5px 0 #f6c531}
+.jade-hain .play svg{fill:#f6c531}
+.jade-hain[data-mode="0"] .play svg{fill:#164a41}
+.jade-kaktus .eyebrow span:last-child{background:var(--panelbg);padding:3px 6px}
 </style>
 <main>
-<header><strong>Chroma</strong><span>03c &nbsp; / &nbsp; Theme-Studien &nbsp; · &nbsp; Purple Design System</span></header>
-<h1>Chroma in Farbe</h1>
-<p>Vergleiche die ersten zehn Studien mit ihren bisherigen Fassungen. Für Parchment lohnt sich der helle Modus. «Einheitliches Cover» zeigt, wie die Gestaltung mit einem fremden Album wirkt. Die Musiktasten sind Anschauungsbeispiele.</p>
+<header><strong>Chroma</strong><span>03d &nbsp; / &nbsp; Theme-Studien &nbsp; · &nbsp; Purple Design System</span></header>
+<h1>Jade · Grün und Gold</h1>
+<p>02 Kaktus, 03 Farn und 04 Hain zeigen dieselbe Albumansicht wie 05 Salbei. «Vergleichen» stellt jeden neuen Entwurf neben Salbei. Chroma Bloom 01 und Parchment 07 sind ausgewählt. Die Musiktasten dienen der Ansicht.</p>
 <div class="bar">
 <div class="group"><button id="all">Übersicht</button><button id="duo">Direktvergleich</button></div>
 <div class="group" id="modes"><button id="dark">Dunkel</button><button id="light">Hell</button></div>
-<button id="cover" aria-pressed="false">Einheitliches Cover</button><button id="star">Favoriten (0)</button><span id="count"></span>
+<button id="cover" aria-pressed="true">Einheitliches Cover</button><button id="star">Favoriten (0)</button><span id="count"></span>
 </div>
 <div id="grid"></div>
 <footer><span id="summary" aria-live="polite">Noch keine Favoriten</span><span>Die Auswahl gilt bis zum Neuladen der Seite.</span></footer>
@@ -87,16 +98,12 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 const data=[
 // Name, Schrift, Radius, Hintergrund / Fläche / Text / Aktion / Zweitfarbe je Modus
 ['Chroma Bloom','E',8,'201226 352040 FFF6EB FF9A75 FEC552','FFF4DA FFFBF3 271528 8A164F FBBE32','Die Blüte aus dem Banner als Plattenmotiv. Apricot oder Beerenrot kennzeichnet die Aktion.'],
-['Bloom Flora','E',14,'38132F 522041 FFF0DA FFBC45 F44A84','FFE2BA FFF7DF 491329 A71649 FF8C30','Überlappende Blüten in Koralle, Magenta und Sonnengelb auf Pflaume oder Apricot.'],
-['Bloom Prisma','E',8,'151547 27265B F6F4FF 52F2D0 937BFF','E6E1FF F9F6FF 28174C 48229B 00BAB6','Ein aufgefächerter Farbkreis auf Indigo oder Flieder. Die Blätter liegen wie farbiges Glas übereinander.'],
-['Bloom Fiesta','E',6,'301445 482061 FFF4DA FFDE46 FF5495','FFEE8F FFFBE1 2D1240 72104E FF594B','Grafische Blütenstempel auf Zitronengelb oder Aubergine mit versetztem Farbdruck.'],
-['Salbei bisher','A',14,'1C261D 2E3C30 EDF6E8 BDD7A6 819E77','E8EDE1 F7F9F2 2D3B2A 43613B 96AB80','Gedämpftes Salbeigrün. Weiche Formen und wenig Helligkeitswechsel zwischen den Flächen.'],
+['Jade Kaktus','A',14,'164A41 10382F FFFFFF F1B24A 9DC88D','DDEDD5 FFFFFF 164A41 F1B24A 4D774E','A · Kaktusgrün mit einem Verlauf am Rand. Sonnengelb hebt die Wiedergabe hervor.'],
+['Jade Farn','A',14,'303B25 414E32 FAF7E6 F6C531 A9B494','FAF7E6 FFFDF5 35442A F6C531 A9B494','B · Farn und Salbei auf Creme. Jasmingelb markiert die Auswahl, Safran die Aktion.'],
+['Jade Hain','A',14,'133C32 214B3C FAF7E6 F8DE8C 9DC88D','E3EAD5 FAF7E6 164A41 164A41 F6C531','C · Tiefes Grün und warmes Papier. Ein kleiner gelber Akzent kennzeichnet die Auswahl.'],
 ['Jade Salbei','A',14,'142C1C 23452D F0FAEB A5DE85 66AB61','D6EBC9 F4FBEF 1C3921 30632F 72AD60','Kräftigeres Salbeigrün mit denselben Rundungen und derselben Schrift wie bisher.'],
-['Parchment','E',6,'2B2019 3A2C21 FAE8C6 EAC184 B68652','F1DFBD FBF0D8 402D20 733D24 C29355','Naturpapier und Sepiatinte mit feinen Fasern, Satzlinien und einem schmalen Buchfalz.'],
-['Parchment Leinen','E',6,'544132 69533F FFF5DE FFDC9C C59B6B','F9EFD9 FFF9EC 402D20 733D24 C29355','Helles Leinenbeige mit einem warmen, hellbraunen Nachtmodus.'],
-['Parchment Sand','E',6,'60432C 725034 FFF8E8 FFE0AD D3A368','EBD1A6 F6E4C7 402D20 733D24 B7854C','Goldbeiger Sand und karamellfarbenes Papier mit dunkler Sepiatinte im hellen Modus.'],
-['Parchment Kraft','E',6,'583B2C 704C38 FFF4DF FFD5AB DB9C69','DAB591 EFD3B1 392113 652E1D 94613A','Helles Kraftpapier mit einem rötlich braunen Unterton. Die Rückseite erinnert an einen Ledereinband.'],
 ['Nebula','A',14,'090F1F 19243B F5F7FC 159BFF 7655E8','E9EEFF F9FAFF 111E40 1852C6 8062E1','MiiM · Blau und Violett teilen sich die Fläche.'],
+['Parchment','E',6,'2B2019 3A2C21 FAE8C6 EAC184 B68652','F1DFBD FBF0D8 402D20 733D24 C29355','Naturpapier und Sepiatinte mit feinen Fasern, Satzlinien und einem schmalen Buchfalz.'],
 ['Ember','A',14,'160E0B 281813 FFF7F0 FF8500 FFB347','FFF1E6 FFFAF5 391B0A C34600 FF9F30','Orange Pulse · Eine kräftige Aktion auf warmem Grund.'],
 ['Monochrome','B',6,'111111 242424 FAFAFA F5F5F5 969696','F3F3F3 FFFFFF 151515 161616 909090','Reduktion · Die Hierarchie entsteht allein aus Helligkeit und Schrift.'],
 ['Champagne','E',8,'090A0B 17191B F4F2EE D6B47A A58C65','F2EFE7 FFFDF8 28251E 76511A C1A06E','Minimalist Hi-Fi · Zurückhaltendes Gold und neutrale Flächen.'],
@@ -114,10 +121,10 @@ const hues=['#ffae16','#ff7624','#fa4034','#e72565','#ed298e','#c52fc3','#8624cc
 function petals(cx,cy,r){
  return hues.map((c,j)=>`<ellipse cx="${cx}" cy="${cy-r/2}" rx="${r*.23}" ry="${r/2}" transform="rotate(${22.5*j} ${cx} ${cy})" fill="${c}" fill-opacity=".79"/>`).join('')
 }
-let sameCover=false;function artwork(i){
+let sameCover=true;function artwork(i){
  if(sameCover)return art.replace('class="art"','class="art" style="--alt:#d8844c;--panelbg:#ffedb1;--accent:#ac4335;--ink:#47243e;--bg:#171d36"')
- if(i>3 && i!==15)return art
- const shape=i<4?petals(90,90,84)+'<circle cx="90" cy="90" r="9" fill="#281827"/>':hues.filter((_,k)=>!(k%2)).map((c,j)=>`<path d="M-12 ${40+j*15}C80 ${40+j*15} 80 ${-15+j*15} 194 ${-15+j*15}" fill="none" stroke="${c}" stroke-width="17"/>`).join('')
+ if(i!==0 && i!==11)return art
+ const shape=i===0?petals(90,90,84)+'<circle cx="90" cy="90" r="9" fill="#281827"/>':hues.filter((_,k)=>!(k%2)).map((c,j)=>`<path d="M-12 ${40+j*15}C80 ${40+j*15} 80 ${-15+j*15} 194 ${-15+j*15}" fill="none" stroke="${c}" stroke-width="17"/>`).join('')
  return `<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" fill="var(--panelbg)"/>${shape}</svg>`
 }
 const art=`<svg class="art" aria-hidden="true" viewBox="0 0 180 180">
@@ -132,26 +139,25 @@ const art=`<svg class="art" aria-hidden="true" viewBox="0 0 180 180">
 const mix=(a,b,v)=>'#'+a.slice(1).match(/../g).map((x,i)=>Math.round(parseInt(x,16)*(1-v)+parseInt(b.slice(1+2*i,3+2*i),16)*v).toString(16).padStart(2,'0')).join('')
 function palette(i,m){
  const [bg,panelbg,fg,accent,alt]=data[i][3+m].split(' ').map(x=>'#'+x)
+ if(i>=1&&i<=3){
+ const ink=i===3&&m?'#FAF7E6':'#172619'
+ const sel=[null,['#31614B','#BBDCAB'],['#586C40','#F8DE8C'],['#315D47','#D0DFBC']][i][m]
+ return {bg,panelbg,fg,accent,alt,ink,sel,muted:mix(bg,fg,.83)}
+ }
  return {bg,panelbg,fg,accent,alt,ink:m?'#ffffff':'#090910',sel:mix(panelbg,accent,.17),muted:mix(bg,fg,.78)}
-}
-function decoration(i){
- if(i===1)return petals(54,58,68)+petals(199,-8,85)+petals(350,62,87)+petals(492,4,62)
- if(i===2)return hues.map((c,j)=>`<ellipse transform="rotate(${-79+j*10.5} 250 67)" cx="250" cy="-56" rx="20" ry="136" fill="${c}" opacity=".84"/>`).join('')
- if(i===3)return hues.slice(0,10).map((c,j)=>`<g transform="translate(${j*55+5} ${j%2?14:41})">${Array.from({length:7},(_,k)=>`<ellipse rx="9" ry="20" cy="-16" fill="${c}" transform="rotate(${k*360/7})"/>`).join('')}<circle r="9" fill="${hues[(j+8)%16]}"/></g>`).join('')
- return ''
 }
 function study(i,m){
  const [name,profile,r]=data[i], colors=palette(i,m), [title,body]=profiles[profile]
  const style=Object.entries(colors).map(([k,v])=>'--'+k+':'+v).join(';')
- return `<article class="${(name.startsWith('Parchment')?'parchment ':i>0&&i<4?'bloom ':'')+name.toLowerCase().replaceAll(' ','-')}" style="${style};--body:'${body}',sans-serif;--title:'${title}',serif;--r:${r}px;--panel:${r===6?10:r+4}px">
- <div class="eyebrow"><span>MiiM &nbsp; / &nbsp; ALBEN</span>${i<4?`<svg aria-hidden="true" width="36" height="36" viewBox="0 0 80 80">${petals(40,40,39)}</svg>`:''}<span>FLAC &nbsp; 24 BIT</span></div>
+ return `<article data-mode="${m}" class="${(name.startsWith('Parchment')?'parchment ':'')+name.toLowerCase().replaceAll(' ','-')}" style="${style};--mode:${m};--body:'${body}',sans-serif;--title:'${title}',serif;--r:${r}px;--panel:${r===6?10:r+4}px">
+ <div class="eyebrow"><span>MiiM &nbsp; / &nbsp; ALBEN</span>${i===0?`<svg aria-hidden="true" width="36" height="36" viewBox="0 0 80 80">${petals(40,40,39)}</svg>`:''}<span>FLAC &nbsp; 24 BIT</span></div>
  <div class="record">${artwork(i)}<div><h2>Nachtzug</h2><div class="artist">Elin Roth · 2026 · 3 Titel</div><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0L12 6L2 12Z"/></svg>Abspielen</span></div></div>
- ${decoration(i)?`<svg aria-hidden="true" class="bloom-strip" viewBox="0 0 500 56" preserveAspectRatio="none">${decoration(i)}</svg>`:''}<div class="tracks"><div class="track"><span>01</span>Letztes Licht<span>04:12</span></div>
+ <div class="tracks"><div class="track"><span>01</span>Letztes Licht<span>04:12</span></div>
  <div class="track active"><svg aria-label="Ausgewählt" class="eq" viewBox="0 0 20 16"><path d="M1 5H4V12H1ZM6 0H9V16H6ZM11 3H14V14H11ZM16 6H19V11H16Z"/></svg>Über den Pass<span>03:48</span></div>
  <div class="track"><span>03</span>Am Zürichsee<span>05:06</span></div></div></article>
  <div class="note"><span>${profile} · ${[...new Set([title,body])].join(' + ')} &nbsp; / &nbsp; Radius ${r}</span><span class="swatch">${['bg','panelbg','fg','accent','alt'].map(k=>`<i style="--v:${colors[k]}" title="${colors[k]}"></i>`).join('')}</span></div>`
 }
-let view='all',mode=1,pair=[[0,1],[1,1]],stars=new Set()
+let view='all',mode=1,pair=[[1,1],[2,1]],stars=new Set()
 function render(){
  const isPair=view==='duo'
  for(const id of ['all','duo','star'])el(id).setAttribute('aria-pressed',String(view===id))
@@ -163,7 +169,7 @@ function render(){
  el('count').textContent=isPair?'Beide Seiten sind frei wählbar.':list.length+' von '+data.length+' Entwürfen'
  el('grid').innerHTML=list.map(([i,m],j)=>{
  const side=j?'rechts':'links'
- const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Modus ${side}" id="mode${j}"><option value="0">Dunkel</option><option value="1" ${m?'selected':''}>Hell</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}</strong><button data-compare="${i}">Vergleichen</button></div>`
+ const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Modus ${side}" id="mode${j}"><option value="0">Dunkel</option><option value="1" ${m?'selected':''}>Hell</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}${i===0||i===6?' ✓':''}</strong><button data-compare="${i}">Vergleichen</button></div>`
  return `<section>${top}${study(i,m)}<p class="desc">${data[i][5]}</p><div class="actions"><button id="fav${j}" aria-pressed="${stars.has(i)}" data-fav="${i}">${stars.has(i)?'★ Favorit':'☆ Vormerken'}</button>${isPair?'':'<button data-both="'+i+'">Hell und Dunkel</button>'}</div></section>`
  }).join('')||'<p>Wähle in der Übersicht «Vormerken», um deine Favoriten hier zu sammeln.</p>'
 }
@@ -175,7 +181,7 @@ el('grid').onchange=e=>{const id=e.target.id;pair[Number(id.slice(-1))][id.start
 el('grid').onclick=e=>{
  const {fav,compare:c,both}=e.target.dataset
  if(fav!==undefined){let i=+fav;stars.has(i)?stars.delete(i):stars.add(i);render();(el(e.target.id)||el('star')).focus()}
- if(c!==undefined)compare([+c,mode],[+c>0&&+c<4?0:+c===5?4:+c>6&&+c<10?6:(+c+1)%data.length,mode])
+ if(c!==undefined)compare([+c,mode],[+c>=1&&+c<=3?4:(+c+1)%data.length,mode])
  if(both!==undefined)compare([+both,1],[+both,0])
 }
 render()

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="940" font-family="DejaVu Sans" font-size="22" fill="#201f26"><rect width="1250" height="940" fill="#faf8ef"/><defs><linearGradient id="d"><stop offset="0.5" stop-color="#164a41"/><stop offset="1" stop-color="#4d774e"/></linearGradient><linearGradient id="l"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#9dc88d"/></linearGradient></defs><text x="30" y="54" font-weight="bold">Chroma / Jade</text><text x="275" y="54">Hell</text><text x="760" y="54">Dunkel</text><g transform="translate(30 138)"><text font-size="17" fill="#586157">A   /   02</text><text y="42" font-size="28" font-weight="bold">Kaktus</text><rect x="0" y="67" width="37" height="30" fill="#164A41" stroke="#222" stroke-opacity=".09"/><rect x="37" y="67" width="37" height="30" fill="#4D774E" stroke="#222" stroke-opacity=".09"/><rect x="74" y="67" width="37" height="30" fill="#9DC88D" stroke="#222" stroke-opacity=".09"/><rect x="111" y="67" width="37" height="30" fill="#F1B24A" stroke="#222" stroke-opacity=".09"/><rect x="148" y="67" width="37" height="30" fill="#FFFFFF" stroke="#222" stroke-opacity=".09"/></g><g transform="translate(275 86)" fill="#164A41"><rect width="464" height="194" rx="18" fill="url(#l)" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#F1B24A"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#172619" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#BBDCAB"/><rect x="19" y="138" width="6" height="41" fill="#164a41"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g><g transform="translate(760 86)" fill="#FFFFFF"><rect width="464" height="194" rx="18" fill="url(#d)" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#F1B24A"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#172619" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#31614B"/><rect x="19" y="138" width="6" height="41" fill="#9dc88d"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g><g transform="translate(30 350)"><text font-size="17" fill="#586157">B   /   03</text><text y="42" font-size="28" font-weight="bold">Farn</text><rect x="0" y="67" width="37" height="30" fill="#587042" stroke="#222" stroke-opacity=".09"/><rect x="37" y="67" width="37" height="30" fill="#A9B494" stroke="#222" stroke-opacity=".09"/><rect x="74" y="67" width="37" height="30" fill="#FAF7E6" stroke="#222" stroke-opacity=".09"/><rect x="111" y="67" width="37" height="30" fill="#F8DE8C" stroke="#222" stroke-opacity=".09"/><rect x="148" y="67" width="37" height="30" fill="#F6C531" stroke="#222" stroke-opacity=".09"/></g><g transform="translate(275 298)" fill="#35442A"><rect width="464" height="194" rx="18" fill="#FAF7E6" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#F6C531"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#172619" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#F8DE8C"/><rect x="19" y="138" width="6" height="41" fill="#587042"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g><g transform="translate(760 298)" fill="#FAF7E6"><rect width="464" height="194" rx="18" fill="#303B25" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#F6C531"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#172619" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#586C40"/><rect x="19" y="138" width="6" height="41" fill="#F6C531"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g><g transform="translate(30 562)"><text font-size="17" fill="#586157">C   /   04</text><text y="42" font-size="28" font-weight="bold">Hain</text><rect x="0" y="67" width="37" height="30" fill="#164A41" stroke="#222" stroke-opacity=".09"/><rect x="37" y="67" width="37" height="30" fill="#315D47" stroke="#222" stroke-opacity=".09"/><rect x="74" y="67" width="37" height="30" fill="#9DC88D" stroke="#222" stroke-opacity=".09"/><rect x="111" y="67" width="37" height="30" fill="#FAF7E6" stroke="#222" stroke-opacity=".09"/><rect x="148" y="67" width="37" height="30" fill="#F8DE8C" stroke="#222" stroke-opacity=".09"/></g><g transform="translate(275 510)" fill="#164A41"><rect width="464" height="194" rx="18" fill="#E3EAD5" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#164A41"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#FAF7E6" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#D0DFBC"/><rect x="19" y="138" width="6" height="41" fill="#f6c531"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g><g transform="translate(760 510)" fill="#FAF7E6"><rect width="464" height="194" rx="18" fill="#133C32" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#F8DE8C"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#172619" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#315D47"/><rect x="19" y="138" width="6" height="41" fill="#f6c531"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g><g transform="translate(30 774)"><text font-size="17" fill="#586157">Bisher   /   05</text><text y="42" font-size="28" font-weight="bold">Salbei</text><rect x="0" y="67" width="37" height="30" fill="#142C1C" stroke="#222" stroke-opacity=".09"/><rect x="37" y="67" width="37" height="30" fill="#23452D" stroke="#222" stroke-opacity=".09"/><rect x="74" y="67" width="37" height="30" fill="#A5DE85" stroke="#222" stroke-opacity=".09"/><rect x="111" y="67" width="37" height="30" fill="#D6EBC9" stroke="#222" stroke-opacity=".09"/><rect x="148" y="67" width="37" height="30" fill="#30632F" stroke="#222" stroke-opacity=".09"/></g><g transform="translate(275 722)" fill="#1C3921"><rect width="464" height="194" rx="18" fill="#D6EBC9" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#30632F"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#d3e1ce"/><rect x="19" y="138" width="6" height="41" fill="#30632F"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g><g transform="translate(760 722)" fill="#F0FAEB"><rect width="464" height="194" rx="18" fill="#142C1C" stroke="#888" stroke-opacity=".2"/><svg x="19" y="16" width="106" height="106" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="#d8844c"/>
+<circle cx="112" cy="57" r="36" fill="#ffedb1"/>
+<path fill="#ac4335" d="M0 83L37 33L65 67L76 57L125 97L156 69L180 87V180H0Z"/>
+<path fill="#47243e" d="M0 113L28 85L51 94L85 69L135 113L180 84V180H0Z"/>
+<path fill="#d8844c" d="M0 123Q58 108 95 129T180 121V180H0Z"/>
+<path fill="#171d36" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
+<path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="#ac4335" stroke-width="3"/>
+</svg><text x="146" y="50" font-weight="bold" font-size="31">Nachtzug</text><text x="147" y="74" font-size="17">Elin Roth · 2026</text><rect x="146" y="86" rx="13" width="149" height="37" fill="#A5DE85"/><text x="220" y="111" font-size="17" text-anchor="middle" fill="#090910" font-weight="bold">▶ Abspielen</text><rect x="19" y="138" width="425" height="41" rx="7" fill="#395f3c"/><rect x="19" y="138" width="6" height="41" fill="#A5DE85"/><text x="41" y="165" font-size="18">02   Über den Pass</text><text x="375" y="165" font-size="17">03:48</text></g></svg>
