@@ -55,3 +55,11 @@ Ein Profil je Theme, identisch in Hell und Dunkel. Kreise bleiben für runde Mot
 2. Geräteprofil bestimmen. App-Vorgaben und Theme laden, dann persönliche Dichte, Modus und Bedienhilfen anwenden. Mindestgrössen zuletzt prüfen. Farben, Form und Titelstil dürfen sich mit dem Theme ändern. Dichte, Eingabeart und Schriftvergrösserung bleiben unabhängig.
 3. Theme und Modus getrennt speichern. Bei Systemmodus auf Änderungen reagieren. Beim Wechsel alle Werte gemeinsam aktualisieren und Fokus, Scrollposition, Eingaben und Auswahl bewahren.
 4. Vor Freigabe mit langen deutschen Beschriftungen, 200 % Schrift, Tastatur, Touch, TV, reduzierter Bewegung und beiden Helligkeitsmodi testen. Die Vorschau nutzt eine neutrale Beispielpalette. Verbindliche Farbwerte folgen erst in Schritt 3.
+
+## Persönliche Darstellung · freigegeben
+
+Themes dürfen eigene Formen und Schriftvorgaben mitbringen. Nutzer können Schriftprofil, Form und Dichte unabhängig wählen. Jede Option bietet „Vom Theme übernehmen“. Nur explizite Abweichungen speichern und beim Themewechsel behalten. Beim Zurücksetzen einer einzelnen Option bleibt die übrige Auswahl erhalten. Priorität von niedrig nach hoch ist Systemstandard, App-Vorgabe, Theme, persönliche Auswahl, Anforderungen an die Bedienbarkeit.
+
+Die aktuelle Sans-Schrift ist ein vorläufiger Vergleichswert. Die Entscheidung über die Standardschrift steht aus. Die sechs Kandidaten sind Inter, IBM Plex Sans, Manrope, Space Grotesk mit IBM Plex Sans, Fraunces mit DM Sans und Space Grotesk durchgehend.
+
+[Gestaltungsprinzipien und Prüffragen für Claude](gestaltungsprinzipien.md)
