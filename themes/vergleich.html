@@ -1,5 +1,5 @@
 <!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Farbstudien</title>
+<title>Chroma 1.0 · Sechs Themes</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -22,8 +22,7 @@ section{border-top:1px solid #b4aaa1;min-width:0;container-type:inline-size}
 article{background:var(--bg);color:var(--fg);font-family:var(--body);padding:clamp(12px,4cqw,28px);border-radius:var(--panel);font-size:15px;position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 0 0 1px #8882}
 article:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .nebula:before{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--alt) 23%,transparent),transparent 55%)}
-.copper:before{background:repeating-linear-gradient(0deg,#7771 0 1px,transparent 1px 4px)}
-.parchment .record,.champagne .record{border-bottom:3px double var(--alt);padding-bottom:18px}
+.parchment .record{border-bottom:3px double var(--alt);padding-bottom:18px}
 
 .eyebrow,.track,.record,.note{display:flex;align-items:center;gap:12px}
 .eyebrow{justify-content:space-between;font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:18px}
@@ -49,44 +48,20 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 
 .parchment{background-image:linear-gradient(90deg,#491c001f,transparent 3%,transparent 96%,#69330018),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM5OTYwMmUiIHN0cm9rZS1vcGFjaXR5PSIuMjIiIHN0cm9rZS13aWR0aD0iLjYiIGQ9Ik0zMyAzN2wxIDAuM004NSAxOGwxIDAuM00yMyAxNmwxIDAuMU0yNyA5NWwxIC0wLjlNMTYgODdsNCAxLjBNMzUgMThsMSAwLjdNMzMgNTdsMiAwLjlNMzIgNDVsMSAtMC4wTTk2IDcwbDQgMS4wTTg1IDQ2bDIgMC4zTTgzIDE1bDEgMC42TTgxIDMzbDIgMC4xTTk1IDE3bDIgMC40TTU2IDY4bDEgLTAuNE0yMiA2NmwxIC0wLjVNNTggMzNsNCAtMC40TTE2IDczbDIgMC4xTTcyIDMwbDEgMC40TTE2IDlsMiAwLjNNNTkgNDlsMSAwLjRNNSAyOGwxIC0wLjBNODkgNTZsMSAtMC43TTUyIDk0bDEgMC44TTQ0IDI1bDEgMC4wTTg0IDE3bDQgLTAuNU02MyAyN2w0IC0wLjlNODkgNzVsMSAtMC4zTTkzIDcybDEgLTAuNk0yNCAyMWw0IC0wLjhNMjggMjFsMSAtMC4xTTc2IDcxbDQgMC40TTU2IDQzbDEgMC4xTTE2IDM5bDEgLTAuMk0zNCA3Mmw0IDAuNE02MCA2NmwxIDAuN000IDBsMSAtMC4zTTYzIDcxbDQgMC4wTTYwIDI4bDEgLTAuNE00IDQ4bDQgMC40TTIwIDk0bDEgLTAuNU04NyAyN2wxIC0wLjJNMzAgNDVsMSAwLjJNNTQgMjZsMSAtMC4xTTQwIDUwbDIgLTAuOE05NyA1bDQgMC44TTgzIDk5bDEgLTAuNk02MSA3MGwyIC0wLjNNMzcgNjdsMiAwLjlNMTggNmwxIC0wLjNNMjAgMjdsMSAtMC40TTQ5IDM3bDEgLTAuM00xMiA0NmwyIC0wLjFNNzQgNTVsMSAtMC4zTTM3IDE2bDEgLTAuNE02OSA5NGwxIDAuOE0zMSA4N2wxIC0wLjhNNDcgOWwxIC0wLjVNMjcgNmwxIDAuM00zMCA2NmwyIC0wLjZNNTAgNzlsMSAwLjdNNiAxNGw0IC0wLjdNNjggOTdsMSAwLjFNMzggMTlsNCAtMC40TTExIDQ3bDEgMC45TTIxIDkzbDEgLTAuOE05MSAzNGwxIDEuME04MCA1NGwxIDAuMk04NiA5MWwxIDAuOE01IDE0bDEgLTAuNE00OSA2MGwyIC0wLjVNMTkgNTdsMSAtMS4wTTMgNjhsMSAtMC40TTI4IDMxbDEgLTAuMk05NyA2MWwyIC0wLjVNNTkgNzRsNCAtMC4xTTk4IDQ4bDIgMC43TTMgNzNsMSAtMC4wTTY0IDIybDEgLTAuOE03NSAxN2wxIC0wLjhNNjMgNzNsNCAwLjRNNyAyN2wyIC0wLjlNNjggMmwxIC0wLjRNNzkgMTlsMSAwLjVNNTQgOTZsMSAtMC41TTIgNzdsMSAtMC41TTY3IDY0bDEgMC4xTTk3IDQzbDEgMC4yTTY3IDg5bDIgLTAuNU02NSA5NGwxIC0wLjhNMTggNTlsMSAwLjdNODcgNDRsMSAwLjNNNzUgMTFsMSAwLjRNMTYgOTJsMSAwLjJNNyA2OWwxIDAuMk02NSAzbDIgMC44TTQ4IDczbDQgLTAuME03MyA2NWwyIC0wLjlNNTYgNjdsMSAtMC4zTTg2IDE1bDEgMC40TTQ4IDc0bDEgMC41TTUzIDM4bDEgMS4wTTU3IDQ5bDIgLTAuME05NSA3bDEgLTAuNU0wIDE4bDQgLTAuNE0zOCA2N2wxIC0wLjFNNzEgMzdsMSAtMC42TTExIDk1bDEgMC4zTTggNzBsMiAwLjNNNDAgMjBsMSAtMC43TTIzIDZsMSAtMC41TTcyIDIybDIgMC40TTYyIDY1bDEgLTAuOE00NCA3OWwxIDAuME02NiA5OWwxIC0wLjhNOTkgNTRsMSAtMC4yTTMxIDMzbDEgMC42TTkxIDcwbDIgMC44TTM1IDk1bDEgLTAuOE04MyAxMGwxIC0wLjlNMTUgOTZsMSAtMC43TTI4IDc5bDEgLTAuOE02MyA1Nmw0IC0wLjhNOTAgNzNsNCAtMC4yTTkwIDYxbDEgLTAuME00NiAxNWwxIDAuNE02MiAxMWwxIDAuNU0zNCA1N2wxIC0wLjJNMTcgOTBsMSAwLjNNMTcgMzFsMSAtMC43TTU1IDJsMSAtMC4zTTk2IDQ0bDEgLTAuOE05NCAyMGw0IC0wLjdNNTQgN2w0IC0wLjFNMTUgNjJsMiAwLjFNMTkgNzlsMiAwLjZNNTAgNTBsMSAwLjhNNTEgMzZsMSAwLjFNNTEgMjFsNCAwLjVNNiA1OWwyIC0wLjhNOTYgNjVsMiAwLjVNOTkgNzFsMSAwLjFNMjQgM2wxIDAuOU01IDYzbDEgMC44TTUgOTlsMSAtMC42TTU4IDUxbDQgLTAuN005OCAyNmwyIDAuNU01MCA3bDIgLTAuMk04NCA5NGwxIDAuMU01NCAyNmwxIC0wLjlNMiA1N2w0IDAuNE03OCA1MGwyIDAuOE02NCAxNmwyIC0wLjhNNjIgNzVsMiAtMC44TTY4IDY1bDQgLTEuME05MCA2MmwxIC0wLjVNMTQgM2wyIDAuNE03MSAyNmwyIC0wLjBNNTMgNWwxIC0wLjRNNjMgNjdsMSAtMC43TTkyIDJsMSAwLjFNMzcgMjFsMiAwLjlNODUgNjNsMSAwLjJNMzEgOGwyIDAuNk04IDkybDQgLTAuOU02NyA4OWwxIC0wLjZNNyA5M2wxIC0wLjJNMjYgOTJsMiAwLjRNNDIgMThsMiAwLjNNODEgOThsMSAwLjhNMzAgNzRsNCAwLjlNODkgOTFsNCAwLjRNNjQgOTJsMiAwLjBNMjEgNTFsNCAtMC4yTTk5IDM5bDEgLTAuMU05NiAwbDEgMC41TTU4IDMwbDEgLTAuNU05MiA5OGwyIDAuOU03MSAzNWw0IDAuMU05MCA3N2wxIDAuM003NCAxNmwyIC0wLjNNNTYgMmwyIC0wLjVNMTcgNGwxIC0wLjFNOSA5bDEgMC45TTEwIDc5bDEgMC41TTYyIDczbDIgMC4yTTAgNTlsNCAwLjRNNzkgNDNsNCAwLjVNNDQgMTBsMiAwLjVNMTAgNzZsMSAwLjlNMTkgMTVsNCAtMC43TTQ5IDc0bDEgMC40TTM2IDk1bDIgMC42TTYzIDI0bDEgMC4yTTQ5IDM4bDEgLTAuOE01NyAyNWwyIC0xLjBNNiA1NGw0IC0wLjlNNzggMzlsMSAwLjNNNzcgNzhsMSAtMS4wTTYwIDJsMSAwLjFNNCAzN2wyIC0xLjBNNTQgMTdsMiAtMC45TTE5IDIxbDEgMC41TTg2IDQ5bDEgLTAuNE05MiA2NWwyIC0wLjZNMTIgNDBsMSAtMC45TTI4IDM2bDEgMC42TTc2IDUxbDQgMC4zTTEgMWwxIDAuNU0zMyA4bDQgMC41TTMwIDE3bDEgLTAuMk01MCA1NmwxIC0wLjRNMzIgOGwyIC0wLjRNMjkgNTVsMSAtMC4wTTMxIDEzbDEgLTAuNk00MiAyN2wxIDAuNE04MyA0NGwyIC0wLjVNNzUgNjVsMSAtMC44TTg3IDQxbDIgLTAuMU01MyA0OWwyIC0wLjhNNzIgNTJsNCAtMC42TTM3IDg4bDIgLTAuME04IDY4bDEgMC44TTggNDVsNCAtMS4wTTQyIDQ1bDIgMC4yTTUzIDk1bDQgLTAuMk0yMCAxM2wxIDAuOU05MiA1MGw0IC0wLjhNOTEgMjZsMSAwLjNNODAgNTBsMiAtMC4wTTY2IDI2bDIgMC4xTTM0IDU3bDIgLTEuME0yNCAzNmwyIDAuN00yMyA0N2wxIDAuNE05OCAzM2wxIC0wLjlNMTEgOTdsMSAwLjlNOTYgODNsMSAwLjhNNzUgNDZsMSAtMC4wTTIyIDczbDIgLTAuMU00NCA1M2wxIC0xLjBNMzMgMjJsMSAwLjZNMSAybDEgLTAuMk0yMiAyNmwyIDAuNU0yMyA5MGwxIC0wLjhNNTUgNjdsMSAtMC44TTc0IDc4bDIgMC43TTYgNTdsMSAtMC45TTgwIDcybDEgLTAuNU0xNCA2MWw0IC0wLjlNNCAzN2wyIC0wLjdNNjMgOThsMSAwLjJNNTkgNjdsMiAwLjVNMzQgNDhsMSAtMC40TTgwIDcwbDEgLTAuOE0yNiA1NGw0IDAuN005NyAzN2wxIC0wLjFNMjYgNDlsNCAwLjNNNiA5N2wyIC0wLjJNNzIgMWwxIC0wLjRNMzkgOWw0IC0wLjJNNzAgNmwxIDAuNU04NSA4N2wxIC0wLjlNNTYgMmwxIC0wLjFNMjYgMGwxIC0wLjhNMjMgNGw0IC0wLjdNMzggNGw0IDAuNE04OCA1NmwxIC0wLjRNMjkgNGwxIC0wLjBNODEgNjFsNCAtMC42TTIzIDEzbDEgMC4zTTQzIDY5bDQgLTAuOU0zNCAyMGwxIC0wLjRNODEgNzlsMiAtMC4zTTI2IDM2bDQgLTAuNU00MSA5bDIgLTAuNk01IDE2bDQgLTAuNk04NSA3OWwyIDAuOU02MCA4NmwxIC0wLjlNNyA3OWwxIDAuNE02MCAxMmwyIDAuM005MCA3OGwxIC0wLjVNNzUgM2w0IC0wLjdNNjYgMzdsMSAtMC40TTMyIDQ0bDIgLTAuMU01MSAyMWwxIC0wLjlNOTkgNTlsMSAxLjBNNTQgMTlsNCAtMC43TTQxIDE4bDEgMC42TTg4IDcxbDQgMC40TTU3IDQzbDQgMC4xTTAgMjZsMSAwLjJNOTUgNTNsNCAtMC40TTE5IDMybDQgMC43TTYgNzRsMiAwLjRNNDEgMjBsMSAtMC45TTc4IDkybDIgMC40TTg2IDE2bDIgLTAuN003MyAzM2wxIDAuNE02NyA2NWwxIC0wLjlNMjggODdsMiAxLjBNOTIgMzBsMiAtMC40TTY3IDM3bDEgMC4zTTcgNTJsMSAwLjBNODUgNDVsMSAwLjNNNTcgMzBsMSAwLjdNNDIgODlsMSAwLjNNOTYgMjRsMSAtMC4yTTQzIDY4bDEgLTAuMU04MyA0bDIgLTAuMk00NyA5MGwyIDAuMU03NiA2MmwxIC0wLjhNMTIgNjdsNCAwLjRNMTIgMjlsMSAtMC44TTgwIDU4bDEgLTAuMU01NCA2OWwxIC0wLjhNNzEgMjdsMSAtMC4wTTUgNjlsMSAwLjRNMTUgNzdsMSAtMC42TTE2IDY5bDQgMC42TTUxIDI3bDEgLTAuNk03MyA5M2wxIC0wLjVNNzQgNzFsNCAtMC4wTTQwIDMzbDIgMC4yTTQ1IDEybDEgLTAuOU00MiAzMWwxIDAuM00xNCA0M2wxIC0wLjlNNjggODJsMSAtMC40TTE0IDMxbDEgLTAuOU01NiAxOGwxIDAuNE02OCA4OWwxIDEuME04MiA0OWwxIDAuOU0yNyA3MGwxIC0wLjJNNjkgNmwxIC0wLjNNODkgMjhsMiAxLjBNMCA3NGwxIC0wLjdNNTcgMTNsMSAtMC44TTI2IDQ3bDIgLTAuMU0zOCAxOWwxIDAuM002NCAxNmwxIDAuMU0xMiA1N2wxIDAuOU04MSAxNGwxIDAuMU01OSA3NGwyIC0wLjVNNzMgODRsMSAtMC41TTYgNjFsMiAtMC4xTTM4IDI5bDEgMC4wTTUgMzZsMiAtMC43TTc5IDQ0bDQgMC44TTI5IDJsMSAwLjBNMjUgMTZsMSAwLjRNMTQgMTVsMSAwLjJNNjkgMjZsMSAwLjEiLz48L3N2Zz4=);box-shadow:inset 7px 0 0 #723d2117,inset 8px 0 0 #bf965855}
 .parchment .tracks{background:transparent;border-radius:0}.parchment .track{border-bottom:1px solid #a1784a66}.parchment .active{background:var(--sel)}
-.chroma-bloom .record,.chroma-spectrum .record{position:relative}
-.chroma-bloom .tracks,.chroma-spectrum .tracks{border-top:6px solid transparent;background:linear-gradient(var(--panelbg),var(--panelbg)) padding-box,linear-gradient(90deg,#ffc51c,#ff591c,#ee2067,#aa27cf,#2858de,#00af9c,#6fbe29) border-box}
-.chroma-bloom .active,.chroma-spectrum .active{box-shadow:none;position:relative}
-.chroma-bloom .active:before,.chroma-spectrum .active:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#ffbd1f,#ff3376,#8233ed,#06caab)}
-.chroma-spectrum .play{box-shadow:3px 3px #fa4c82,6px 6px #ffaf16}
-.jade-wald .record{border-bottom:1px solid var(--alt);padding-bottom:16px}
-.jade-limette .play{border-radius:2px}
-.chroma-bloom .eyebrow,.chroma-spectrum .eyebrow{min-height:36px;gap:5px}
+.chroma-bloom .record{position:relative}
+.chroma-bloom .tracks{border-top:6px solid transparent;background:linear-gradient(var(--panelbg),var(--panelbg)) padding-box,linear-gradient(90deg,#ffc51c,#ff591c,#ee2067,#aa27cf,#2858de,#00af9c,#6fbe29) border-box}
+.chroma-bloom .active{box-shadow:none;position:relative}
+.chroma-bloom .active:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#ffbd1f,#ff3376,#8233ed,#06caab)}
+.chroma-bloom .eyebrow{min-height:36px;gap:5px}
 
 .chroma-bloom .play svg{fill:currentColor}
 .chroma-bloom .play{background:var(--accent);color:var(--ink);box-shadow:3px 3px #ffb739,6px 6px #ed386b}
-.chroma-spectrum .eyebrow:before{content:"";order:1;flex:1;height:14px;max-width:44%;border-radius:30px 0;background:linear-gradient(105deg,#ffb406 0 15%,#ff5033 15% 30%,#f7318a 30% 45%,#9429e3 45% 60%,#2f63ff 60% 75%,#00acae 75% 90%,#83ce2b 90%)}
-.chroma-spectrum .eyebrow span:last-child{order:2}
-.bloom-strip{width:100%;height:clamp(38px,11cqw,70px);display:block;overflow:hidden}
-.bloom .tracks{border-radius:0 0 var(--r) var(--r)}
-.bloom .eyebrow{min-height:36px}
-.bloom-flora .play{border-radius:50px;box-shadow:4px 4px #fb4c70}
-.bloom-prisma .play{box-shadow:3px 3px #8a42f8,6px 6px #00bbcf}
-.bloom-fiesta .play{box-shadow:4px 4px #ff5273,8px 8px #6870ef}
-.bloom-fiesta .art{transform:rotate(-4deg)}
-.bloom .track.active{box-shadow:inset 5px 0 var(--alt)}
-.jade-kaktus{background:linear-gradient(112deg,var(--bg) 61%,#4D774E 90%,#9DC88D)}
-.jade-kaktus[data-mode="1"]{background:linear-gradient(112deg,#fff 0%,#ddedd5 58%,#9dc88d)}
-.jade-kaktus .play,.jade-farn .play{outline:1px solid var(--fg);outline-offset:2px}
-.jade-kaktus .active{box-shadow:inset 4px 0 #9dc88d}
-.jade-kaktus[data-mode="1"] .active{box-shadow:inset 4px 0 #164a41}
-.jade-farn .record{border-bottom:2px solid #a9b494;padding-bottom:16px}
-.jade-farn[data-mode="1"] .active{box-shadow:inset 4px 0 #587042}
-.jade-hain .active{box-shadow:inset 5px 0 #f6c531}
-.jade-hain .play svg{fill:#f6c531}
-.jade-hain[data-mode="0"] .play svg{fill:#164a41}
-.jade-kaktus .eyebrow span:last-child{background:var(--panelbg);padding:3px 6px}
-.jade-celtic{box-shadow:inset 0 0 0 1px var(--border)}.jade-celtic .active{color:var(--selText)}.jade-celtic .eq{fill:var(--selText)}
+.jade{box-shadow:inset 0 0 0 1px var(--border)}.jade .active{color:var(--selText)}.jade .eq{fill:var(--selText)}
 </style>
 <main>
-<header><strong>Chroma</strong><span>03e &nbsp; / &nbsp; Theme-Studien &nbsp; · &nbsp; Purple Design System</span></header>
-<h1>Jade · Celtic Editorial</h1>
-<p>Jade Celtic in Hell und Dunkel. Wähle links oder rechts eine andere Variante zum Vergleich. Die Cover folgen der Farbpalette. «Einheitliches Cover» zeigt überall dasselbe Bild. Die Musiktasten dienen der Ansicht.</p>
+<header><strong>Chroma</strong><span>1.0 &nbsp; / &nbsp; Theme-Auswahl &nbsp; · &nbsp; Purple Design System</span></header>
+<h1>Sechs Themes für Chroma</h1>
+<p>Alle sechs Themes von Chroma 1.0 in Hell und Dunkel. Vergleiche zwei Ansichten oder wähle für alle dasselbe Cover. Die Musiktasten dienen der Vorschau.</p>
 <div class="bar">
 <div class="group"><button id="all">Übersicht</button><button id="duo">Direktvergleich</button></div>
 <div class="group" id="modes"><button id="dark">Dunkel</button><button id="light">Hell</button></div>
@@ -99,20 +74,10 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 const data=[
 // Name, Schrift, Radius, Hintergrund / Fläche / Text / Aktion / Zweitfarbe je Modus
 ['Chroma Bloom','E',8,'201226 352040 FFF6EB FF9A75 FEC552','FFF4DA FFFBF3 271528 8A164F FBBE32','Die Blüte aus dem Banner als Plattenmotiv. Apricot oder Beerenrot kennzeichnet die Aktion.'],
-['Jade Kaktus','A',14,'164A41 10382F FFFFFF F1B24A 9DC88D','DDEDD5 FFFFFF 164A41 F1B24A 4D774E','A · Kaktusgrün mit einem Verlauf am Rand. Sonnengelb hebt die Wiedergabe hervor.'],
-['Jade Farn','A',14,'303B25 414E32 FAF7E6 F6C531 A9B494','FAF7E6 FFFDF5 35442A F6C531 A9B494','B · Farn und Salbei auf Creme. Jasmingelb markiert die Auswahl, Safran die Aktion.'],
-['Jade Hain','A',14,'133C32 214B3C FAF7E6 F8DE8C 9DC88D','E3EAD5 FAF7E6 164A41 164A41 F6C531','C · Tiefes Grün und warmes Papier. Ein kleiner gelber Akzent kennzeichnet die Auswahl.'],
-['Jade Salbei','A',14,'142C1C 23452D F0FAEB A5DE85 66AB61','D6EBC9 F4FBEF 1C3921 30632F 72AD60','Kräftigeres Salbeigrün mit denselben Rundungen und derselben Schrift wie bisher.'],
-['Jade Celtic','A',14,null,null,'D · Originalfarben von Celtic Editorial aus Eolas. Waldgrün und Gold tauschen je nach Modus die Hauptrolle.'],
+['Jade','A',14,null,null,'Originalfarben von Celtic Editorial aus Eolas. Waldgrün und Gold tauschen je nach Modus die Hauptrolle.'],
 ['Parchment','E',6,'2B2019 3A2C21 FAE8C6 EAC184 B68652','F1DFBD FBF0D8 402D20 733D24 C29355','Naturpapier und Sepiatinte mit feinen Fasern, Satzlinien und einem schmalen Buchfalz.'],
 ['Ember','A',14,'160E0B 281813 FFF7F0 FF8500 FFB347','FFF1E6 FFFAF5 391B0A C34600 FF9F30','Orange Pulse · Eine kräftige Aktion auf warmem Grund.'],
 ['Monochrome','B',6,'111111 242424 FAFAFA F5F5F5 969696','F3F3F3 FFFFFF 151515 161616 909090','Reduktion · Die Hierarchie entsteht allein aus Helligkeit und Schrift.'],
-['Champagne','E',8,'090A0B 17191B F4F2EE D6B47A A58C65','F2EFE7 FFFDF8 28251E 76511A C1A06E','Minimalist Hi-Fi · Zurückhaltendes Gold und neutrale Flächen.'],
-['Copper','B',6,'1B1A19 302F2E FDF5E8 FFB049 BA7242','EDE6DB FFFAF1 2C2019 8B401B D98848','NuAmp · Kupfer, schmale Radien und gebürstetes Metall.'],
-['Chroma Spectrum','A',14,'111233 22254C FAF9FF 66F1CA FF6182','F5F3FF FFFFFF 1E164A 4321B0 FF586C','Acht Farbbänder ziehen sich durch das Cover. Die Farbreihe markiert den aktiven Titel.'],
-['Jade Original','A',8,'071F1C 10342D EAFFF7 62E5B9 B3D767','E2F4EB F8FFFA 123B30 006649 91C658','Die bisherige Jade als Referenz mit kühlem Mint und Blattgrün.'],
-['Jade Wald','E',6,'0D2013 193822 F2FAEC 92DC97 539D57','E3EEDA F7FAEF 16381D 20582C 71A450','Dichtes Tannengrün, Farn und eine ruhige Serifenschrift.'],
-['Jade Limette','B',6,'101B0A 203014 F4FFE8 B4F54A 5AB239','EDF9D7 FAFFF2 192D10 326019 9CDC31','Helles Limettengrün auf dunklem Blattgrün. Kompakte Konturen und technische Schrift.'],
 ['Nebula','A',14,'090F1F 19243B F5F7FC 159BFF 7655E8','E9EEFF F9FAFF 111E40 1852C6 8062E1','MiiM · Blau und Violett teilen sich die Fläche.']
 ]
 </script>
@@ -125,9 +90,9 @@ function petals(cx,cy,r){
 }
 let sameCover=false;function artwork(i){
  if(sameCover)return art.replace('class="art"','class="art" style="--alt:#d8844c;--panelbg:#ffedb1;--accent:#ac4335;--ink:#47243e;--bg:#171d36"')
- if(data[i][0]==='Jade Celtic')return art.replace('var(--alt)','var(--sky)').replace('var(--alt)','var(--leaf)').replace('var(--panelbg)','var(--alt)').replace('var(--accent)','var(--sel)').replace('var(--ink)','var(--shade)').replace('var(--bg)','var(--shade)').replace('stroke="var(--accent)"','stroke="var(--fg)"')
- if(i!==0 && i!==11)return art
- const shape=i===0?petals(90,90,84)+'<circle cx="90" cy="90" r="9" fill="#281827"/>':hues.filter((_,k)=>!(k%2)).map((c,j)=>`<path d="M-12 ${40+j*15}C80 ${40+j*15} 80 ${-15+j*15} 194 ${-15+j*15}" fill="none" stroke="${c}" stroke-width="17"/>`).join('')
+ if(data[i][0]==='Jade')return art.replace('var(--alt)','var(--sky)').replace('var(--alt)','var(--leaf)').replace('var(--panelbg)','var(--alt)').replace('var(--accent)','var(--sel)').replace('var(--ink)','var(--shade)').replace('var(--bg)','var(--shade)').replace('stroke="var(--accent)"','stroke="var(--fg)"')
+ if(i!==0)return art
+ const shape=petals(90,90,84)+'<circle cx="90" cy="90" r="9" fill="#281827"/>'
  return `<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" fill="var(--panelbg)"/>${shape}</svg>`
 }
 const art=`<svg class="art" aria-hidden="true" viewBox="0 0 180 180">
@@ -173,13 +138,8 @@ const celtic=[
   }
 ]
 function palette(i,m){
- if(data[i][0]==="Jade Celtic")return celtic[m]
+ if(data[i][0]==="Jade")return celtic[m]
  const [bg,panelbg,fg,accent,alt]=data[i][3+m].split(' ').map(x=>'#'+x)
- if(i>=1&&i<=3){
- const ink=i===3&&m?'#FAF7E6':'#172619'
- const sel=[null,['#31614B','#BBDCAB'],['#586C40','#F8DE8C'],['#315D47','#D0DFBC']][i][m]
- return {bg,panelbg,fg,accent,alt,ink,sel,muted:mix(bg,fg,.83)}
- }
  return {bg,panelbg,fg,accent,alt,ink:m?'#ffffff':'#090910',sel:mix(panelbg,accent,.17),muted:mix(bg,fg,.78)}
 }
 function study(i,m){
@@ -193,7 +153,7 @@ function study(i,m){
  <div class="track"><span>03</span>Am Zürichsee<span>05:06</span></div></div></article>
  <div class="note"><span>${profile} · ${[...new Set([title,body])].join(' + ')} &nbsp; / &nbsp; Radius ${r}</span><span class="swatch">${['bg','panelbg','fg','accent','alt'].map(k=>`<i style="--v:${colors[k]}" title="${colors[k]}"></i>`).join('')}</span></div>`
 }
-let view='duo',mode=1,pair=[[5,1],[5,0]],stars=new Set()
+let view='all',mode=1,pair=[[0,1],[0,0]],stars=new Set()
 function render(){
  const isPair=view==='duo'
  for(const id of ['all','duo','star'])el(id).setAttribute('aria-pressed',String(view===id))
@@ -202,10 +162,10 @@ function render(){
  el('star').textContent='Favoriten ('+stars.size+')'
  el('summary').textContent=stars.size?'Favoriten · '+[...stars].map(i=>data[i][0]).join(', '):'Noch keine Favoriten'
  const list=isPair?pair:data.map((_,i)=>[i,mode]).filter(([i])=>view==='all'||stars.has(i))
- el('count').textContent=isPair?'Beide Seiten sind frei wählbar.':list.length+' von '+data.length+' Entwürfen'
+ el('count').textContent=isPair?'Beide Seiten sind frei wählbar.':list.length+' von '+data.length+' Themes'
  el('grid').innerHTML=list.map(([i,m],j)=>{
  const side=j?'rechts':'links'
- const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Modus ${side}" id="mode${j}"><option value="0">Dunkel</option><option value="1" ${m?'selected':''}>Hell</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}${i===0||i===6?' ✓':''}</strong><button data-compare="${i}">Vergleichen</button></div>`
+ const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Modus ${side}" id="mode${j}"><option value="0">Dunkel</option><option value="1" ${m?'selected':''}>Hell</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}</strong><button data-compare="${i}">Vergleichen</button></div>`
  return `<section>${top}${study(i,m)}<p class="desc">${data[i][5]}</p><div class="actions"><button id="fav${j}" aria-pressed="${stars.has(i)}" data-fav="${i}">${stars.has(i)?'★ Favorit':'☆ Vormerken'}</button>${isPair?'':'<button data-both="'+i+'">Hell und Dunkel</button>'}</div></section>`
  }).join('')||'<p>Wähle in der Übersicht «Vormerken», um deine Favoriten hier zu sammeln.</p>'
 }
@@ -217,7 +177,7 @@ el('grid').onchange=e=>{const id=e.target.id;pair[Number(id.slice(-1))][id.start
 el('grid').onclick=e=>{
  const {fav,compare:c,both}=e.target.dataset
  if(fav!==undefined){let i=+fav;stars.has(i)?stars.delete(i):stars.add(i);render();(el(e.target.id)||el('star')).focus()}
- if(c!==undefined)compare([+c,mode],[+c>=1&&+c<=4?5:+c===5?4:(+c+1)%data.length,mode])
+ if(c!==undefined)compare([+c,mode],[(+c+1)%data.length,mode])
  if(both!==undefined)compare([+both,1],[+both,0])
 }
 render()

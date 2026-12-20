@@ -1,17 +1,22 @@
-# Chroma · Jade 03e
+# Chroma 1.0 · Theme-Auswahl
 
-**Festgelegt aus 03c** · 01 Chroma Bloom und 07 Parchment bleiben in beiden Modi unverändert. Die ältere [Farbübersicht 03c](paletten.svg) bleibt als Referenz erhalten.
+Schritt 3 ist abgeschlossen. Die sechs Gestaltungsrichtungen und ihre beiden Modi sind festgelegt. Die Vorschau dient als visuelle Referenz. Die vollständige Komponentenbibliothek und die Integration in Apps folgen separat.
 
-![Fünf Jade-Studien zum Vergleich](jade.svg)
+![Alle sechs Themes in Hell und Dunkel](paletten.svg)
 
-[Interaktiver Vergleich](vergleich.html) · Nach dem Herunterladen des Repositorys die HTML-Datei öffnen. Die lokalen Schriften liegen in `assets/fonts`. Die Ansicht startet mit Jade Celtic in Hell und Dunkel. Die Cover folgen dem Theme. „Einheitliches Cover“ schaltet auf ein gemeinsames Motiv in festen Farben um. Die Musiktasten sind Anschauungsbeispiele.
+| Nr. | Theme | Kennung | Schriftprofil | Form | Vorher in 03e |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Chroma Bloom | chroma-bloom | E | Ausgewogen | 01 |
+| 02 | Jade | jade | A | Weich | 06 Jade Celtic |
+| 03 | Parchment | parchment | E | Präzise | 07 |
+| 04 | Ember | ember | A | Weich | 08 |
+| 05 | Monochrome | monochrome | B | Präzise | 09 |
+| 06 | Nebula | nebula | A | Weich | 16 |
 
-| Studie | Ausgangspunkt | Verwendung |
-| --- | --- | --- |
-| A · 02 Kaktus | [Vorlage 1](https://i.pinimg.com/originals/60/3a/94/603a9446ae694a24fdf5fdc9f9f886f9.jpg) | Petrolgrün, Kaktusgrün und Gelb für die primäre Aktion |
-| B · 03 Farn | [Vorlage 2](https://i.pinimg.com/originals/32/c6/44/32c6448fb46f6aed8131774b4821644f.png) | Salbei, Creme, Jasmin und Safran mit dunklerer Schrift |
-| C · 04 Hain | Kombination | Grün und Creme mit kleiner gelber Auswahlmarkierung |
-| 05 Salbei | 06 aus 03c | Bisheriger Entwurf zum Vergleich |
-| D · 06 Celtic | Eolas · Celtic Editorial | Originalfarben in Hell und Dunkel, Inter und Radius 14 wie bei Jade |
+Die Nummern dienen der Anzeige. Für die Speicherung der Auswahl die Kennung und den Modus getrennt verwenden. Persönliche Einstellungen für Schrift, Form und Dichte bleiben beim Wechsel erhalten. Apps können ihre eigenen Themes ergänzen.
 
-Die Farbwerte von Jade Celtic stammen direkt aus `themes/themes.json` im Eolas-Übergabepaket. Primäraktion, Text, Hintergrund, Akzent und Auswahl übernehmen die jeweiligen Originalwerte. Die Grafik zeigt vereinfachte Farbproben. Die HTML-Ansicht enthält die vollständigen Studien. Nebula ist jetzt unter 16 zu finden.
+## Vorschau
+
+[vergleich.html](vergleich.html) nach dem Herunterladen des Repositorys im Browser öffnen. Die Datei verwendet die Schriften aus `assets/fonts`. Die Grafik oben zeigt vereinfachte Schriftproben. Mit «Hell und Dunkel» stehen beide Modi eines Themes nebeneinander. «Einheitliches Cover» zeigt ein festes Albumcover für alle Entwürfe. Die Musiktasten dienen der Ansicht.
+
+[Frühere Studien im Archiv 03e](https://github.com/PurpleProgrammer/Chroma/tree/b48a630ca3ea284c0349030b8dfa2c7fcfa60272/themes)

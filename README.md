@@ -10,6 +10,8 @@ Chroma ist das plattformübergreifende Designsystem von PurpleProgrammer. Es ver
 
 Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen Formen, Abständen und Eingabearten. Hinweise zum Öffnen stehen in den Gestaltungsregeln.
 
-## Theme-Vergleich · Entwurf 03e
+## Chroma 1.0 · Freigegebene Theme-Auswahl
 
-[Jade-Studien ansehen](themes/) · [Interaktive Albumansicht](themes/vergleich.html)
+[Sechs Themes in Hell und Dunkel](themes/) · [Interaktive Albumansicht](themes/vergleich.html)
+
+![Chroma Bloom, Jade, Parchment, Ember, Monochrome und Nebula](themes/paletten.svg)
