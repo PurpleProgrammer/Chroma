@@ -1,4 +1,6 @@
-# 4a · Bedienelemente
+# Bedienelemente
+
+## 4a · Bedienelemente
 
 **Stand 4a** · A, B und C bleiben wählbar. C ist der Favorit. Fächer ist die optionale Untervariante von C für Chroma Bloom. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Die sechs Themes bleiben unverändert.
 
@@ -32,3 +34,16 @@ Fächer ist ausschliesslich bei Chroma Bloom und nur nach bewusster Auswahl verf
 ### Umsetzung für Claude
 
 Die Regeln stehen in [control-styles.json](control-styles.json). Fächer als Variante von Blütenblatt speichern. Beim Verlassen von Chroma Bloom gilt für C wieder Standard. Die Vorschau merkt sich die explizite Wahl für Bloom bis zum Neuladen. Die Ansicht «Beide vergleichen» ist nur für die Vorschau bestimmt. Ein Wechsel verändert weder Formulardaten noch die übernommene Auswahl.
+
+## 4b · Eingabefelder · Entwurf zur Auswahl
+
+Die [interaktive Vorschau](eingabefelder.html) zeigt sieben Feldtypen beim Bearbeiten einer MiiM-Playlist. Die Eingaben gelten für alle sichtbaren Varianten. Das Passwort lässt sich in jeder Ansicht einzeln einblenden. Bitte nur Testdaten verwenden.
+
+![Vereinfachter Vergleich der vier Varianten in Chroma Bloom](eingabefelder.svg)
+
+- Namen und mehrzeilige Beschreibung bearbeiten.
+- Unter «Titel suchen» mit «zurich» nach Zürich suchen, einen Treffer auswählen und die Reihenfolge im Auswahlmenü ändern.
+- Die Überblendung per Regler oder Zahlenfeld auf 0 bis 12 Sekunden einstellen. Bei einer ungültigen Zahl bleibt der Regler auf dem letzten gültigen Wert.
+- Das Freigabepasswort einblenden und das Theme wechseln. Der Wechsel verdeckt das Passwort wieder.
+
+D bleibt eine optionale Variante von C für Chroma Bloom. Die Gestaltung der Eingabefelder ist noch offen.
