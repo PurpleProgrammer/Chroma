@@ -78,14 +78,14 @@ output{font-size:13px;display:block;min-height:3.2em;padding-top:12px}
 .B button:active:enabled{box-shadow:inset 0 2px 4px #0003}
 .B input[type=radio]:checked{background:var(--bg);color:var(--accent);border-color:var(--muted)}
 .B input[type=radio]:checked:after{width:11px;height:11px}
-.C .primary:enabled,.C input:checked:enabled{box-shadow:2px 2px 0 var(--bg),4px 4px 0 var(--alt)}
-.C .primary:hover:enabled{outline:2px solid var(--fg);outline-offset:5px}
-.C .primary:active:enabled{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--alt)}
+.D .primary:enabled,.D input[type=radio]:checked:enabled,.C input[type=checkbox]:checked:enabled{box-shadow:2px 2px 0 var(--bg),4px 4px 0 var(--alt)}
+.D .primary:hover:enabled{outline:2px solid var(--fg);outline-offset:5px}
+.D .primary:active:enabled{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--alt)}
 .C input[role=switch]{border-radius:18px 6px}
 .C input[role=switch]:after{border-radius:13px 4px}
 .C input[type=checkbox]:not([role]){border-radius:9px 3px}
-.C .radio label{background:var(--panelbg);padding:0 10px;border-radius:var(--r);border:1px solid var(--line)}
-.C .radio label:has(:checked){border-color:var(--accent);background:var(--sel);color:var(--selText)}
+.D .radio label{background:var(--panelbg);padding:0 10px;border-radius:var(--r);border:1px solid var(--line)}
+.D .radio label:has(:checked){border-color:var(--accent);background:var(--sel);color:var(--selText)}
 .C .kicker:after{content:'';height:3px;flex:1;background:var(--alt);margin-left:6px}
 [data-theme="0"] .C .kicker:after{background:linear-gradient(90deg,#ffbf24,#f65a29,#cd237d,#7c39b9,#1c7ad4,#299568)}
 [data-theme="2"] article{background-image:linear-gradient(90deg,#67380d15,transparent 6%);border-left:4px double var(--alt)}
@@ -101,8 +101,9 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 #board{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1080px;margin:auto}
 #board.single{grid-template-columns:minmax(0,580px)}
 @media(max-width:790px){#board{grid-template-columns:minmax(0,1fr)}}
-.D article{--p1:var(--accent);--p2:var(--alt);--p3:var(--fg);--p4:var(--accent);--p5:var(--alt);--p6:var(--fg);border-radius:var(--panel) 44px var(--panel) var(--panel)}
-[data-theme="0"] .D article{--p1:#ffb820;--p2:#ff622b;--p3:#ed267d;--p4:#9747f5;--p5:#327ad8;--p6:#11ac8c}
+.C article,.D article{--p1:var(--accent);--p2:var(--alt);--p3:var(--fg);--p4:var(--accent);--p5:var(--alt);--p6:var(--fg)}
+.D article{border-radius:var(--panel) 44px var(--panel) var(--panel)}
+[data-theme="0"] .C article,.D article{--p1:#ffb820;--p2:#ff622b;--p3:#ed267d;--p4:#9747f5;--p5:#327ad8;--p6:#11ac8c}
 .D .kicker{position:relative}
 .fan{position:relative;display:inline-block;flex:none;width:38px;height:38px;pointer-events:none}
 .fan i{position:absolute;left:34%;bottom:50%;width:32%;height:49%;border-radius:65% 65% 14% 65%;background:var(--petal);opacity:.9;transform-origin:50% 100%;transform:rotate(var(--angle));transition:transform 240ms cubic-bezier(.2,0,0,1)}
@@ -125,29 +126,33 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 .D input[type=checkbox]:not([role]){z-index:1;border-radius:6px}
 .D input[type=checkbox]:not([role]):checked{background:var(--fg);border-color:var(--fg);color:var(--bg);border-radius:50%}
 .D input[type=checkbox]:not([role]):checked:focus-visible{outline-offset:10px}
-.D .radio{gap:0;border:1px solid var(--muted);border-radius:28px;padding:4px;background:var(--panelbg)}
-.D .radio label{padding:0 12px;border-radius:24px;justify-content:center;gap:8px}
-.D .radio label:has(input:checked){color:var(--ink);background:var(--accent)}
-.D input[type=radio]:checked{background:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--accent)}
-.D input[type=radio]:checked:after{background:var(--accent);width:6px;height:6px}
-.D input[type=radio]:checked:focus-visible{outline-color:var(--ink)}
-.D button{border-radius:22px}
-.D .primary{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;position:relative;border-radius:24px 7px 24px 7px}
-.D .primary .fan{width:28px;height:28px;background:var(--bg);border-radius:50%}
-.D .primary:enabled:not(:hover):not(:focus-visible) i{transform:rotate(calc(var(--angle)*.3 - 50deg))}
-.D .primary:disabled .fan{display:none}
-@media(max-width:460px){.D .kicker .fan{transform:scale(1.1)}.D .actions button{width:100%}}
-@media(prefers-reduced-motion:reduce){.D .fan,.D .fan i{transition:none!important}}
-@media(forced-colors:active){.D .fan{display:none}.D .lever input{appearance:auto;width:24px;height:24px}}
+.C .radio{gap:0;border:1px solid var(--muted);border-radius:28px;padding:4px;background:var(--panelbg)}
+.C .radio label{padding:0 12px;border-radius:24px;justify-content:center;gap:8px}
+.C .radio label:has(input:checked){color:var(--ink);background:var(--accent)}
+.C input[type=radio]:checked{background:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--accent)}
+.C input[type=radio]:checked:after{background:var(--accent);width:6px;height:6px}
+.C input[type=radio]:checked:focus-visible{outline-color:var(--ink)}
+.C button{border-radius:22px}
+.C .primary{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;position:relative;border-radius:24px 7px 24px 7px}
+.C .primary .fan{width:28px;height:28px;background:var(--bg);border-radius:50%}
+.C .primary:enabled:not(:hover):not(:focus-visible) i{transform:rotate(calc(var(--angle)*.3 - 50deg))}
+.C .primary:disabled .fan{display:none}
+@media(max-width:460px){.D .kicker .fan{transform:scale(1.1)}.C .actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.fan,.fan i{transition:none!important}}
+@media(forced-colors:active){.fan{display:none}.D .lever input{appearance:auto;width:24px;height:24px}}
+@media(min-width:1580px){#board.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
+@media(min-width:1120px){#board.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}}
+@container(max-width:360px){.actions button{width:100%}}
+section{container-type:inline-size}
 </style>
 <main>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04a &nbsp; / &nbsp; Bedienelemente</span></header>
 <h1>Bedienelemente</h1>
-<p>Wähle einen Stil oder vergleiche alle drei. Bei Chroma Bloom kannst du unter «Blütenblatt» die Variante «Fächer» ausprobieren. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
+<p>Vergleiche die Audioqualität und die Aktionen unterhalb der Auswahl. D ist die exklusive Variante von C für Chroma Bloom. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
 <label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C" selected>C · Blütenblatt</option><option value="all">A, B und C vergleichen</option></select></label>
+<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
 <label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
 <button id="reset">Zurücksetzen</button>
 </div>
@@ -343,15 +348,15 @@ const themes=[
   }
 ]
 const $=id=>document.getElementById(id)
-const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','Versetzte Farbkanten und asymmetrische Formen greifen das Chroma-Logo auf.'],['D','Fächer','Die Blüte öffnet sich beim Einschalten des WLAN-Schalters. Auch das Häkchen bekommt einen Kranz aus Blättern.']]
+const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','MP3 und FLAC teilen sich eine Leiste. Die Blüte auf «Vormerken» öffnet sich bei Fokus und Mausberührung.'],['D','Fächer','Zwei separate Felder für MP3 und FLAC, dazu eine versetzte Farbkante an der Hauptaktion.']]
 const initial={wifi:true,cover:true,lyrics:false,quality:'flac'}
-let state={...initial},saved=null
+let state={...initial,quality:'mp3'},saved=null
 const flower='<span class="fan" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--petal:var(--p${1+Math.floor(i/2)});--angle:${30*i}deg"></i>`).join('')+'</span>'
 const board=$('board')
 $('theme').innerHTML=themes.map((t,i)=>'<option value="'+i+'">'+t.name+'</option>').join('')
 board.innerHTML=options.map(([id,name,description])=>`
 <section class="${id}" data-id="${id}" aria-label="${name}">
-<div class="caption">${id==='D'?'C · Blütenblatt':id+' · '+name}<span>${id==='D'?'Fächer':id==='C'?'Standard':''}</span></div>
+<div class="caption">${id+' · '+name}<span>${id==='D'?'Variante von C':id==='C'?'Standard':''}</span></div>
 <p>${description}</p>
 <article>
 <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9H4V15H1ZM6 4H9V20H6ZM11 1H14V23H11ZM16 6H19V18H16ZM21 9H24V15H21Z"/></svg>MiiM &nbsp; / &nbsp; OFFLINE${id==='D'?flower:''}</div>
@@ -373,7 +378,7 @@ function sync(){
  const applied=equal(state,saved)
  const msg=(applied?'Vorgemerkt':'Auswahl')+' · '+state.quality.toUpperCase()+' · '+(state.wifi?'nur WLAN':'alle Netze')+' · '+(+state.cover + +state.lyrics)+' Extras'
  board.querySelectorAll('[data-key]').forEach(i=>{i.checked=i.type==='radio'?i.value===state.quality:state[i.dataset.key]})
- board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.innerHTML=(b.dataset.variant==='D'?flower:'')+(applied?'Vorgemerkt':'Vormerken')})
+ board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.innerHTML=(b.dataset.variant==='C'?flower:'')+(applied?'Vorgemerkt':'Vormerken')})
  board.querySelectorAll('[data-action="undo"]').forEach(b=>b.disabled=equal(state,saved||initial))
  board.querySelectorAll('output').forEach(o=>o.textContent=msg)
  $('feedback').textContent=msg
@@ -404,7 +409,9 @@ function showControls(){
  const eligible=v==='C' && themes[+$('theme').value].name==='Chroma Bloom'
  $('variants').hidden=!eligible
  $('effect').disabled=!eligible
- const visible=v==='all'?'ABC':eligible?$('effect').value:v
+ const visible=v==='all'?(themes[+$('theme').value].name==='Chroma Bloom'?'ABCD':'ABC'):eligible?$('effect').value:v
+ board.classList.toggle('four',visible.length===4)
+ board.classList.toggle('three',visible.length===3)
  board.classList.toggle('single',visible.length===1)
  board.querySelectorAll('section').forEach(s=>s.hidden=!visible.includes(s.dataset.id))
 }

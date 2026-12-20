@@ -4,13 +4,13 @@
 
 ![Vereinfachte Gegenüberstellung mit Chroma Bloom im Dunkelmodus](vergleich.svg)
 
-[bedienelemente.html](bedienelemente.html) im heruntergeladenen Repository öffnen. Schriftdateien und Logo liegen unter `assets/`. Die Startansicht zeigt Blütenblatt in der Standardausführung. Unter «Stil» stehen Klar, Studio, Blütenblatt und der Vergleich aller drei bereit. Bei Chroma Bloom und Stil C enthält das zweite Menü Standard, Fächer und den direkten Vergleich. Das Beispiel arbeitet lokal und speichert keine Auswahl über das Neuladen hinaus.
+[bedienelemente.html](bedienelemente.html) im heruntergeladenen Repository öffnen. Schriftdateien und Logo liegen unter `assets/`. Die Startansicht zeigt alle vier Varianten in Chroma Bloom mit MP3 als ungespeicherter Auswahl. Andere Themes zeigen A, B und C. Unter «Stil» stehen Klar, Studio, Blütenblatt und der Vergleich aller drei bereit. Bei Chroma Bloom und Stil C enthält das zweite Menü Standard, Fächer und den direkten Vergleich. Das Beispiel arbeitet lokal und speichert keine Auswahl über das Neuladen hinaus.
 
 | Entwurf | Merkmal | Worauf beim Vergleich achten? |
 | --- | --- | --- |
 | A · Klar | Flache Konturen | Lassen sich ausgewählte und inaktive Elemente schnell unterscheiden? |
 | B · Studio | Schieberegler mit Griff, eingelassene Gruppen und Druckkante | Hilft die Tiefe bei der Bedienung oder lenkt sie ab? |
-| C · Blütenblatt | Versatz in der Zweitfarbe und asymmetrische Ecken | Bleibt der Fokus neben der Farbkante gut erkennbar? |
+| C · Blütenblatt | Gemeinsame Auswahlleiste, runde Nebenaktion und Blütensymbol auf der Hauptaktion | Bleibt der Fokus neben der Farbkante gut erkennbar? |
 
 ## Ausprobieren
 
@@ -25,7 +25,7 @@ Die Übersicht ist eine vereinfachte Zeichnung. Die HTML-Datei enthält die voll
 
 ![Vereinfachte Darstellung von zwei Zuständen in Chroma Bloom](faecher.svg)
 
-Der Schalter bewegt eine Blüte zwischen zwei Positionen. Der Fächer im Kopf öffnet sich mit dem WLAN-Schalter. Ausgewählte Checkboxen erhalten einen Blütenkranz und ein kontrastierendes Häkchen. Die Audioqualität wird durch zwei beschriftete Radiobuttons mit einer stilisierten Schallplatte dargestellt. Die Hauptaktion fächert sich bei Fokus oder Mausberührung auf.
+Der Schalter bewegt eine Blüte zwischen zwei Positionen. Der Fächer im Kopf öffnet sich mit dem WLAN-Schalter. Ausgewählte Checkboxen erhalten einen Blütenkranz und ein kontrastierendes Häkchen. D zeigt MP3 und FLAC als getrennte Felder. Die Hauptaktion hat eine versetzte Farbkante. In C liegen beide Formate auf einer Leiste und die Hauptaktion trägt ein Blütensymbol, das sich bei Fokus oder Mausberührung öffnet.
 
 Fächer ist ausschliesslich bei Chroma Bloom und nur nach bewusster Auswahl verfügbar. Bei reduzierter Bewegung wechseln die Zustände unmittelbar. Die Bedienelemente bleiben über Position, Häkchen und Beschriftung verständlich.
 
