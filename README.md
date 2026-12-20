@@ -15,3 +15,7 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 [Sechs Themes in Hell und Dunkel](themes/) · [Interaktive Albumansicht](themes/vergleich.html)
 
 ![Chroma Bloom, Jade, Parchment, Ember, Monochrome und Nebula](themes/paletten.svg)
+
+## Schritt 4a · Bedienelemente zur Auswahl
+
+[Drei Entwürfe vergleichen](components/) · [Interaktive Vorschau](components/bedienelemente.html)

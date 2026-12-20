@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Bedienelemente 4a</title>
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/IBMPlexSans-400.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/IBMPlexSans-700.ttf') format('truetype')}
+@font-face{font-family:'Fraunces';font-weight:700;font-display:swap;src:url('../assets/fonts/Fraunces-700.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/DMSans-400.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/DMSans-700.ttf') format('truetype')}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 'DM Sans',sans-serif;color:#241827;background:#faf7ef}
+main{width:min(1450px,94%);margin:auto}
+header,.tools,.row,.actions,.caption,.identity,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.caption{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #bdb4a8}
+.identity{font:700 28px Fraunces,serif;letter-spacing:-1px}
+.identity img{width:48px;height:48px;border-radius:50%;mix-blend-mode:multiply}
+header span,footer{font-size:14px}
+h1{font:700 clamp(34px,4.6vw,64px)/1.08 Fraunces,serif;letter-spacing:-.04em;margin:30px 0 12px}
+p{margin:0 0 20px;max-width:78ch}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid #726879;border-radius:6px;min-height:44px;padding:8px 13px;cursor:pointer;max-width:100%}
+.tools{margin:22px 0 28px;gap:12px 20px;font-size:15px}
+.tools label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#reset{margin-left:auto}
+.tools button:hover,select:hover{background:#e9e3da}
+:focus-visible{outline:3px solid #76318f;outline-offset:3px}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.7vw,28px)}
+#board.single{grid-template-columns:minmax(0,580px);justify-content:center}
+section{min-width:0;border-top:1px solid #bdb4a8}
+.caption{padding:14px 0 8px;font-size:21px;font-weight:700}
+.caption span{font-size:15px;font-weight:400}
+section>p{font-size:15px;min-height:3em;color:#534951;margin-bottom:14px}
+article{position:relative;isolation:isolate;background:var(--bg);color:var(--fg);padding:clamp(15px,1.9vw,28px);border:1px solid var(--line);border-radius:var(--panel);font:var(--body);overflow-wrap:anywhere;--hit:44px;--speed:120ms}
+article :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+article button,article input,article label{cursor:pointer}
+article label{display:flex;align-items:center;min-height:var(--hit);gap:12px}
+article label span{min-width:0}
+article h2{font:var(--title);margin:5px 0 3px;letter-spacing:-.03em}
+.subtitle,.kicker,output{color:var(--muted)}
+.kicker{font-size:12px;letter-spacing:.1em;font-weight:700;display:flex;align-items:center;gap:8px}
+.kicker svg{width:22px;height:22px;fill:var(--accent)}
+.subtitle{font-size:14px}
+fieldset{min-width:0;margin:16px 0 0;padding:0;border:0}
+legend{font:inherit;font-weight:700;padding:0;margin-bottom:4px}
+.rule{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+.row{gap:8px}
+.row label{justify-content:space-between;width:100%}
+.row small{font-size:.9em;display:block;color:var(--muted)}
+.radio{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+article input{margin:0;flex:none;width:21px;height:21px;appearance:none;background:var(--panelbg);border:1.6px solid var(--muted);border-radius:5px;display:grid;place-items:center;position:relative;color:var(--ink)}
+input[type=radio]{border-radius:50%}
+article input:checked{background:var(--accent);border-color:var(--accent)}
+article input:checked:after{content:"";display:block;width:10px;height:6px;border-left:2px solid;border-bottom:2px solid;transform:translateY(-1px) rotate(-45deg)}
+article input[type=radio]:checked:after{width:9px;height:9px;border:none;transform:none;background:currentColor;border-radius:50%}
+article input[role=switch]{width:46px;height:26px;border-radius:18px;display:flex;align-items:center;padding:0 3px}
+article input[role=switch]:after{content:"";width:18px;height:18px;border:none;transform:none;background:var(--muted);border-radius:50%;transition:transform var(--speed)}
+article input[role=switch]:checked:after{transform:translateX(19px);background:var(--ink)}
+article input,article button{transition:background-color var(--speed),box-shadow var(--speed),transform var(--speed)}
+article label:hover input:enabled{outline:2px solid var(--fg);outline-offset:3px}
+article label:has(input:disabled){color:var(--muted);cursor:not-allowed}
+article input:disabled{cursor:not-allowed;opacity:.52}
+article button{border-radius:var(--r);border-color:var(--muted);font-weight:700;min-height:var(--hit)}
+.actions{margin-top:14px;gap:10px}
+.primary{flex:1 1 auto;background:var(--accent);border-color:var(--accent);color:var(--ink)}
+article button:hover:enabled{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+article button:active:enabled{transform:translateY(2px)}
+article button:disabled{border:1px dashed var(--muted);color:var(--muted);background:transparent;box-shadow:none;cursor:not-allowed}
+output{font-size:13px;display:block;min-height:3.2em;padding-top:12px}
+.B fieldset{background:var(--panelbg);border:1px solid var(--line);padding:4px 12px 8px;border-radius:var(--r)}
+.B legend{padding:0 6px;margin-left:-5px}
+.B input{box-shadow:inset 0 2px 4px #0003,0 1px 0 #fff4}
+.B input[role=switch]{border-radius:6px;width:50px}
+.B input[role=switch]:after{width:22px;border-radius:3px;box-shadow:0 1px 3px #0006;background-image:linear-gradient(90deg,transparent 42%,#888 43% 47%,transparent 48% 54%,#888 55% 59%,transparent 60%)}
+.B button:enabled{background-image:linear-gradient(#ffffff14,transparent 45%,#00000009);box-shadow:inset 0 1px 0 #fff5,0 3px 0 var(--line),0 5px 6px #0002}
+.B button:hover:enabled{outline:2px solid var(--fg);outline-offset:3px}
+.B button:active:enabled{box-shadow:inset 0 2px 4px #0003}
+.B input[type=radio]:checked{background:var(--bg);color:var(--accent);border-color:var(--muted)}
+.B input[type=radio]:checked:after{width:11px;height:11px}
+.C .primary:enabled,.C input:checked:enabled{box-shadow:2px 2px 0 var(--bg),4px 4px 0 var(--alt)}
+.C .primary:hover:enabled{outline:2px solid var(--fg);outline-offset:5px}
+.C .primary:active:enabled{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--alt)}
+.C input[role=switch]{border-radius:18px 6px}
+.C input[role=switch]:after{border-radius:13px 4px}
+.C input[type=checkbox]:not([role]){border-radius:9px 3px}
+.C .radio label{background:var(--panelbg);padding:0 10px;border-radius:var(--r);border:1px solid var(--line)}
+.C .radio label:has(:checked){border-color:var(--accent);background:var(--sel);color:var(--selText)}
+.C .kicker:after{content:'';height:3px;flex:1;background:var(--alt);margin-left:6px}
+[data-theme="0"] .C .kicker:after{background:linear-gradient(90deg,#ffbf24,#f65a29,#cd237d,#7c39b9,#1c7ad4,#299568)}
+[data-theme="2"] article{background-image:linear-gradient(90deg,#67380d15,transparent 6%);border-left:4px double var(--alt)}
+[data-theme="5"] article{background-image:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--alt) 15%,transparent),transparent 40%)}
+footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
+[hidden]{display:none!important}
+@media(max-width:1080px){#board{grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr))}section>p{min-height:0}#reset{margin-left:0}}
+@media(max-width:480px){.tools{gap:10px}main{width:92%}.tools label{width:100%;justify-content:space-between}article{padding:16px}.tools select{max-width:66%}}
+@media(max-width:350px){.radio{grid-template-columns:1fr}}
+@media(pointer:coarse){article{--hit:48px;font-size:16px}.tools button,.tools select{min-height:48px}}
+@media(prefers-reduced-motion:reduce){article *{transition:none!important}article button:active:enabled{transform:none!important}}
+@media(forced-colors:active){article input{appearance:auto}article input:after{display:none!important}}
+</style>
+<main>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04a &nbsp; / &nbsp; Bedienelemente</span></header>
+<h1>Eine Aufgabe, drei Formen</h1>
+<p>Stelle dein Album für die Zugfahrt zusammen. Deine Auswahl gilt in allen drei Ansichten. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
+<div class="tools">
+<label>Theme <select id="theme"></select></label>
+<label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
+<label>Ansicht <select id="layout"><option value="all">Alle vergleichen</option><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option></select></label>
+<button id="reset">Zurücksetzen</button>
+</div>
+<div id="board"></div>
+<footer><span>Mit Tab navigieren, mit der Leertaste umschalten und mit den Pfeiltasten die Qualität wählen.</span><span id="profile"></span></footer>
+<div role="status" id="feedback" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+</main>
+<script>
+const themes=[
+  {
+    "name": "Chroma Bloom",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 8,
+    "panel": 12,
+    "modes": [
+      {
+        "bg": "#201226",
+        "panelbg": "#352040",
+        "fg": "#FFF6EB",
+        "accent": "#FF9A75",
+        "alt": "#FEC552",
+        "ink": "#090910",
+        "sel": "#573549",
+        "muted": "#cec4c0"
+      },
+      {
+        "bg": "#FFF4DA",
+        "panelbg": "#FFFBF3",
+        "fg": "#271528",
+        "accent": "#8A164F",
+        "alt": "#FBBE32",
+        "ink": "#ffffff",
+        "sel": "#ebd4d7",
+        "muted": "#57464f"
+      }
+    ]
+  },
+  {
+    "name": "Jade",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#101C17",
+        "panelbg": "#192822",
+        "fg": "#F1EBDD",
+        "accent": "#D7B76E",
+        "alt": "#C2A15A",
+        "ink": "#17291F",
+        "sel": "#294A38",
+        "selText": "#DEF0D8",
+        "muted": "#C5D1C5",
+        "border": "#34463B",
+        "sky": "#22352C",
+        "leaf": "#D7B76E",
+        "shade": "#14231C"
+      },
+      {
+        "bg": "#F7F2E6",
+        "panelbg": "#FFFCF5",
+        "fg": "#18382D",
+        "accent": "#0F3B2E",
+        "alt": "#C2A15A",
+        "ink": "#FFFFFF",
+        "sel": "#DAE8DA",
+        "selText": "#163C2B",
+        "muted": "#4B5E52",
+        "border": "#D9CEBA",
+        "sky": "#F0E9DA",
+        "leaf": "#337153",
+        "shade": "#0F3B2E"
+      }
+    ]
+  },
+  {
+    "name": "Parchment",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#2B2019",
+        "panelbg": "#3A2C21",
+        "fg": "#FAE8C6",
+        "accent": "#EAC184",
+        "alt": "#B68652",
+        "ink": "#090910",
+        "sel": "#584532",
+        "muted": "#ccbca0"
+      },
+      {
+        "bg": "#F1DFBD",
+        "panelbg": "#FBF0D8",
+        "fg": "#402D20",
+        "accent": "#733D24",
+        "alt": "#C29355",
+        "ink": "#ffffff",
+        "sel": "#e4d2b9",
+        "muted": "#675443"
+      }
+    ]
+  },
+  {
+    "name": "Ember",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#160E0B",
+        "panelbg": "#281813",
+        "fg": "#FFF7F0",
+        "accent": "#FF8500",
+        "alt": "#FFB347",
+        "ink": "#090910",
+        "sel": "#4d2b10",
+        "muted": "#ccc4be"
+      },
+      {
+        "bg": "#FFF1E6",
+        "panelbg": "#FFFAF5",
+        "fg": "#391B0A",
+        "accent": "#C34600",
+        "alt": "#FF9F30",
+        "ink": "#ffffff",
+        "sel": "#f5dbcb",
+        "muted": "#654a3a"
+      }
+    ]
+  },
+  {
+    "name": "Monochrome",
+    "title": "IBM Plex Sans",
+    "ui": "IBM Plex Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#111111",
+        "panelbg": "#242424",
+        "fg": "#FAFAFA",
+        "accent": "#F5F5F5",
+        "alt": "#969696",
+        "ink": "#090910",
+        "sel": "#484848",
+        "muted": "#c7c7c7"
+      },
+      {
+        "bg": "#F3F3F3",
+        "panelbg": "#FFFFFF",
+        "fg": "#151515",
+        "accent": "#161616",
+        "alt": "#909090",
+        "ink": "#ffffff",
+        "sel": "#d7d7d7",
+        "muted": "#464646"
+      }
+    ]
+  },
+  {
+    "name": "Nebula",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#090F1F",
+        "panelbg": "#19243B",
+        "fg": "#F5F7FC",
+        "accent": "#159BFF",
+        "alt": "#7655E8",
+        "ink": "#090910",
+        "sel": "#18385c",
+        "muted": "#c1c4cb"
+      },
+      {
+        "bg": "#E9EEFF",
+        "panelbg": "#F9FAFF",
+        "fg": "#111E40",
+        "accent": "#1852C6",
+        "alt": "#8062E1",
+        "ink": "#ffffff",
+        "sel": "#d3ddf5",
+        "muted": "#414c6a"
+      }
+    ]
+  }
+]
+const $=id=>document.getElementById(id)
+const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','Versetzte Farbkanten und asymmetrische Formen greifen das Chroma-Logo auf.']]
+const initial={wifi:true,cover:true,lyrics:false,quality:'flac'}
+let state={...initial},saved=null
+const board=$('board')
+$('theme').innerHTML=themes.map((t,i)=>'<option value="'+i+'">'+t.name+'</option>').join('')
+board.innerHTML=options.map(([id,name,description])=>`
+<section class="${id}" data-id="${id}" aria-label="${name}">
+<div class="caption">${id} · ${name}<span>0${id.charCodeAt(0)-64} / 03</span></div>
+<p>${description}</p>
+<article>
+<div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9H4V15H1ZM6 4H9V20H6ZM11 1H14V23H11ZM16 6H19V18H16ZM21 9H24V15H21Z"/></svg>MiiM &nbsp; / &nbsp; OFFLINE</div>
+<h2>Nachtzug</h2><div class="subtitle">Elin Roth · 3 Titel · 12:06</div>
+<div class="row rule"><label><span>Nur im WLAN laden</span><input type="checkbox" role="switch" data-key="wifi"></label></div>
+<fieldset><legend>Zusätzlich speichern</legend>
+<label><input type="checkbox" data-key="cover">Albumcover</label>
+<label><input type="checkbox" data-key="lyrics">Songtexte</label>
+<label><input type="checkbox" disabled>Booklet · nicht verfügbar</label></fieldset>
+<fieldset><legend>Audioqualität</legend><div class="radio">
+<label><input type="radio" name="quality-${id}" value="mp3" data-key="quality">MP3</label>
+<label><input type="radio" name="quality-${id}" value="flac" data-key="quality">FLAC</label>
+</div></fieldset>
+<div class="actions rule"><button type="button" data-action="undo">Verwerfen</button><button type="button" class="primary" data-action="save">Vormerken</button></div>
+<output aria-live="off"></output>
+</article></section>`).join('')
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function sync(){
+ const applied=equal(state,saved)
+ const msg=(applied?'Vorgemerkt':'Auswahl')+' · '+state.quality.toUpperCase()+' · '+(state.wifi?'nur WLAN':'alle Netze')+' · '+(+state.cover + +state.lyrics)+' Extras'
+ board.querySelectorAll('[data-key]').forEach(i=>{i.checked=i.type==='radio'?i.value===state.quality:state[i.dataset.key]})
+ board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.textContent=applied?'Vorgemerkt':'Vormerken'})
+ board.querySelectorAll('[data-action="undo"]').forEach(b=>b.disabled=equal(state,saved||initial))
+ board.querySelectorAll('output').forEach(o=>o.textContent=msg)
+ $('feedback').textContent=msg
+}
+function style(){
+ const t=themes[+$('theme').value],p=t.modes[+$('mode').value]
+ board.dataset.theme=$('theme').value
+ const vars={...p,selText:p.selText||p.fg,line:p.border||p.muted+'66',r:t.radius+'px',panel:t.panel+'px',body:'400 14px/1.55 "'+t.ui+'",sans-serif',title:'700 28px/1.28 "'+t.title+'",serif'}
+ for(const [k,v] of Object.entries(vars))board.style.setProperty('--'+k,v)
+ $('profile').textContent=[...new Set([t.title,t.ui])].join(' + ')+' · Radius '+t.radius
+}
+board.onchange=e=>{
+ const i=e.target,k=i.dataset.key
+ if(!k)return
+ state[k]=i.type==='radio'?i.value:i.checked
+ sync()
+}
+board.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ if(b.dataset.action==='save')saved={...state}
+ else state={...(saved||initial)}
+ sync()
+ if(b.disabled)b.closest('article').querySelector('[role=switch]').focus({preventScroll:true})
+}
+$('layout').onchange=()=>{
+ const v=$('layout').value
+ board.classList.toggle('single',v!=='all')
+ board.querySelectorAll('section').forEach(s=>s.hidden=v!=='all'&&v!==s.dataset.id)
+}
+$('theme').onchange=$('mode').onchange=style
+$('reset').onclick=()=>{saved=null;state={...initial};sync()}
+style();sync()
+</script></html>
