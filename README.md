@@ -20,6 +20,6 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 
 [Klar, Studio und Blütenblatt](components/) · [Interaktive Vorschau](components/bedienelemente.html)
 
-## Schritt 4b · Eingabefelder · Entwurf
+## Schritt 4b · Eingabefelder · freigegeben
 
 [Interaktive Playlist-Vorschau](components/eingabefelder.html) · [Vier Varianten im Vergleich](components/eingabefelder.svg)

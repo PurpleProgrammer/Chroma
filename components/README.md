@@ -35,7 +35,7 @@ Fächer ist ausschliesslich bei Chroma Bloom und nur nach bewusster Auswahl verf
 
 Die Regeln stehen in [control-styles.json](control-styles.json). Fächer als Variante von Blütenblatt speichern. Beim Verlassen von Chroma Bloom gilt für C wieder Standard. Die Vorschau merkt sich die explizite Wahl für Bloom bis zum Neuladen. Die Ansicht «Beide vergleichen» ist nur für die Vorschau bestimmt. Ein Wechsel verändert weder Formulardaten noch die übernommene Auswahl.
 
-## 4b · Eingabefelder · Entwurf zur Auswahl
+## 4b · Eingabefelder · freigegeben
 
 Die [interaktive Vorschau](eingabefelder.html) zeigt sieben Feldtypen beim Bearbeiten einer MiiM-Playlist. Die Eingaben gelten für alle sichtbaren Varianten. Das Passwort lässt sich in jeder Ansicht einzeln einblenden. Bitte nur Testdaten verwenden.
 
@@ -46,4 +46,4 @@ Die [interaktive Vorschau](eingabefelder.html) zeigt sieben Feldtypen beim Bearb
 - Die Überblendung per Regler oder Zahlenfeld auf 0 bis 12 Sekunden einstellen. Bei einer ungültigen Zahl bleibt der Regler auf dem letzten gültigen Wert.
 - Das Freigabepasswort einblenden und das Theme wechseln. Der Wechsel verdeckt das Passwort wieder.
 
-D bleibt eine optionale Variante von C für Chroma Bloom. Die Gestaltung der Eingabefelder ist noch offen.
+D bleibt eine optionale Variante von C für Chroma Bloom. Alle Varianten behalten ihre Feldtypen. Für das Auswahlmenü und seine Optionen gelten immer die Text- und Feldfarben des aktiven Themes. Der helle Hover-Hintergrund der Werkzeugleiste bleibt auf diese Leiste beschränkt.
