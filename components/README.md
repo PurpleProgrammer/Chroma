@@ -56,4 +56,4 @@ Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf
 
 ### Jade Hell · Farbentwurf für 4b
 
-[Vorher und nachher in Blütenblatt](jade-hell.svg). Nur Jade im hellen Modus erhält einen gelben Verlauf im Kopfbereich, goldgelbe Feldkanten in C und einen gelben Reglerbalken. Das Zahlenfeld und fokussierte Eingabefelder sind hellgelb hinterlegt. Die dunkelgrüne Schrift bleibt erhalten. Jade Dunkel bleibt unverändert.
+[Vergleich in Blütenblatt](jade-hell.svg). In Jade Hell übernimmt nur der gefüllte Teil der Reglerspur das bestehende Gold (#C2A15A). Der Griff bleibt dunkelgrün. Jade Dunkel und alle übrigen Farben bleiben unverändert.
