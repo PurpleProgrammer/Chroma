@@ -1,16 +1,16 @@
-# Chroma · Farbstudien 03b
+# Chroma · Farbstudien 03c
 
-[Interaktiver Vergleich](vergleich.html) · Die HTML-Datei im heruntergeladenen Repository öffnen. Die Schriften liegen in `assets/fonts`. Das Muster dient dem visuellen Vergleich und spielt keine Musik ab.
+[Interaktiver Vergleich](vergleich.html) · Die HTML-Datei im heruntergeladenen Repository öffnen. Die Schriften liegen in `assets/fonts`. Die Musiktasten sind nur Beispiele.
 
-![Fünfzehn Farbpaare in Dunkel und Hell](paletten.svg)
+![Alle Entwürfe in Dunkel und Hell](paletten.svg)
 
-Die Grafik isoliert die Farben mit vereinfachten Schriften. Die HTML-Ansicht zeigt die gewählten Schriftprofile, die Papierstruktur und die Details der Auswahl. Mit „Einheitliches Cover“ lässt sich prüfen, wie die Oberfläche mit fremdem Bildmaterial wirkt.
+## Auswahl
 
-## Offene Auswahl
+Die Nummerierung gilt für 03c. Im Direktvergleich stehen die neuen Varianten ihrer bisherigen Fassung gegenüber. «Einheitliches Cover» hält das Albumcover konstant. Die Favoritenliste gilt bis zum Neuladen.
 
-- Chroma Bloom greift die Blüte aus der Wortmarke auf. Chroma Spectrum setzt die Farben als Bänder ein. Beide sind freiwillige App-Themes.
-- Jade Original ist die Referenz für Wald, Salbei und Limette. Die Entwürfe unterscheiden sich auch in Radien und Typografie.
-- Parchment verwendet Naturpapier und Sepia. Nebula und Ember bleiben unverändert. Monochrome ist eine Option je nach Anwendung.
-- Glacier, Scriptorium, Champagne, Copper und Sunset bleiben zum Vergleich verfügbar. Synthwave ist aus der Auswahl entfernt.
+- **01–04** · Chroma Bloom und die Entwürfe Flora, Prisma und Fiesta. Die farbigen Motive sind Teil der Oberfläche.
+- **05–06** · Salbei bisher und Jade Salbei mit satterem Grün bei gleicher Schrift und Form.
+- **07–10** · Parchment bisher und die Papierfarben Leinen, Sand und Kraft mit wärmerem Braun im Dunkelmodus.
+- **11–19** · Nebula, Ember, Monochrome, Champagne, Copper, Chroma Spectrum und die älteren Jade-Alternativen als Referenz.
 
-Die Favoritenliste bleibt bis zum Neuladen erhalten. Die Entwürfe sind noch keine technischen Theme-Dateien.
+Die Grafik zeigt vereinfachte Schriftproben. Die HTML-Ansicht verwendet die Chroma-Schriftprofile und zeigt die Papierstruktur. Alle Entwürfe sind Vorschläge zur visuellen Auswahl.
