@@ -89,11 +89,34 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid var(
 .D .box,.D select{border-radius:18px 6px}
 .D .range input[type=range]{--track:linear-gradient(90deg,transparent var(--pct),var(--line) var(--pct)),linear-gradient(90deg,#ffb820,#ff622b,#ed267d,#9747f5,#327ad8,#11ac8c)}
 .D .box:focus-within,.D select:focus-visible{box-shadow:0 5px 0 #ee557c}
-.fan{position:relative;width:32px;height:32px;display:inline-block;flex:none;pointer-events:none}
-.fan i{position:absolute;left:34%;bottom:50%;width:32%;height:49%;border-radius:60% 60% 10% 60%;background:var(--petal);transform-origin:50% 100%;opacity:.94;transform:rotate(calc(var(--angle)*.22 - 42deg));transition:transform 180ms}
-.D article:focus-within .fan i{transform:rotate(var(--angle))}
-.fan:after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--bg)}
+
+[data-theme="0"] article{background-image:radial-gradient(ellipse 85% 28% at 100% 0%,color-mix(in srgb,var(--b3) 22%,transparent),transparent),radial-gradient(ellipse 65% 28% at 0% 0%,color-mix(in srgb,var(--b1) 16%,transparent),transparent)}
+[data-theme="0"] .field{--alt:var(--accent);--panelbg:color-mix(in srgb,var(--accent) 9%,var(--base-field))}
+[data-theme="0"] .field label,[data-theme="0"] .box svg{color:var(--accent)}
+[data-theme="0"] .box,[data-theme="0"] article select{border-color:color-mix(in srgb,var(--accent) 74%,var(--panelbg))}
+[data-theme="0"] .D .box:focus-within,[data-theme="0"] .D select:focus-visible{box-shadow:0 5px 0 var(--accent)}
 .D .kicker{height:26px}
+.D .kicker svg{width:76px;height:29px}
+.mark{width:40px;height:40px;border-radius:50%;filter:saturate(1.22)}
+#board[data-logo="flower"] .D .kicker svg,#board:not([data-logo="flower"]) .mark{display:none}
+[data-theme="0"] .field:nth-of-type(2){--accent:var(--b0)}
+[data-theme="0"] .field:nth-of-type(3){--accent:var(--b1)}
+[data-theme="0"] .field:nth-of-type(4){--accent:var(--b2)}
+[data-theme="0"] .field:nth-of-type(5){--accent:var(--b3)}
+[data-theme="0"] .field:nth-of-type(6){--accent:var(--b4)}
+[data-theme="0"] .field:nth-of-type(7){--accent:var(--b5)}
+[data-theme="0"] .kicker rect:nth-child(1){fill:var(--b0)}
+[data-theme="0"] .kicker rect:nth-child(2){fill:var(--b0)}
+[data-theme="0"] .kicker rect:nth-child(3){fill:var(--b1)}
+[data-theme="0"] .kicker rect:nth-child(4){fill:var(--b1)}
+[data-theme="0"] .kicker rect:nth-child(5){fill:var(--b2)}
+[data-theme="0"] .kicker rect:nth-child(6){fill:var(--b2)}
+[data-theme="0"] .kicker rect:nth-child(7){fill:var(--b3)}
+[data-theme="0"] .kicker rect:nth-child(8){fill:var(--b3)}
+[data-theme="0"] .kicker rect:nth-child(9){fill:var(--b4)}
+[data-theme="0"] .kicker rect:nth-child(10){fill:var(--b4)}
+[data-theme="0"] .kicker rect:nth-child(11){fill:var(--b5)}
+[data-theme="0"] .kicker rect:nth-child(12){fill:var(--b5)}
 [data-theme="2"] article{border-left:4px double var(--alt)}
 [data-theme="5"] article{background-image:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--alt) 14%,transparent),transparent 36%)}
 footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
@@ -102,7 +125,7 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 @media(max-width:740px){#board,#board.three{grid-template-columns:minmax(0,1fr)}section>p{min-height:0}.tools label{width:100%;justify-content:space-between}select{max-width:64%}article select{max-width:100%}}
 @media(pointer:coarse){article{--hit:48px;font-size:16px}.tools button,.tools select{min-height:48px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(forced-colors:active){.range input[type=range]{appearance:auto}.box{border-color:CanvasText}.fan{display:none}}
+@media(forced-colors:active){.range input[type=range]{appearance:auto}.box{border-color:CanvasText}}
 </style>
 <main>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04b &nbsp; / &nbsp; Eingabefelder</span></header>
@@ -113,6 +136,7 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 <label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
 <label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
 <label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
+<label id="logoChoice">Logo D <select id="logo"><option value="wave">MiiM · Welle</option><option value="flower">Chroma · Blüte</option></select></label>
 <button id="reset">Zurücksetzen</button>
 </div>
 <div id="board"></div>
@@ -314,16 +338,14 @@ eye:'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
 hide:'<path d="M3 3l18 18M2 12Q12 -3 22 12Q12 27 2 12Z"/>'
 }
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>'
-const styles=[['A','Klar','Durchgehende Konturen und ein runder Schieber.'],['B','Studio','Vertiefte Felder und ein Regler mit Sekundenskala.'],['C','Blütenblatt','Asymmetrische Ecken und versetzte Farbkanten.'],['D','Fächer','Beim Fokussieren öffnet sich die Blüte. Die Skala zeigt das Farbspektrum.']]
+const styles=[['A','Klar','Durchgehende Konturen und ein runder Schieber.'],['B','Studio','Vertiefte Felder und ein Regler mit Sekundenskala.'],['C','Blütenblatt','Asymmetrische Ecken und versetzte Farbkanten.'],['D','Fächer','Das Logo und die Skala zeigen das Farbspektrum.']]
 const tracks=[['Letztes Licht','04:12'],['Über den Pass','03:48'],['Am Zürichsee','05:06'],['Nachtzug','03:27'],['Lichter am See','02:55']]
 const initial={title:'Letzter Zug nach Zürich',search:'',order:'manual',seconds:'5',notes:'Für die Fahrt über den Pass.',secret:'Nachtfahrt!'}
-const colors=['#ffb820','#ff622b','#ed267d','#9747f5','#327ad8','#11ac8c']
-const fan='<span class="fan" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--petal:${colors[i>>1]};--angle:${30*i}deg"></i>`).join('')+'</span>'
 $('theme').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')
 board.innerHTML=styles.map(([id,name,desc])=>`<section class="${id}" data-id="${id}" aria-label="${name}">
 <div class="caption">${id} · ${name}<span>${id==='D'?'Bloom exklusiv':''}</span></div><p>${desc}</p>
 <article>
-<div class="kicker">MiiM &nbsp; / &nbsp; PLAYLIST ${id==='D'?fan:'<svg viewBox="0 0 62 24" aria-hidden="true">'+[6,11,17,7,14,22,10,6,16,9,5,12].map((h,j)=>`<rect x="${5*j}" y="${12-h/2}" width="3" height="${h}" rx="1.5"/>`).join('')+'</svg>'}</div>
+<div class="kicker">MiiM &nbsp; / &nbsp; PLAYLIST ${id==='D'?'<img class="mark" alt="">':''}${'<svg viewBox="0 0 62 24" aria-hidden="true">'+[6,11,17,7,14,22,10,6,16,9,5,12].map((h,j)=>`<rect x="${5*j}" y="${12-h/2}" width="3" height="${h}" rx="1.5"/>`).join('')+'</svg>'}</div>
 <h2>Playlist bearbeiten</h2>
 <div class="field"><label for="title${id}">Name</label><div class="box"><input data-key="title" id="title${id}" required maxlength="48" aria-describedby="errTitle${id}"></div><div class="err" id="errTitle${id}" hidden>Bitte gib der Playlist einen Namen.</div></div>
 <div class="field"><label for="search${id}">Titel suchen</label><div class="box">${icon('search')}<input data-key="search" id="search${id}" type="search" autocomplete="off" placeholder="5 Titel durchsuchen" aria-controls="results${id}"><button data-action="clear" aria-label="Suche löschen">${icon('clear')}</button></div>
@@ -333,6 +355,8 @@ board.innerHTML=styles.map(([id,name,desc])=>`<section class="${id}" data-id="${
 <div class="field"><div class="line"><label for="notes${id}">Beschreibung</label><span id="length${id}"></span></div><div class="box"><textarea id="notes${id}" data-key="notes" rows="2" maxlength="160" placeholder="Notiz zur Playlist"></textarea></div></div>
 <div class="field"><label for="secret${id}">Freigabepasswort</label><div class="box"><input type="password" id="secret${id}" autocomplete="off" data-key="secret" aria-describedby="demo${id}"><button data-action="reveal" aria-label="Passwort anzeigen" aria-pressed="false">${icon('eye')}</button></div><div class="hint" id="demo${id}">Nur Testdaten verwenden.</div></div>
 </article></section>`).join('')
+document.querySelector('.mark').src=document.querySelector('.identity img').src
+$('logo').onchange=()=>board.dataset.logo=$('logo').value
 let state,lastTime
 function find(q,order){
  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
@@ -398,6 +422,9 @@ function style(){
  const t=themes[+$('theme').value],p=t.modes[+$('mode').value]
  board.dataset.theme=$('theme').value
  board.style.setProperty('--menu-scheme',$('mode').value==='0'?'dark':'light')
+ const spectrum=[["#ff9874", "#ff84bd", "#c19bff", "#80bfff", "#56e2c0", "#ffcf56"], ["#a33912", "#ad1658", "#6e38ae", "#135ca7", "#006853", "#875000"]][+$('mode').value]
+ spectrum.forEach((color,i)=>board.style.setProperty('--b'+i,color))
+ board.style.setProperty('--base-field',p.panelbg)
  const vars={...p,selText:p.selText||p.fg,line:p.border||p.muted+'66',r:t.radius+'px',panel:t.panel+'px',body:'400 14px/1.55 "'+t.ui+'",sans-serif',title:'700 28px/1.28 "'+t.title+'",serif'}
  for(const [k,v] of Object.entries(vars))board.style.setProperty('--'+k,v)
  $('profile').textContent=[...new Set([t.title,t.ui])].join(' + ')+' · Radius '+t.radius
@@ -408,6 +435,7 @@ function showControls(){
  $('variants').hidden=!eligible
  $('effect').disabled=!eligible
  const visible=v==='all'?(themes[+$('theme').value].name==='Chroma Bloom'?'ABCD':'ABC'):eligible?$('effect').value:v
+ $('logoChoice').hidden=!visible.includes('D')
  board.classList.toggle('four',visible.length===4)
  board.classList.toggle('three',visible.length===3)
  board.classList.toggle('single',visible.length===1)

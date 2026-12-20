@@ -47,3 +47,7 @@ Die [interaktive Vorschau](eingabefelder.html) zeigt sieben Feldtypen beim Bearb
 - Das Freigabepasswort einblenden und das Theme wechseln. Der Wechsel verdeckt das Passwort wieder.
 
 D bleibt eine optionale Variante von C für Chroma Bloom. Alle Varianten behalten ihre Feldtypen. Für das Auswahlmenü und seine Optionen gelten immer die Text- und Feldfarben des aktiven Themes. Der helle Hover-Hintergrund der Werkzeugleiste bleibt auf diese Leiste beschränkt.
+
+### Chroma Bloom · Farbentwurf für 4b
+
+Sechs Farben verbinden Beschriftung, Kontur und Fokus der jeweiligen Feldgruppe. Im hellen Modus sind die Akzente dunkler. Die MiiM-Wellenform trägt alle sechs Farben. In D lässt sich in der Vorschau unter «Logo D» auch die originale Chroma-Blüte auswählen. Die Auswahl dient dem Vergleich. Die übrigen Themes und die zentralen Farbwerte bleiben unverändert.
