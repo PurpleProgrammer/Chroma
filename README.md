@@ -9,3 +9,7 @@ Chroma ist das plattformübergreifende Designsystem von PurpleProgrammer. Es ver
 [Gestaltungsregeln](foundations/) · [Werte für Claude und Apps](foundations/tokens.json) · [Vorschau](foundations/preview.html)
 
 Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen Formen, Abständen und Eingabearten. Hinweise zum Öffnen stehen in den Gestaltungsregeln.
+
+## Theme-Vergleich · Entwurf 03a
+
+[Elf Farbpaare ansehen](themes/) · [Interaktive Albumansicht](themes/vergleich.html)
