@@ -1,6 +1,6 @@
 # Chroma · Design-Grundlagen
 
-**Entwurf 0.1 zur Auswahl.** [tokens.json](tokens.json) enthält die gemeinsamen Werte. [preview.html](preview.html) zeigt die Auswirkungen auf eine Dateiliste. Für die lokale Vorschau im Projektordner `python -m http.server 8000 --bind 127.0.0.1` starten und [Vorschau öffnen](http://127.0.0.1:8000/foundations/preview.html).
+**Entwurf 0.2 zur Auswahl.** [tokens.json](tokens.json) enthält die gemeinsamen Werte. [preview.html](preview.html) zeigt die Auswirkungen auf eine Dateiliste. Für die lokale Vorschau im Projektordner `python -m http.server 8000 --bind 127.0.0.1` starten und [Vorschau öffnen](http://127.0.0.1:8000/foundations/preview.html).
 
 ## Was eine App übernimmt
 
@@ -30,7 +30,7 @@ Bedienhöhe = Maximum aus Aktion, Eingabeziel und tatsächlichem Platzbedarf. Ze
 
 ## Schrift und Form
 
-Standard ist lokal verfügbares Inter mit System-Fallback. Alternativ für Überschriften Georgia. Pfade, Zeitcodes und technische Werte erhalten Monospace. Zahlen in Spalten mit gleich breiten Ziffern setzen. Keine Schrift zur Laufzeit herunterladen.
+Das bevorzugte Profil E kombiniert Fraunces für Titel und Abschnittsüberschriften mit DM Sans für Fliesstext, Navigation und Bedienelemente. Pfade, Zeitcodes und technische Werte erhalten Monospace. Zahlen in Spalten mit gleich breiten Ziffern setzen. Schriften mit der App ausliefern. Die [lokalen Originaldateien und Lizenzen](../assets/fonts/) entsprechen dem Schriftvergleich. Bei fehlendem Gewicht 600 verwendet die Vorschau den verfügbaren fetten Schnitt 700.
 
 Die Skala reicht von 12/18 für Zusatzinfos über 14/22 für Bedienoberflächen und 16/24 für Lesetext bis 20/28 und 28/36 für Überschriften. Erste Zahl = Schriftgrösse, zweite = Zeilenhöhe. Alle Rollen samt Zeilenhöhe mit dem Faktor input.body / 14 und der persönlichen Schriftvergrösserung skalieren. Für Texteingaben mindestens 16 bei Touch. Bei 200 % Textgrösse bleiben Aktionen und Inhalt erreichbar.
 
@@ -60,6 +60,16 @@ Ein Profil je Theme, identisch in Hell und Dunkel. Kreise bleiben für runde Mot
 
 Themes dürfen eigene Formen und Schriftvorgaben mitbringen. Nutzer können Schriftprofil, Form und Dichte unabhängig wählen. Jede Option bietet „Vom Theme übernehmen“. Nur explizite Abweichungen speichern und beim Themewechsel behalten. Beim Zurücksetzen einer einzelnen Option bleibt die übrige Auswahl erhalten. Priorität von niedrig nach hoch ist Systemstandard, App-Vorgabe, Theme, persönliche Auswahl, Anforderungen an die Bedienbarkeit.
 
-Die aktuelle Sans-Schrift ist ein vorläufiger Vergleichswert. Die Entscheidung über die Standardschrift steht aus. Die sechs Kandidaten sind Inter, IBM Plex Sans, Manrope, Space Grotesk mit IBM Plex Sans, Fraunces mit DM Sans und Space Grotesk durchgehend.
+### Schriftwahl pro Projekt
+
+| Profil | ID | Titel und Abschnitt | Bedienung und Text |
+| --- | --- | --- | --- |
+| E · bevorzugt | `editorial` | Fraunces | DM Sans |
+| A | `inter` | Inter | Inter |
+| B | `plex` | IBM Plex Sans | IBM Plex Sans |
+
+Wenn ein Projekt keine eigene Wahl trifft, gilt E. Für eine neue App die drei Profile mit ihren realen Inhalten vergleichen. Eine bestehende App behält ihre bewusste Schriftwahl. Die Chroma-Wortmarke bleibt unverändert.
+
+Für Claude und Rust gilt der Schlüssel `fontProfile` aus `tokens.json`. Zuerst die Profil-ID nach obiger Priorität bestimmen. Bei `theme` die nächsttiefere Ebene verwenden. Unbekannte IDs auf `defaults.fontProfile` zurückführen. In `fontProfiles` bezeichnet `heading` die Schrift für `title` und `section`, `ui` alle übrigen Rollen ausser `code`. Für Titel die Fallback-Liste aus `fonts[profile.fallback]` anhängen, für Bedienung `fonts.sans`, für Code ausschliesslich `fonts.mono` verwenden.
 
 [Gestaltungsprinzipien und Prüffragen für Claude](gestaltungsprinzipien.md)

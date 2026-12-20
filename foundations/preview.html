@@ -1,6 +1,14 @@
 <!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chroma · Design-Grundlagen</title>
 <style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/IBMPlexSans-400.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/IBMPlexSans-700.ttf') format('truetype')}
+@font-face{font-family:'Fraunces';font-weight:700;font-display:swap;src:url('../assets/fonts/Fraunces-700.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/DMSans-400.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/DMSans-700.ttf') format('truetype')}
+
 *{box-sizing:border-box}body{margin:0;background:#f9f6ee;color:#241d2b;font:16px system-ui}body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#8f30ca,#2857c3,#008f85,#f0c501,#ff7121,#d71969)}
 main{max-width:1180px;margin:auto;padding:32px 4%}header,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #d9d4ca;padding-bottom:20px}header strong,h1{font-family:Georgia,serif;letter-spacing:-.045em}header strong{font-size:32px}header span,small{font-size:13px;color:#5a5163}h1{font-size:clamp(34px,5vw,60px);margin:32px 0 8px}p{line-height:1.5;margin:0 0 26px;color:#5a5163}.grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}aside{display:grid;gap:16px;align-content:start}label{display:grid;gap:6px;font-size:14px;font-weight:600}select,button{font:inherit;color:inherit;background:white;border:1px solid #857b8d;border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer;max-width:100%}button:hover,select:hover{background:#f3eafd}button:focus-visible,select:focus-visible{outline:3px solid #673599;outline-offset:3px}
 section{background:#e9e5ef;border-radius:20px;padding:var(--margin);min-width:0;overflow-wrap:anywhere}article{background:white;border:1px solid #d4cfdd;border-radius:var(--panel);padding:var(--pad);font:var(--body);color:#201d2b}h2{font:var(--title);margin:0}article button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control);overflow-wrap:anywhere;min-width:var(--target);border-radius:var(--radius);font:var(--label);padding:4px var(--gap);transition:background-color var(--duration)}article button:focus-visible{outline-width:var(--ring);outline-offset:var(--offset)}.primary{background:#593594;color:white;border-color:transparent}.primary:hover{background:#452873}svg{width:var(--icon);height:var(--icon);flex:none}article .line{gap:var(--gap)}.files{margin:var(--pad) 0}.file{flex-wrap:wrap;width:100%;text-align:left;justify-content:flex-start;border:1px solid transparent;min-height:var(--row);font:var(--body);gap:var(--gap)}.file[aria-pressed=true]{background:#eee8fb;color:#432577;border-color:#8055bd}.file span{flex:1 1 35%;min-width:0}.file b{font:var(--code)}.file:not([aria-pressed=true]) .tick{visibility:hidden}.bottom{border-top:1px solid #ded9e3;padding-top:var(--pad)}output{font:var(--body)}footer{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}footer span{background:#fff9;padding:6px 10px;border-radius:6px;font-size:14px}#reset{background:transparent}#reset:hover{background:white}
@@ -8,7 +16,7 @@ section{background:#e9e5ef;border-radius:20px;padding:var(--margin);min-width:0;
 @media(max-width:580px){.file{flex-wrap:wrap}.file b{width:100%;padding-left:0}.file span{flex-basis:50%}article{padding:min(var(--pad),14px)}}
 @media(prefers-reduced-motion:reduce){article button{transition:none}}
 </style>
-<main><header><strong>Chroma</strong><span>Purple Design System &nbsp; / &nbsp; Entwurf 0.1</span></header>
+<main><header><strong>Chroma</strong><span>Purple Design System &nbsp; / &nbsp; Entwurf 0.2</span></header>
 <h1>Design-Grundlagen</h1><p>Vergleiche dieselbe Dateiliste in verschiedenen Grössen und Formen. Wähle Dateien aus und prüfe den Fokus mit der Tabulatortaste.</p>
 <div class="grid"><aside id="settings"></aside><section hidden id="sample"><article>
 <div class="line"><h2>Projekte</h2><button id="all">Alle auswählen</button></div>
@@ -20,7 +28,7 @@ section{background:#e9e5ef;border-radius:20px;padding:var(--margin);min-width:0;
 const $=id=>document.getElementById(id)
 async function start(){
 const t=await (await fetch('tokens.json')).json()
-const options={density:['Dichte','compact:Kompakt','standard:Standard','roomy:Grosszügig'],shape:['Form','precise:Präzise','balanced:Ausgewogen','soft:Weich'],input:['Eingabe','pointer:Desktop','touch:Touch','tv:TV'],heading:['Titel','sans:Sans Serif','serif:Serif'],scale:['Schriftgrösse','1:100 %','1.5:150 %','2:200 %']}
+const options={density:['Dichte','compact:Kompakt','standard:Standard','roomy:Grosszügig'],shape:['Form','precise:Präzise','balanced:Ausgewogen','soft:Weich'],input:['Eingabe','pointer:Desktop','touch:Touch','tv:TV'],fontProfile:['Schriftprofil',...Object.entries(t.fontProfiles).map(([id,p])=>id+':'+p.label)],scale:['Schriftgrösse','1:100 %','1.5:150 %','2:200 %']}
 for(const [id,[name,...items]] of Object.entries(options)){
 let label=document.createElement('label');label.textContent=name
 let menu=document.createElement('select');menu.id=id
@@ -35,7 +43,10 @@ let control=Math.max(i.target,d.control),row=Math.max(control,i.row,d.row)
 let set=(key,v)=>$('sample').style.setProperty('--'+key,v)
 for(let [k,v] of Object.entries({...d,...i,panel:s.panel,radius:s.control,control,row}))set(k,v+'px')
 for(let [k,v] of Object.entries(t.type)){
-let family=t.fonts[k==='title'?$('heading').value:k==='code'?'mono':'sans'].join(',')
+const profile=t.fontProfiles[$('fontProfile').value] || t.fontProfiles[t.defaults.fontProfile]
+const heading=k==='title'||k==='section'
+const stack=heading?[profile.heading,...t.fonts[profile.fallback]]:[profile.ui,...t.fonts.sans]
+let family=k==='code'?t.fonts.mono.join(','):[...new Set(stack)].join(',')
 set(k,v.weight+' '+(v.size*f/16)+'rem/'+(v.line/v.size)+' '+family)}
 set('duration',t.motion.full.feedback+'ms')
 $('metrics').innerHTML=['Aktion ab '+control,'Zeile ab '+row,'Feldradius '+s.control,'Gruppenradius '+s.panel,'Abstand '+d.gap].map(x=>'<span>'+x+'</span>').join('')
