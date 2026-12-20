@@ -27,3 +27,7 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 ## Schritt 4c · Navigation · freigegeben
 
 [Interaktive Musikbibliothek](components/navigation.html) · [Blütenblatt, Fächer und vier Tab-Stile](components/navigation.svg)
+
+## Schritt 4d · Dialoge und Rückmeldungen · Entwurf
+
+[Interaktiver Album-Download](components/rueckmeldungen.html) · [Vier Ladeanzeigen im Vergleich](components/rueckmeldungen.svg)

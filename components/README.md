@@ -73,3 +73,16 @@ Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf
 A markiert den aktiven Tab mit einer Linie. B nutzt eine vertiefte Schalterleiste. C nutzt die Blattform mit versetzter Farbkante. D ergänzt den aktiven Tab um einen kleinen Fächer. D bleibt eine optionale Variante von C für Chroma Bloom. Bei reduzierter Bewegung erscheint der Fächer unmittelbar. Die Wahl «Alle vergleichen» ist eine Vorschaufunktion.
 
 In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und der unteren Navigation. Bei D trägt auch die Beschriftung jedes Ziels dessen Farbe. Albumtitel, Tabs, Songtitel, Menü und Blättern nutzen die Bloom-Palette. Die Zeilen behalten neutrale Zusatzangaben. Die aktive Auswahl bleibt durch Form und Schriftstärke erkennbar.
+
+## 4d · Dialoge und Rückmeldungen · Entwurf zur Auswahl
+
+[Download von «Nachtfahrt» ausprobieren](rueckmeldungen.html). Die Simulation verwendet keine Netzwerkverbindung. Alle sichtbaren Varianten teilen sich Fortschritt und Zustand. Beim Wechsel von Theme oder Stil bleibt der Download erhalten.
+
+![Bestätigung, laufender Download und die vier Ladeanzeigen bei 60 Prozent](rueckmeldungen.svg)
+
+- «Leer» zeigt den Offline-Bereich ohne gespeicherte Musik. «Album herunterladen» öffnet einen modalen Bestätigungsdialog mit Fokus auf Abbrechen. Escape schliesst den Dialog. «Bestätigung» zeigt denselben Inhalt direkt in allen Karten zum Vergleich.
+- «Laden» startet bei 32 Prozent. «Pause» hält den Fortschritt an. «Netz trennen» zeigt einen Fehler und «Erneut versuchen» setzt beim letzten Wert fort.
+- «Warnung» simuliert fehlendes WLAN. Die Entscheidung zum Laden über Mobilfunk ist explizit.
+- «Erfolg» bleibt sichtbar, bis die Offline-Kopie entfernt oder ein anderer Zustand ausgewählt wird. «Toast» zeigt eine zusätzliche Kurzmeldung. Beim Überfahren oder Fokussieren bleibt diese stehen. Die Infotaste zeigt den Speicherbedarf per Maus, Tastatur oder Berührung.
+
+A nutzt einen Ring, B eine Pegelanzeige und C eine pulsierende Blüte. D bleibt eine optionale Untervariante von C für Chroma Bloom. Das Blatt auf der Fortschrittsleiste übernimmt dort den Farbton an seiner Position. Bei reduzierter Bewegung entfallen die wiederholten Animationen. Balken und Prozentwert bleiben sichtbar.
