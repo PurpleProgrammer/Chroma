@@ -16,6 +16,6 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 
 ![Chroma Bloom, Jade, Parchment, Ember, Monochrome und Nebula](themes/paletten.svg)
 
-## Schritt 4a · Bedienelemente zur Auswahl
+## Schritt 4a · Bedienelemente · freigegeben
 
-[Blütenblatt und Fächer vergleichen](components/) · [Interaktive Vorschau](components/bedienelemente.html)
+[Klar, Studio und Blütenblatt](components/) · [Interaktive Vorschau](components/bedienelemente.html)

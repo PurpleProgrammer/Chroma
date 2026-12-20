@@ -142,12 +142,13 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 </style>
 <main>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04a &nbsp; / &nbsp; Bedienelemente</span></header>
-<h1>Blütenblatt und Fächer</h1>
-<p>Schalte «Nur im WLAN laden» aus und wieder ein. Beobachte dabei den Schalter und die Blüte rechts oben. Deine Auswahl gilt in allen drei Ansichten. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
+<h1>Bedienelemente</h1>
+<p>Wähle einen Stil oder vergleiche alle drei. Bei Chroma Bloom kannst du unter «Blütenblatt» die Variante «Fächer» ausprobieren. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
 <label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Ansicht <select id="layout"><option value="CD">C und D vergleichen</option><option value="all">Alle vergleichen</option><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="D">D · Fächer</option></select></label>
+<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C" selected>C · Blütenblatt</option><option value="all">A, B und C vergleichen</option></select></label>
+<label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
 <button id="reset">Zurücksetzen</button>
 </div>
 <div id="board"></div>
@@ -342,7 +343,7 @@ const themes=[
   }
 ]
 const $=id=>document.getElementById(id)
-const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','Versetzte Farbkanten und asymmetrische Formen greifen das Chroma-Logo auf.'],['D','Fächer','Die Blüte öffnet sich beim Einschalten. Auch das Häkchen bekommt einen Kranz aus Blättern.']]
+const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','Versetzte Farbkanten und asymmetrische Formen greifen das Chroma-Logo auf.'],['D','Fächer','Die Blüte öffnet sich beim Einschalten des WLAN-Schalters. Auch das Häkchen bekommt einen Kranz aus Blättern.']]
 const initial={wifi:true,cover:true,lyrics:false,quality:'flac'}
 let state={...initial},saved=null
 const flower='<span class="fan" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--petal:var(--p${1+Math.floor(i/2)});--angle:${30*i}deg"></i>`).join('')+'</span>'
@@ -350,7 +351,7 @@ const board=$('board')
 $('theme').innerHTML=themes.map((t,i)=>'<option value="'+i+'">'+t.name+'</option>').join('')
 board.innerHTML=options.map(([id,name,description])=>`
 <section class="${id}" data-id="${id}" aria-label="${name}">
-<div class="caption">${id} · ${name}${id==='C'?' · Favorit':id==='D'?' · Experiment':''}<span>0${id.charCodeAt(0)-64} / 04</span></div>
+<div class="caption">${id==='D'?'C · Blütenblatt':id+' · '+name}<span>${id==='D'?'Fächer':id==='C'?'Standard':''}</span></div>
 <p>${description}</p>
 <article>
 <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9H4V15H1ZM6 4H9V20H6ZM11 1H14V23H11ZM16 6H19V18H16ZM21 9H24V15H21Z"/></svg>MiiM &nbsp; / &nbsp; OFFLINE${id==='D'?flower:''}</div>
@@ -398,12 +399,17 @@ board.onclick=e=>{
  sync()
  if(b.disabled)b.closest('article').querySelector('[role=switch]').focus({preventScroll:true})
 }
-$('layout').onchange=()=>{
+function showControls(){
  const v=$('layout').value
- board.classList.toggle('single',v!=='all'&&v!=='CD')
- board.querySelectorAll('section').forEach(s=>s.hidden=v!=='all'&&!v.includes(s.dataset.id))
+ const eligible=v==='C' && themes[+$('theme').value].name==='Chroma Bloom'
+ $('variants').hidden=!eligible
+ $('effect').disabled=!eligible
+ const visible=v==='all'?'ABC':eligible?$('effect').value:v
+ board.classList.toggle('single',visible.length===1)
+ board.querySelectorAll('section').forEach(s=>s.hidden=!visible.includes(s.dataset.id))
 }
-$('theme').onchange=$('mode').onchange=style
+$('layout').onchange=$('effect').onchange=showControls
+$('theme').onchange=$('mode').onchange=()=>{style();showControls()}
 $('reset').onclick=()=>{saved=null;state={...initial};sync()}
-$('layout').onchange();style();sync()
+showControls();style();sync()
 </script></html>

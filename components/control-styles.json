@@ -1,0 +1,16 @@
+{
+  "styles": [
+    {"id":"clear","label":"Klar"},
+    {"id":"studio","label":"Studio"},
+    {
+      "id":"petal",
+      "label":"Blütenblatt",
+      "defaultVariant":"standard",
+      "variants":[
+        {"id":"standard","label":"Standard"},
+        {"id":"fan","label":"Fächer","onlyThemes":["chroma-bloom"],"optIn":true,"fallback":"standard","reducedMotion":"instant"}
+      ]
+    }
+  ],
+  "preferredStyle":"petal"
+}

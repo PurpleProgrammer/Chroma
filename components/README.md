@@ -1,10 +1,10 @@
 # 4a · Bedienelemente
 
-**Stand 4a** · A, B und C bleiben wählbar. C ist der Favorit. D ist ein zusätzlicher Entwurf zur Erprobung. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Die sechs Themes bleiben unverändert.
+**Stand 4a** · A, B und C bleiben wählbar. C ist der Favorit. Fächer ist die optionale Untervariante von C für Chroma Bloom. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Die sechs Themes bleiben unverändert.
 
 ![Vereinfachte Gegenüberstellung mit Chroma Bloom im Dunkelmodus](vergleich.svg)
 
-[bedienelemente.html](bedienelemente.html) im heruntergeladenen Repository öffnen. Schriftdateien und Logo liegen unter `assets/`. Die Startansicht vergleicht C und D. Über „Ansicht“ lassen sich A, B, C und D einzeln oder gemeinsam betrachten. Das Beispiel arbeitet lokal und speichert keine Auswahl über das Neuladen hinaus.
+[bedienelemente.html](bedienelemente.html) im heruntergeladenen Repository öffnen. Schriftdateien und Logo liegen unter `assets/`. Die Startansicht zeigt Blütenblatt in der Standardausführung. Unter «Stil» stehen Klar, Studio, Blütenblatt und der Vergleich aller drei bereit. Bei Chroma Bloom und Stil C enthält das zweite Menü Standard, Fächer und den direkten Vergleich. Das Beispiel arbeitet lokal und speichert keine Auswahl über das Neuladen hinaus.
 
 | Entwurf | Merkmal | Worauf beim Vergleich achten? |
 | --- | --- | --- |
@@ -21,10 +21,14 @@
 
 Die Übersicht ist eine vereinfachte Zeichnung. Die HTML-Datei enthält die vollständigen Zustände und Schriftprofile. Die Farbwerte stammen aus dem freigegebenen Theme-Vergleich. Für die Prüfung wurden Auswahl, Rücknahme und Zurücksetzen mit simulierten Eingaben getestet. Die visuelle Prüfung im Browser steht aus.
 
-## D · Fächer
+## C · Blütenblatt – Variante Fächer
 
 ![Vereinfachte Darstellung von zwei Zuständen in Chroma Bloom](faecher.svg)
 
 Der Schalter bewegt eine Blüte zwischen zwei Positionen. Der Fächer im Kopf öffnet sich mit dem WLAN-Schalter. Ausgewählte Checkboxen erhalten einen Blütenkranz und ein kontrastierendes Häkchen. Die Audioqualität wird durch zwei beschriftete Radiobuttons mit einer stilisierten Schallplatte dargestellt. Die Hauptaktion fächert sich bei Fokus oder Mausberührung auf.
 
-Nur Chroma Bloom verwendet das volle Spektrum. Die anderen Themes verwenden ihre eigenen Farben. Bei reduzierter Bewegung wechseln die Zustände unmittelbar. Das Experiment ist noch nicht als Standard freigegeben.
+Fächer ist ausschliesslich bei Chroma Bloom und nur nach bewusster Auswahl verfügbar. Bei reduzierter Bewegung wechseln die Zustände unmittelbar. Die Bedienelemente bleiben über Position, Häkchen und Beschriftung verständlich.
+
+### Umsetzung für Claude
+
+Die Regeln stehen in [control-styles.json](control-styles.json). Fächer als Variante von Blütenblatt speichern. Beim Verlassen von Chroma Bloom gilt für C wieder Standard. Die Vorschau merkt sich die explizite Wahl für Bloom bis zum Neuladen. Die Ansicht «Beide vergleichen» ist nur für die Vorschau bestimmt. Ein Wechsel verändert weder Formulardaten noch die übernommene Auswahl.
