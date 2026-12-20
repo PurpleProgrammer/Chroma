@@ -36,7 +36,7 @@ article{position:relative;isolation:isolate;background:var(--bg);color:var(--fg)
 article :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 article button,article input,article label{cursor:pointer}
 article label{display:flex;align-items:center;min-height:var(--hit);gap:12px}
-article label span{min-width:0}
+.lever{display:flex}article label span{min-width:0}
 article h2{font:var(--title);margin:5px 0 3px;letter-spacing:-.03em}
 .subtitle,.kicker,output{color:var(--muted)}
 .kicker{font-size:12px;letter-spacing:.1em;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -98,15 +98,56 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 @media(pointer:coarse){article{--hit:48px;font-size:16px}.tools button,.tools select{min-height:48px}}
 @media(prefers-reduced-motion:reduce){article *{transition:none!important}article button:active:enabled{transform:none!important}}
 @media(forced-colors:active){article input{appearance:auto}article input:after{display:none!important}}
+#board{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1080px;margin:auto}
+#board.single{grid-template-columns:minmax(0,580px)}
+@media(max-width:790px){#board{grid-template-columns:minmax(0,1fr)}}
+.D article{--p1:var(--accent);--p2:var(--alt);--p3:var(--fg);--p4:var(--accent);--p5:var(--alt);--p6:var(--fg);border-radius:var(--panel) 44px var(--panel) var(--panel)}
+[data-theme="0"] .D article{--p1:#ffb820;--p2:#ff622b;--p3:#ed267d;--p4:#9747f5;--p5:#327ad8;--p6:#11ac8c}
+.D .kicker{position:relative}
+.fan{position:relative;display:inline-block;flex:none;width:38px;height:38px;pointer-events:none}
+.fan i{position:absolute;left:34%;bottom:50%;width:32%;height:49%;border-radius:65% 65% 14% 65%;background:var(--petal);opacity:.9;transform-origin:50% 100%;transform:rotate(var(--angle));transition:transform 240ms cubic-bezier(.2,0,0,1)}
+.fan:after{content:"";position:absolute;inset:38%;background:var(--bg);border-radius:50%}
+.D .kicker .fan{position:absolute;right:6px;top:0;transform:scale(1.7) rotate(-18deg);transform-origin:top right}
+.D article:not(:has(input[role=switch]:checked)) .kicker i{transform:rotate(calc(var(--angle)*.22 - 42deg))}
+.D .lever{display:flex;position:relative;align-items:center}
+.D input[role=switch]{width:65px;height:30px;background:var(--panelbg);border-radius:28px;border:2px solid var(--muted)}
+.D input[role=switch]:checked{background:var(--sel);border-color:var(--accent)}
+.D input[role=switch]:after{display:none}
+.D .lever .fan{position:absolute;left:-3px;top:-4px;transform:scale(.6);transition:transform 240ms cubic-bezier(.2,0,0,1);border-radius:50%;background:var(--bg);outline:2px solid var(--fg)}
+.D .lever input:checked+.fan{transform:translateX(33px) rotate(90deg)}
+.D .lever input:not(:checked)+.fan i{transform:rotate(0deg);opacity:0}
+.D .lever input:not(:checked)+.fan:after{inset:12%;background:var(--fg)}
+.D .lever input:focus-visible,.D .lever:hover input{outline-offset:7px}
+.D fieldset:first-of-type label{padding-left:10px;position:relative}
+.D fieldset .fan{position:absolute;left:1.5px;top:50%;transform:translateY(-50%);z-index:0}
+.D fieldset .fan i{transform:rotate(0) scale(.15);opacity:0}
+.D fieldset input:checked+.fan i{transform:rotate(var(--angle));opacity:.93}
+.D input[type=checkbox]:not([role]){z-index:1;border-radius:6px}
+.D input[type=checkbox]:not([role]):checked{background:var(--fg);border-color:var(--fg);color:var(--bg);border-radius:50%}
+.D input[type=checkbox]:not([role]):checked:focus-visible{outline-offset:10px}
+.D .radio{gap:0;border:1px solid var(--muted);border-radius:28px;padding:4px;background:var(--panelbg)}
+.D .radio label{padding:0 12px;border-radius:24px;justify-content:center;gap:8px}
+.D .radio label:has(input:checked){color:var(--ink);background:var(--accent)}
+.D input[type=radio]:checked{background:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--accent)}
+.D input[type=radio]:checked:after{background:var(--accent);width:6px;height:6px}
+.D input[type=radio]:checked:focus-visible{outline-color:var(--ink)}
+.D button{border-radius:22px}
+.D .primary{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;position:relative;border-radius:24px 7px 24px 7px}
+.D .primary .fan{width:28px;height:28px;background:var(--bg);border-radius:50%}
+.D .primary:enabled:not(:hover):not(:focus-visible) i{transform:rotate(calc(var(--angle)*.3 - 50deg))}
+.D .primary:disabled .fan{display:none}
+@media(max-width:460px){.D .kicker .fan{transform:scale(1.1)}.D .actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.D .fan,.D .fan i{transition:none!important}}
+@media(forced-colors:active){.D .fan{display:none}.D .lever input{appearance:auto;width:24px;height:24px}}
 </style>
 <main>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04a &nbsp; / &nbsp; Bedienelemente</span></header>
-<h1>Eine Aufgabe, drei Formen</h1>
-<p>Stelle dein Album für die Zugfahrt zusammen. Deine Auswahl gilt in allen drei Ansichten. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
+<h1>Blütenblatt und Fächer</h1>
+<p>Schalte «Nur im WLAN laden» aus und wieder ein. Beobachte dabei den Schalter und die Blüte rechts oben. Deine Auswahl gilt in allen drei Ansichten. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
 <label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Ansicht <select id="layout"><option value="all">Alle vergleichen</option><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option></select></label>
+<label>Ansicht <select id="layout"><option value="CD">C und D vergleichen</option><option value="all">Alle vergleichen</option><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="D">D · Fächer</option></select></label>
 <button id="reset">Zurücksetzen</button>
 </div>
 <div id="board"></div>
@@ -301,28 +342,29 @@ const themes=[
   }
 ]
 const $=id=>document.getElementById(id)
-const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','Versetzte Farbkanten und asymmetrische Formen greifen das Chroma-Logo auf.']]
+const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','Versetzte Farbkanten und asymmetrische Formen greifen das Chroma-Logo auf.'],['D','Fächer','Die Blüte öffnet sich beim Einschalten. Auch das Häkchen bekommt einen Kranz aus Blättern.']]
 const initial={wifi:true,cover:true,lyrics:false,quality:'flac'}
 let state={...initial},saved=null
+const flower='<span class="fan" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--petal:var(--p${1+Math.floor(i/2)});--angle:${30*i}deg"></i>`).join('')+'</span>'
 const board=$('board')
 $('theme').innerHTML=themes.map((t,i)=>'<option value="'+i+'">'+t.name+'</option>').join('')
 board.innerHTML=options.map(([id,name,description])=>`
 <section class="${id}" data-id="${id}" aria-label="${name}">
-<div class="caption">${id} · ${name}<span>0${id.charCodeAt(0)-64} / 03</span></div>
+<div class="caption">${id} · ${name}${id==='C'?' · Favorit':id==='D'?' · Experiment':''}<span>0${id.charCodeAt(0)-64} / 04</span></div>
 <p>${description}</p>
 <article>
-<div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9H4V15H1ZM6 4H9V20H6ZM11 1H14V23H11ZM16 6H19V18H16ZM21 9H24V15H21Z"/></svg>MiiM &nbsp; / &nbsp; OFFLINE</div>
+<div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9H4V15H1ZM6 4H9V20H6ZM11 1H14V23H11ZM16 6H19V18H16ZM21 9H24V15H21Z"/></svg>MiiM &nbsp; / &nbsp; OFFLINE${id==='D'?flower:''}</div>
 <h2>Nachtzug</h2><div class="subtitle">Elin Roth · 3 Titel · 12:06</div>
-<div class="row rule"><label><span>Nur im WLAN laden</span><input type="checkbox" role="switch" data-key="wifi"></label></div>
+<div class="row rule"><label><span>Nur im WLAN laden</span><span class="lever"><input type="checkbox" role="switch" data-key="wifi">${id==='D'?flower:''}</span></label></div>
 <fieldset><legend>Zusätzlich speichern</legend>
-<label><input type="checkbox" data-key="cover">Albumcover</label>
-<label><input type="checkbox" data-key="lyrics">Songtexte</label>
+<label><input type="checkbox" data-key="cover">${id==='D'?flower:''}Albumcover</label>
+<label><input type="checkbox" data-key="lyrics">${id==='D'?flower:''}Songtexte</label>
 <label><input type="checkbox" disabled>Booklet · nicht verfügbar</label></fieldset>
 <fieldset><legend>Audioqualität</legend><div class="radio">
 <label><input type="radio" name="quality-${id}" value="mp3" data-key="quality">MP3</label>
 <label><input type="radio" name="quality-${id}" value="flac" data-key="quality">FLAC</label>
 </div></fieldset>
-<div class="actions rule"><button type="button" data-action="undo">Verwerfen</button><button type="button" class="primary" data-action="save">Vormerken</button></div>
+<div class="actions rule"><button type="button" data-action="undo">Verwerfen</button><button type="button" class="primary" data-variant="${id}" data-action="save">Vormerken</button></div>
 <output aria-live="off"></output>
 </article></section>`).join('')
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
@@ -330,7 +372,7 @@ function sync(){
  const applied=equal(state,saved)
  const msg=(applied?'Vorgemerkt':'Auswahl')+' · '+state.quality.toUpperCase()+' · '+(state.wifi?'nur WLAN':'alle Netze')+' · '+(+state.cover + +state.lyrics)+' Extras'
  board.querySelectorAll('[data-key]').forEach(i=>{i.checked=i.type==='radio'?i.value===state.quality:state[i.dataset.key]})
- board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.textContent=applied?'Vorgemerkt':'Vormerken'})
+ board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.innerHTML=(b.dataset.variant==='D'?flower:'')+(applied?'Vorgemerkt':'Vormerken')})
  board.querySelectorAll('[data-action="undo"]').forEach(b=>b.disabled=equal(state,saved||initial))
  board.querySelectorAll('output').forEach(o=>o.textContent=msg)
  $('feedback').textContent=msg
@@ -358,10 +400,10 @@ board.onclick=e=>{
 }
 $('layout').onchange=()=>{
  const v=$('layout').value
- board.classList.toggle('single',v!=='all')
- board.querySelectorAll('section').forEach(s=>s.hidden=v!=='all'&&v!==s.dataset.id)
+ board.classList.toggle('single',v!=='all'&&v!=='CD')
+ board.querySelectorAll('section').forEach(s=>s.hidden=v!=='all'&&!v.includes(s.dataset.id))
 }
 $('theme').onchange=$('mode').onchange=style
 $('reset').onclick=()=>{saved=null;state={...initial};sync()}
-style();sync()
+$('layout').onchange();style();sync()
 </script></html>

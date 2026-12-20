@@ -18,4 +18,4 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 
 ## Schritt 4a · Bedienelemente zur Auswahl
 
-[Drei Entwürfe vergleichen](components/) · [Interaktive Vorschau](components/bedienelemente.html)
+[Blütenblatt und Fächer vergleichen](components/) · [Interaktive Vorschau](components/bedienelemente.html)
