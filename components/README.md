@@ -58,7 +58,7 @@ Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf
 
 [Vergleich in Blütenblatt](jade-hell.svg). In Jade Hell übernimmt nur der gefüllte Teil der Reglerspur das bestehende Gold (#C2A15A). Der Griff bleibt dunkelgrün. Jade Dunkel und alle übrigen Farben bleiben unverändert.
 
-## 4c · Navigation · Entwurf zur Auswahl
+## 4c · Navigation · freigegeben
 
 [Interaktive Musikbibliothek](navigation.html) · Nach dem Herunterladen des Repos lokal im Browser öffnen. Alle Ansichten verwenden denselben Navigationsverlauf und dieselben Beispieldaten.
 
