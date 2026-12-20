@@ -53,3 +53,7 @@ D bleibt eine optionale Variante von C für Chroma Bloom. Alle Varianten behalte
 Sechs Farben verbinden Beschriftung, Kontur und Fokus der jeweiligen Feldgruppe. Im hellen Modus sind die Akzente dunkler. Die MiiM-Wellenform trägt alle sechs Farben. In D lässt sich in der Vorschau unter «Logo D» auch die originale Chroma-Blüte auswählen. Die Auswahl dient dem Vergleich. Die übrigen Themes und die zentralen Farbwerte bleiben unverändert.
 
 Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf teilen sich sechs Farbstopps. Die Mitte des Blatts bestimmt den Farbwert über die gesamte nutzbare Strecke, auch bei Tastatur- und Zahleneingabe.
+
+### Jade Hell · Farbentwurf für 4b
+
+[Vorher und nachher in Blütenblatt](jade-hell.svg). Nur Jade im hellen Modus erhält einen gelben Verlauf im Kopfbereich, goldgelbe Feldkanten in C und einen gelben Reglerbalken. Das Zahlenfeld und fokussierte Eingabefelder sind hellgelb hinterlegt. Die dunkelgrüne Schrift bleibt erhalten. Jade Dunkel bleibt unverändert.

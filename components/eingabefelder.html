@@ -121,6 +121,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid var(
 [data-theme="0"] .kicker rect:nth-child(10){fill:var(--b4)}
 [data-theme="0"] .kicker rect:nth-child(11){fill:var(--b5)}
 [data-theme="0"] .kicker rect:nth-child(12){fill:var(--b5)}
+[data-theme="1"][data-mode="1"] article{background-image:linear-gradient(160deg,var(--wash),transparent 165px)}
+[data-theme="1"][data-mode="1"] .kicker svg{fill:var(--wave)}
+[data-theme="1"][data-mode="1"] .range .box,[data-theme="1"][data-mode="1"] .box:focus-within,[data-theme="1"][data-mode="1"] article select:focus{background-color:var(--sel)}
+[data-theme="1"][data-mode="1"] .range input[type=range]{--track:linear-gradient(90deg,var(--gold) var(--pct),var(--line) var(--pct))}
+[data-theme="1"][data-mode="1"] .range input[type=range]::-webkit-slider-runnable-track{box-shadow:0 0 0 1px var(--rail)}
+[data-theme="1"][data-mode="1"] .range input[type=range]::-moz-range-track{box-shadow:0 0 0 1px var(--rail)}
 [data-theme="2"] article{border-left:4px double var(--alt)}
 [data-theme="5"] article{background-image:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--alt) 14%,transparent),transparent 36%)}
 footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
@@ -200,16 +206,20 @@ const themes=[
         "shade": "#14231C"
       },
       {
-        "bg": "#F7F2E6",
+        "bg": "#FFF8DD",
         "panelbg": "#FFFCF5",
         "fg": "#18382D",
         "accent": "#0F3B2E",
-        "alt": "#C2A15A",
+        "alt": "#F1BF27",
+        "wash": "#FFDA57",
+        "wave": "#A56D00",
+        "gold": "#FFC720",
+        "rail": "#766123",
         "ink": "#FFFFFF",
-        "sel": "#DAE8DA",
+        "sel": "#FFEB98",
         "selText": "#163C2B",
         "muted": "#4B5E52",
-        "border": "#D9CEBA",
+        "border": "#D6C589",
         "sky": "#F0E9DA",
         "leaf": "#337153",
         "shade": "#0F3B2E"
@@ -437,6 +447,7 @@ function reset(){
 function style(){
  const t=themes[+$('theme').value],p=t.modes[+$('mode').value]
  board.dataset.theme=$('theme').value
+ board.dataset.mode=$('mode').value
  board.style.setProperty('--menu-scheme',$('mode').value==='0'?'dark':'light')
  const spectrum=[["#ff9874", "#ff84bd", "#c19bff", "#80bfff", "#56e2c0", "#ffcf56"], ["#a33912", "#ad1658", "#6e38ae", "#135ca7", "#006853", "#875000"]][+$('mode').value]
  spectrum.forEach((color,i)=>board.style.setProperty('--b'+i,color))
