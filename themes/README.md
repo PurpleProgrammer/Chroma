@@ -1,13 +1,16 @@
-# Elf Klangfarben · Entwurf 03a
+# Chroma · Farbstudien 03b
 
-Die Farbstudie zeigt elf Paare in einer einheitlichen Schrift. Der Punkt im Albumfeld illustriert jeweils die zweite Akzentfarbe.
+[Interaktiver Vergleich](vergleich.html) · Die HTML-Datei im heruntergeladenen Repository öffnen. Die Schriften liegen in `assets/fonts`. Das Muster dient dem visuellen Vergleich und spielt keine Musik ab.
 
-![Elf Farbpaare in Dunkel und Hell](paletten.svg)
+![Fünfzehn Farbpaare in Dunkel und Hell](paletten.svg)
 
-## Schrift und Form vergleichen
+Die Grafik isoliert die Farben mit vereinfachten Schriften. Die HTML-Ansicht zeigt die gewählten Schriftprofile, die Papierstruktur und die Details der Auswahl. Mit „Einheitliches Cover“ lässt sich prüfen, wie die Oberfläche mit fremdem Bildmaterial wirkt.
 
-[vergleich.html](vergleich.html) nach dem Herunterladen des Repositorys im Browser öffnen. Die lokalen Schriften liegen unter `assets/fonts`. Der Direktvergleich zeigt zwei beliebige Entwürfe oder beide Modi eines Themes. Die Favoritenliste bleibt bis zum Neuladen erhalten.
+## Offene Auswahl
 
-Die fiktive MiiM-Albumansicht dient als gemeinsames Muster. Die Musiktasten sind Anschauungsbeispiele. Profil E ist der Standard ohne Theme-Vorgabe. Die Profile A und B zeigen Alternativen je nach Charakter des Entwurfs. Die Akzentfarben der hellen Varianten wurden für lesbare Beschriftungen angepasst.
+- Chroma Bloom greift die Blüte aus der Wortmarke auf. Chroma Spectrum setzt die Farben als Bänder ein. Beide sind freiwillige App-Themes.
+- Jade Original ist die Referenz für Wald, Salbei und Limette. Die Entwürfe unterscheiden sich auch in Radien und Typografie.
+- Parchment verwendet Naturpapier und Sepia. Nebula und Ember bleiben unverändert. Monochrome ist eine Option je nach Anwendung.
+- Glacier, Scriptorium, Champagne, Copper und Sunset bleiben zum Vergleich verfügbar. Synthwave ist aus der Auswahl entfernt.
 
-Die Paletten sind Vorschläge für die visuelle Auswahl. Technische Theme-Dateien und die Prüfung aller Interaktionszustände folgen erst nach der Auswahl.
+Die Favoritenliste bleibt bis zum Neuladen erhalten. Die Entwürfe sind noch keine technischen Theme-Dateien.
