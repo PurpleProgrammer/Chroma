@@ -72,7 +72,17 @@ h2{font:700 clamp(22px,4.7cqw,36px)/1.06 var(--title);letter-spacing:-.035em;mar
 :is(.C,.D) .tabs{border:0;margin-bottom:10px}
 :is(.C,.D) :is(.side,.tabs) button{border-radius:23px 5px}
 :is(.C,.D) :is([aria-current=page],[aria-selected=true]):is(button.nav,button.tab){background:var(--sel);color:var(--selText);box-shadow:2px 2px var(--bg),4px 4px var(--edge)}
-.D .nav svg{color:var(--key)}
+.bloom .C .nav svg,.D .nav svg{color:var(--key)}
+.D article{--sel:var(--fan-surface)}
+.D .brand,.D .hero h2,.D .crumb [aria-current]{color:var(--tone5)}
+.D .hero small,.D .crumb button{color:var(--tone2)}
+.D article .side button.nav,.D article .tabs button.tab{color:var(--key)}
+.D .rowbtn:nth-child(3n+1){--song:var(--tone1)}
+.D .rowbtn:nth-child(3n+2){--song:var(--tone3)}
+.D .rowbtn:nth-child(3n){--song:var(--tone4)}
+.D .rowbtn b,.D .rowbtn svg{color:var(--song)}
+.D .pager button:first-child,.D .menu button:first-child{color:var(--tone1)}
+.D .pager button:last-child,.D .menu button:last-child{color:var(--tone4)}
 .fan{display:inline-flex;align-items:center;justify-content:center;position:relative;width:21px;height:20px;flex:none}
 .fan i{position:absolute;height:15px;width:7px;bottom:3px;border-radius:7px 1px;transform-origin:50% 100%;background:var(--petal);transform:rotate(var(--angle));animation:spread .22s ease-out}
 @keyframes spread{from{transform:rotate(0)}}
@@ -399,7 +409,9 @@ function render(){
  const layout=$('layout').value,extra=bloom&&layout==='C'
  $('variants').hidden=!extra
  const styles=layout==='all'?(bloom?'ABCD':'ABC'):extra?$('effect').value:layout
- board.className=($('device').value==='mobile'?'mobile ':'')+(styles.length===1||$('device').value==='wide'?'single':'')
+ board.style.setProperty('--fan-surface',mode?'#ffedf1':'#402339')
+ palette[mode].forEach((v,i)=>board.style.setProperty('--tone'+i,v))
+ board.className=(bloom?'bloom ':'')+($('device').value==='mobile'?'mobile ':'')+(styles.length===1||$('device').value==='wide'?'single':'')
  const vars={...p,line:p.border||p.muted+'55',selText:p.selText||p.fg,r:t.radius+'px',panel:t.panel+'px',body:'400 14px/1.45 "'+t.ui+'",sans-serif',title:'"'+t.title+'",serif'}
  for(const [k,v] of Object.entries(vars))board.style.setProperty('--'+k,v)
  const color=i=>bloom?palette[mode][i%6]:t.name==='Nebula'&&!mode?'#64bdff':p.accent

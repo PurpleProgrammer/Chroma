@@ -62,7 +62,7 @@ Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf
 
 [Interaktive Musikbibliothek](navigation.html) · Nach dem Herunterladen des Repos lokal im Browser öffnen. Alle Ansichten verwenden denselben Navigationsverlauf und dieselben Beispieldaten.
 
-![Vereinfachte Gegenüberstellung von Desktop und Smartphone sowie vier Tab-Stilen](navigation.svg)
+![Chroma Bloom mit Blütenblatt und Fächer im direkten Vergleich sowie vier Tab-Stilen](navigation.svg)
 
 - Auf breiten Flächen steht die Hauptnavigation links. Bis 530 px Breite pro Beispiel oder bei der Auswahl «Smartphone» stehen die vier Ziele unten.
 - In «Sammlung» ein Album auswählen. Die Tabs «Titel», «Info» und «Ähnlich» lassen sich auch mit den Pfeiltasten sowie Home und End bedienen.
@@ -71,3 +71,5 @@ Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf
 - «Zurücksetzen» stellt die Beispieldaten und den ersten Albumaufruf wieder her. Theme, Modus und Ansicht bleiben erhalten.
 
 A markiert den aktiven Tab mit einer Linie. B nutzt eine vertiefte Schalterleiste. C nutzt die Blattform mit versetzter Farbkante. D ergänzt den aktiven Tab um einen kleinen Fächer. D bleibt eine optionale Variante von C für Chroma Bloom. Bei reduzierter Bewegung erscheint der Fächer unmittelbar. Die Wahl «Alle vergleichen» ist eine Vorschaufunktion.
+
+In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und der unteren Navigation. Bei D trägt auch die Beschriftung jedes Ziels dessen Farbe. Albumtitel, Tabs, Songtitel, Menü und Blättern nutzen die Bloom-Palette. Die Zeilen behalten neutrale Zusatzangaben. Die aktive Auswahl bleibt durch Form und Schriftstärke erkennbar.

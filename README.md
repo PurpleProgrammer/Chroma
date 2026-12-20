@@ -26,4 +26,4 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 
 ## Schritt 4c · Navigation · Entwurf
 
-[Interaktive Musikbibliothek](components/navigation.html) · [Desktop, Smartphone und vier Tab-Stile](components/navigation.svg)
+[Interaktive Musikbibliothek](components/navigation.html) · [Blütenblatt, Fächer und vier Tab-Stile](components/navigation.svg)
