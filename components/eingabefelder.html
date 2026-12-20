@@ -87,7 +87,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid var(
 .C input[type=range]::-webkit-slider-thumb{border-radius:13px 4px;box-shadow:2px 2px 0 var(--alt),0 0 0 1px var(--fg)}
 .C input[type=range]::-moz-range-thumb{border-radius:13px 4px;box-shadow:2px 2px 0 var(--alt),0 0 0 1px var(--fg)}
 .D .box,.D select{border-radius:18px 6px}
-.D .range input[type=range]{--track:linear-gradient(90deg,transparent var(--pct),var(--line) var(--pct)),linear-gradient(90deg,#ffb820,#ff622b,#ed267d,#9747f5,#327ad8,#11ac8c)}
+.D .range input[type=range]{
+ --track:linear-gradient(90deg,transparent var(--leaf-x),var(--line) var(--leaf-x)),linear-gradient(90deg,var(--spectrum));
+}
+.D input[type=range]::-webkit-slider-thumb{border-radius:13px 4px;background:var(--leaf);box-shadow:2px 2px 0 var(--leaf),0 0 0 1px var(--fg)}
+.D input[type=range]::-moz-range-thumb{border-radius:13px 4px;background:var(--leaf);box-shadow:2px 2px 0 var(--leaf),0 0 0 1px var(--fg)}
 .D .box:focus-within,.D select:focus-visible{box-shadow:0 5px 0 #ee557c}
 
 [data-theme="0"] article{background-image:radial-gradient(ellipse 85% 28% at 100% 0%,color-mix(in srgb,var(--b3) 22%,transparent),transparent),radial-gradient(ellipse 65% 28% at 0% 0%,color-mix(in srgb,var(--b1) 16%,transparent),transparent)}
@@ -338,7 +342,7 @@ eye:'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
 hide:'<path d="M3 3l18 18M2 12Q12 -3 22 12Q12 27 2 12Z"/>'
 }
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>'
-const styles=[['A','Klar','Durchgehende Konturen und ein runder Schieber.'],['B','Studio','Vertiefte Felder und ein Regler mit Sekundenskala.'],['C','Blütenblatt','Asymmetrische Ecken und versetzte Farbkanten.'],['D','Fächer','Das Logo und die Skala zeigen das Farbspektrum.']]
+const styles=[['A','Klar','Durchgehende Konturen und ein runder Schieber.'],['B','Studio','Vertiefte Felder und ein Regler mit Sekundenskala.'],['C','Blütenblatt','Asymmetrische Ecken und versetzte Farbkanten.'],['D','Fächer','Das Blütenblatt übernimmt die Farbe der Skala.']]
 const tracks=[['Letztes Licht','04:12'],['Über den Pass','03:48'],['Am Zürichsee','05:06'],['Nachtzug','03:27'],['Lichter am See','02:55']]
 const initial={title:'Letzter Zug nach Zürich',search:'',order:'manual',seconds:'5',notes:'Für die Fahrt über den Pass.',secret:'Nachtfahrt!'}
 $('theme').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')
@@ -366,6 +370,17 @@ function find(q,order){
  return list
 }
 function valid(s){return s.trim()!==''&&Number.isInteger(+s)&&+s>=0&&+s<=12}
+// The 22px thumb centre travels from 11px to 100% - 11px.
+const stopsD=['#ffb820','#ff622b','#ed267d','#9747f5','#327ad8','#11ac8c']
+const rgbD=stopsD.map(hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)))
+$('rangeD').style.setProperty('--spectrum',stopsD[0]+' 11px,'+stopsD.slice(1).join(',')+' calc(100% - 11px)')
+function syncLeaf(slider){
+ const t=(slider.value-slider.min)/(slider.max-slider.min)
+ const pos=t*(rgbD.length-1),i=Math.min(Math.floor(pos),rgbD.length-2)
+ const rgb=rgbD[i].map((v,k)=>Math.round(v+(rgbD[i+1][k]-v)*(pos-i)))
+ slider.style.setProperty('--leaf','rgb('+rgb.join(',')+')')
+ slider.style.setProperty('--leaf-x','calc('+t*100+'% + '+(11-22*t)+'px)')
+}
 function sync(source,results=true){
  if(valid(state.seconds))lastTime=+state.seconds
  for(const [id] of styles){
@@ -375,6 +390,7 @@ function sync(source,results=true){
   }
   const slider=$('range'+id)
   slider.value=String(lastTime)
+  if(id==='D')syncLeaf(slider)
   slider.style.setProperty('--pct',lastTime/12*100+'%')
   slider.setAttribute('aria-valuetext',lastTime+' s')
   $('length'+id).textContent=state.notes.length+' / 160'

@@ -51,3 +51,5 @@ D bleibt eine optionale Variante von C für Chroma Bloom. Alle Varianten behalte
 ### Chroma Bloom · Farbentwurf für 4b
 
 Sechs Farben verbinden Beschriftung, Kontur und Fokus der jeweiligen Feldgruppe. Im hellen Modus sind die Akzente dunkler. Die MiiM-Wellenform trägt alle sechs Farben. In D lässt sich in der Vorschau unter «Logo D» auch die originale Chroma-Blüte auswählen. Die Auswahl dient dem Vergleich. Die übrigen Themes und die zentralen Farbwerte bleiben unverändert.
+
+Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf teilen sich sechs Farbstopps. Die Mitte des Blatts bestimmt den Farbwert über die gesamte nutzbare Strecke, auch bei Tastatur- und Zahleneingabe.
