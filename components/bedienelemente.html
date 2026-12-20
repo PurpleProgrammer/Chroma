@@ -101,9 +101,9 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 #board{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1080px;margin:auto}
 #board.single{grid-template-columns:minmax(0,580px)}
 @media(max-width:790px){#board{grid-template-columns:minmax(0,1fr)}}
-.C article,.D article{--p1:var(--accent);--p2:var(--alt);--p3:var(--fg);--p4:var(--accent);--p5:var(--alt);--p6:var(--fg)}
+.D article{--p1:var(--accent);--p2:var(--alt);--p3:var(--fg);--p4:var(--accent);--p5:var(--alt);--p6:var(--fg)}
 .D article{border-radius:var(--panel) 44px var(--panel) var(--panel)}
-[data-theme="0"] .C article,.D article{--p1:#ffb820;--p2:#ff622b;--p3:#ed267d;--p4:#9747f5;--p5:#327ad8;--p6:#11ac8c}
+[data-theme="0"] .D article{--p1:#ffb820;--p2:#ff622b;--p3:#ed267d;--p4:#9747f5;--p5:#327ad8;--p6:#11ac8c}
 .D .kicker{position:relative}
 .fan{position:relative;display:inline-block;flex:none;width:38px;height:38px;pointer-events:none}
 .fan i{position:absolute;left:34%;bottom:50%;width:32%;height:49%;border-radius:65% 65% 14% 65%;background:var(--petal);opacity:.9;transform-origin:50% 100%;transform:rotate(var(--angle));transition:transform 240ms cubic-bezier(.2,0,0,1)}
@@ -134,9 +134,6 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 .C input[type=radio]:checked:focus-visible{outline-color:var(--ink)}
 .C button{border-radius:22px}
 .C .primary{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;position:relative;border-radius:24px 7px 24px 7px}
-.C .primary .fan{width:28px;height:28px;background:var(--bg);border-radius:50%}
-.C .primary:enabled:not(:hover):not(:focus-visible) i{transform:rotate(calc(var(--angle)*.3 - 50deg))}
-.C .primary:disabled .fan{display:none}
 @media(max-width:460px){.D .kicker .fan{transform:scale(1.1)}.C .actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.fan,.fan i{transition:none!important}}
 @media(forced-colors:active){.fan{display:none}.D .lever input{appearance:auto;width:24px;height:24px}}
@@ -348,7 +345,7 @@ const themes=[
   }
 ]
 const $=id=>document.getElementById(id)
-const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','MP3 und FLAC teilen sich eine Leiste. Die Blüte auf «Vormerken» öffnet sich bei Fokus und Mausberührung.'],['D','Fächer','Zwei separate Felder für MP3 und FLAC, dazu eine versetzte Farbkante an der Hauptaktion.']]
+const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','MP3 und FLAC teilen sich eine Leiste. Der Text auf der Hauptaktion steht mittig.'],['D','Fächer','Zwei separate Felder für MP3 und FLAC, dazu eine versetzte Farbkante an der Hauptaktion.']]
 const initial={wifi:true,cover:true,lyrics:false,quality:'flac'}
 let state={...initial,quality:'mp3'},saved=null
 const flower='<span class="fan" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--petal:var(--p${1+Math.floor(i/2)});--angle:${30*i}deg"></i>`).join('')+'</span>'
@@ -370,7 +367,7 @@ board.innerHTML=options.map(([id,name,description])=>`
 <label><input type="radio" name="quality-${id}" value="mp3" data-key="quality">MP3</label>
 <label><input type="radio" name="quality-${id}" value="flac" data-key="quality">FLAC</label>
 </div></fieldset>
-<div class="actions rule"><button type="button" data-action="undo">Verwerfen</button><button type="button" class="primary" data-variant="${id}" data-action="save">Vormerken</button></div>
+<div class="actions rule"><button type="button" data-action="undo">Verwerfen</button><button type="button" class="primary" data-action="save">Vormerken</button></div>
 <output aria-live="off"></output>
 </article></section>`).join('')
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
@@ -378,7 +375,7 @@ function sync(){
  const applied=equal(state,saved)
  const msg=(applied?'Vorgemerkt':'Auswahl')+' · '+state.quality.toUpperCase()+' · '+(state.wifi?'nur WLAN':'alle Netze')+' · '+(+state.cover + +state.lyrics)+' Extras'
  board.querySelectorAll('[data-key]').forEach(i=>{i.checked=i.type==='radio'?i.value===state.quality:state[i.dataset.key]})
- board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.innerHTML=(b.dataset.variant==='C'?flower:'')+(applied?'Vorgemerkt':'Vormerken')})
+ board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.textContent=(applied?'Vorgemerkt':'Vormerken')})
  board.querySelectorAll('[data-action="undo"]').forEach(b=>b.disabled=equal(state,saved||initial))
  board.querySelectorAll('output').forEach(o=>o.textContent=msg)
  $('feedback').textContent=msg
