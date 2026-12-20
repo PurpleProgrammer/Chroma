@@ -57,3 +57,17 @@ Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf
 ### Jade Hell · Farbentwurf für 4b
 
 [Vergleich in Blütenblatt](jade-hell.svg). In Jade Hell übernimmt nur der gefüllte Teil der Reglerspur das bestehende Gold (#C2A15A). Der Griff bleibt dunkelgrün. Jade Dunkel und alle übrigen Farben bleiben unverändert.
+
+## 4c · Navigation · Entwurf zur Auswahl
+
+[Interaktive Musikbibliothek](navigation.html) · Nach dem Herunterladen des Repos lokal im Browser öffnen. Alle Ansichten verwenden denselben Navigationsverlauf und dieselben Beispieldaten.
+
+![Vereinfachte Gegenüberstellung von Desktop und Smartphone sowie vier Tab-Stilen](navigation.svg)
+
+- Auf breiten Flächen steht die Hauptnavigation links. Bis 530 px Breite pro Beispiel oder bei der Auswahl «Smartphone» stehen die vier Ziele unten.
+- In «Sammlung» ein Album auswählen. Die Tabs «Titel», «Info» und «Ähnlich» lassen sich auch mit den Pfeiltasten sowie Home und End bedienen.
+- Einen Titel öffnen. Der Pfad führt zum Album oder zur Sammlung. Der Zurück-Pfeil öffnet die zuletzt besuchte Seite. «Vorher» und «Weiter» wechseln zwischen Titeln oder Alben.
+- Im Album oder in der Titelansicht über «…» oder Rechtsklick das Kontextmenü öffnen. Ein Album zu Favoriten oder Warteliste hinzufügen oder daraus entfernen. Escape schliesst das Menü.
+- «Zurücksetzen» stellt die Beispieldaten und den ersten Albumaufruf wieder her. Theme, Modus und Ansicht bleiben erhalten.
+
+A markiert den aktiven Tab mit einer Linie. B nutzt eine vertiefte Schalterleiste. C nutzt die Blattform mit versetzter Farbkante. D ergänzt den aktiven Tab um einen kleinen Fächer. D bleibt eine optionale Variante von C für Chroma Bloom. Bei reduzierter Bewegung erscheint der Fächer unmittelbar. Die Wahl «Alle vergleichen» ist eine Vorschaufunktion.

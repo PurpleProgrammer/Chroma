@@ -23,3 +23,7 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 ## Schritt 4b · Eingabefelder · freigegeben
 
 [Interaktive Playlist-Vorschau](components/eingabefelder.html) · [Vier Varianten im Vergleich](components/eingabefelder.svg)
+
+## Schritt 4c · Navigation · Entwurf
+
+[Interaktive Musikbibliothek](components/navigation.html) · [Desktop, Smartphone und vier Tab-Stile](components/navigation.svg)
