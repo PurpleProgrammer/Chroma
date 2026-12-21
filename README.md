@@ -48,8 +48,12 @@ Gib Claude Zugriff auf das Chroma-Repository und den JSON-Projektexport aus der 
 
 > Gestalte die bestehende App mit Chroma. Lies zuerst die [CLAUDE.md](CLAUDE.md) im Chroma-Repository und verwende den beigefügten JSON-Projektexport. Erhalte die Funktionen und die Marke der App. Implementiere nur die freigegebenen Themes und prüfe die Darstellung in Hell und Dunkel.
 
-## Schritt 6b · Design-Tokens und Komponentenregeln · Entwurf
+## Schritt 6b · Design-Tokens und Komponentenregeln · freigegeben
 
 [Aufbau und Verwendung](tokens/) · [Theme-Werte](tokens/themes.json) · [Komponenten](tokens/components.json) · [Beispiel-Export](tokens/example.json)
 
 Die [Designauswahl](preferences/) exportiert jetzt auch die aufgelösten Farbrollen und Komponentenregeln der ausgewählten Themes.
+
+## Schritt 6c · Framework-Integration · Entwurf
+
+[Einbindung und Tests](integrations/) · [Web und Tauri](integrations/web/) · [Rust und egui](integrations/egui/)

@@ -1,0 +1,20 @@
+/* Optional mapping for Renovo. Load after ui/style.css and chroma.css.
+   Mount Chroma on document.documentElement so variables reach dialogs too. */
+:root[data-ch-theme] {
+  --rv-bg: var(--ch-canvas);
+  --rv-panel: var(--ch-panel);
+  --rv-raised: var(--ch-raised);
+  --rv-line: var(--ch-border);
+  --rv-border: var(--ch-control-border);
+  --rv-text: var(--ch-text);
+  --rv-muted: var(--ch-muted);
+  --rv-accent: var(--ch-primary);
+  --rv-selected: var(--ch-selection);
+  --rv-warning: var(--ch-warning);
+  --rv-error: var(--ch-error);
+  --rv-radius: var(--ch-radius);
+  --rv-gap: var(--ch-gap);
+  --rv-font: var(--ch-ui);
+}
+/* Retain the existing diff markers and monospace filename alignment.
+   Check the contrast of --rv-change and --rv-sunset in each approved mode. */

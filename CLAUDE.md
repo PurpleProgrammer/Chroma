@@ -68,3 +68,7 @@ Prüfe vor der Übergabe die betroffenen Ansichten mit echten oder repräsentati
 - Schmale und breite Fenster, lange Texte, Schriftvergrösserung, Tastatur und die Eingabegeräte der App prüfen. Fokus, Auswahl und Fehler müssen ohne Farbe erkennbar sein.
 - Kontrast von mindestens 4,5:1 für normalen Text und 3:1 für grosse Schrift, relevante Konturen und Fokus prüfen. Bei reduzierter Bewegung die strengere Vorgabe von System und App anwenden. Wiederholte Ladeanimationen aussetzen und Fortschritt weiterhin anzeigen.
 - Führe die relevanten Builds und Tests der Ziel-App aus. Berichte knapp über umgesetzte Themes, Startwerte, geänderte Dateien, geprüfte Zustände und offene Prüfungen. Unterscheide Logiktests von einer visuellen Prüfung.
+
+## 6. Adapter für Zielprojekte
+
+Für Exporte ab Schritt 6b zuerst die [Framework-Integration](integrations/README.md) prüfen. Verwende für statische Web- und Tauri-Oberflächen das Modul in integrations/web und für egui 0.31 den Rust-Adapter in integrations/egui. Prüfe bei selbst gezeichneten Oberflächen auch die direkten Zeichenaufrufe. Behalte das vorhandene Toolkit bei und übertrage die Farbrollen auf dessen Komponenten. Liefere keine Beispieldaten oder ungewählten Themes mit der Ziel-App aus.

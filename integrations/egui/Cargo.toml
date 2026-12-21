@@ -1,0 +1,10 @@
+[package]
+name = "chroma-egui"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+chroma-appearance-example = { path = "../../preferences/rust" }
+egui = { version = "0.31", default-features = false }
+serde_json = "1"
