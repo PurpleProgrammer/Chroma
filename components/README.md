@@ -86,3 +86,17 @@ In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und 
 - «Erfolg» bleibt sichtbar, bis die Offline-Kopie entfernt oder ein anderer Zustand ausgewählt wird. «Toast» zeigt eine zusätzliche Kurzmeldung. Beim Überfahren oder Fokussieren bleibt diese stehen. Die Infotaste zeigt den Speicherbedarf per Maus, Tastatur oder Berührung.
 
 A nutzt einen Ring, B eine Pegelanzeige und C eine pulsierende Blüte. D bleibt eine optionale Untervariante von C für Chroma Bloom. Das Blatt auf der Fortschrittsleiste übernimmt dort den Farbton an seiner Position. Bei reduzierter Bewegung entfallen die wiederholten Animationen. Balken und Prozentwert bleiben sichtbar.
+
+## 4e · Listen, Karten und Tabellen · Entwurf zur Auswahl
+
+[Interaktive Medienbibliothek](medienbibliothek.html) mit zwölf Beispielalben und vier Alben pro Seite. Alle sichtbaren Varianten teilen sich Ansicht, Suche, Filter, Sortierung, Seite und aufgeklapptes Album. Die Grafik stellt zwei Ansichten nebeneinander.
+
+![Blütenblatt als Liste und Fächer als Kachelansicht](medienbibliothek.svg)
+
+- Mit dem Bildsymbol rechts neben der Suche lässt sich die Liste mit oder ohne Cover anzeigen. Die Kacheln behalten ihre Cover.
+- Ein Klick auf ein Album öffnet die Titelliste. Das Herz ändert den Favoritenstatus unabhängig davon. Offline und Stream sind als Text und farbige Markierung erkennbar.
+- Die Suche berücksichtigt Album, Interpret, Titel, Jahr und Format. «Zurich» findet «Am Zürichsee». Die Filter «Favoriten» und «Offline» schränken die Treffer gemeinsam ein. Bei Wahl beider Dateiformate sind MP3 und FLAC zugelassen.
+- Die Sortierung ist in allen Ansichten verfügbar. In der Tabelle sortiert auch der jeweilige Spaltenkopf. Ein zweiter Klick kehrt die Reihenfolge um. Auf schmalen Bildschirmen scrollt die Tabelle horizontal.
+- Neue Suchbegriffe, Filter und Sortierungen beginnen auf Seite 1. Beim Entfernen von Favoriten bleibt die Seite erhalten, solange sie Treffer enthält. «Zurücksetzen» stellt die Beispieldaten wieder her.
+
+D bleibt eine optionale Variante von C für Chroma Bloom. Die Animation des Fächers entfällt bei reduzierter Bewegung. Alle Änderungen bleiben lokal und gelten bis zum Neuladen.

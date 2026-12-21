@@ -31,3 +31,7 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 ## Schritt 4d · Dialoge und Rückmeldungen · freigegeben
 
 [Interaktiver Album-Download](components/rueckmeldungen.html) · [Vier Ladeanzeigen im Vergleich](components/rueckmeldungen.svg)
+
+## Schritt 4e · Listen, Karten und Tabellen · Entwurf
+
+[Interaktive Medienbibliothek](components/medienbibliothek.html) · [Liste und Kacheln im Vergleich](components/medienbibliothek.svg)
