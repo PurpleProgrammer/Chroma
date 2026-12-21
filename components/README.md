@@ -87,7 +87,7 @@ In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und 
 
 A nutzt einen Ring, B eine Pegelanzeige und C eine pulsierende Blüte. D bleibt eine optionale Untervariante von C für Chroma Bloom. Das Blatt auf der Fortschrittsleiste übernimmt dort den Farbton an seiner Position. Bei reduzierter Bewegung entfallen die wiederholten Animationen. Balken und Prozentwert bleiben sichtbar.
 
-## 4e · Listen, Karten und Tabellen · Entwurf zur Auswahl
+## 4e · Listen, Karten und Tabellen · freigegeben
 
 [Interaktive Medienbibliothek](medienbibliothek.html) mit zwölf Beispielalben und vier Alben pro Seite. Alle sichtbaren Varianten teilen sich Ansicht, Suche, Filter, Sortierung, Seite und aufgeklapptes Album. Die Grafik stellt zwei Ansichten nebeneinander.
 
