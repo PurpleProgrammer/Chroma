@@ -34,9 +34,9 @@ assert.equal(draft.variant,'standard')
 assert.equal(draft.shape,'precise')
 assert.equal(draft.fontProfile,'plex')
 change('mode','dark');render()
-$('compare').onclick();assert.equal($('screen').style['--bg'],themes[0].modes[1].bg)
+$('compare').onclick();assert.equal($('screen').style['--bg'],themes[keys.indexOf('chroma-bloom')].modes[1].bg)
 assert.equal(draft.theme,'jade')
-$('compare').onclick();assert.equal($('screen').style['--bg'],themes[1].modes[0].bg)
+$('compare').onclick();assert.equal($('screen').style['--bg'],themes[keys.indexOf('jade')].modes[0].bg)
 $('save').onclick();assert(!dirty())
 reset();render();assert(dirty());discard();assert.equal(draft.theme,'jade')
 `)
@@ -74,7 +74,7 @@ for(const key of keys){
  }
 }
 reset();change('variant','fan');render()
-$('extra1').checked=true
+$('extra'+keys.indexOf('jade')).checked=true
 assert.equal(project().themeTokens.jade.variant,'standard')
 assert.equal(project().themeTokens['chroma-bloom'].variant,'fan')
 change('theme','ember');render()
@@ -83,3 +83,43 @@ assert.equal(active.theme,'chroma-bloom')
 assert.equal(project().theme,'ember')
 `)
 console.log('Alphabetical order and 384 project selections passed.')
+const tokenTest=launch()
+tokenTest(`
+function luminance(hex){
+ const c=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4)
+ return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]+0.05
+}
+function ratio(a,b){const x=luminance(a),y=luminance(b);return Math.max(x,y)/Math.min(x,y)}
+let count=0
+for(const theme of keys)for(const style of Object.keys(labels))for(const variant of hasFan({theme,style})?['standard','fan']:['standard']){
+ for(const shape of ['theme',...Object.keys(tokens.shape)])for(const density of Object.keys(tokens.density))for(const fontProfile of ['theme',...Object.keys(tokens.fontProfiles)]){
+  const config=buildProject({...defaults,theme,style,variant,shape,density,fontProfile})
+  const result=config.themeTokens[theme],c=result.components
+  assert.equal(Object.keys(config.themeTokens).length,1)
+  for(const other of keys)if(other!==theme)assert(!JSON.stringify(config).includes('"'+other+'"'))
+  assert.equal(config.spacing.pad,tokens.density[density].pad)
+  assert.equal(result.radius.control,shape==='theme'?catalog[theme].radius:tokens.shape[shape].control)
+  assert.equal(result.typography.heading,fontProfile==='theme'?catalog[theme].title:tokens.fontProfiles[fontProfile].heading)
+  assert.equal(!!c.gradient,variant==='fan')
+  assert.equal(!!c.fields.accents,theme==='chroma-bloom')
+  assert.equal(c.feedback.loader.shape,variant==='fan'?'fan':({clear:'ring',studio:'equalizer',petal:'flower'})[style])
+  for(const part of ['controls','fields','navigation','feedback','collections'])assert(c[part])
+  for(const mode of ['dark','light']){
+   const r=result.roles[mode]
+   for(const role of tokens.colorRoles)assert(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(r[role]),role)
+   for(const [fg,bg] of [['text','canvas'],['muted','panel'],['onPrimary','primary'],['onSelection','selection']])assert(ratio(r[fg],r[bg])>=tokens.contrast.text,theme+' '+mode+' '+fg)
+   assert.equal(r.sliderFill,theme==='jade'&&mode==='light'?r.secondary:r.primary)
+   count++
+  }
+ }
+}
+const pair=buildProject({...defaults,variant:'fan'},['jade'])
+assert.equal(pair.themeTokens.jade.components.feedback.loader.shape,'flower')
+assert.equal(pair.themeTokens['chroma-bloom'].components.feedback.loader.shape,'fan')
+assert.equal(count,1824)
+`)
+console.log('1824 resolved token combinations and four contrast pairs per mode passed.')
+const example=tokenTest("buildProject({...defaults,variant:'fan'},['jade'],'MiiM')")
+const examplePath=__dirname+'/../tokens/example.json'
+if(process.env.CHROMA_UPDATE_EXAMPLE==='1')fs.writeFileSync(examplePath,JSON.stringify(example,null,2)+'\n')
+assert.deepEqual(JSON.parse(JSON.stringify(example)),JSON.parse(fs.readFileSync(examplePath,'utf8')))

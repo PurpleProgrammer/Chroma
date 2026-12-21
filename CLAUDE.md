@@ -28,6 +28,8 @@ Implementiere und bündle nur freigegebene Themes. Die sechs [Theme-Definitionen
 
 Halte unveränderliche Projektvorgaben, gespeicherte Nutzerwahl und einen allfälligen Vorschauentwurf getrennt. Speichere stabile Kennungen pro App, keine Listenpositionen. Prüfe eine gespeicherte Wahl auch beim Start und nach Updates gegen `allowedThemes`.
 
+Bei Exporten mit `designTokens` gelten die [aufgelösten Regeln](tokens/README.md) im Projekt. Nutze `themeTokens[id].roles[mode]` für Farben und `themeTokens[id].components` für die fünf Komponentengruppen. Lies Typografie, Mindestgrössen, Bewegung und Kontrast aus der exportierten Auswahl und den gemeinsamen Skalen. Bei älteren v1-Dateien ohne diese Felder gelten die folgenden Zuordnungen.
+
 1. Bestimme das gültige Theme. Verwende seine Werte aus `themeTokens[id]`. Speichere bei `mode = system` die Systemwahl und reagiere auf Änderungen der Betriebssystemdarstellung. Bei explizitem Hell oder Dunkel bleibt der Modus konstant.
 2. Ordne `colors.light` oder `colors.dark` zentral den Farbrollen des Frameworks zu. Nutze `bg` für die Grundfläche, `panelbg` für Felder, `fg` und `muted` für Text, `accent` mit `ink` für Hauptaktionen und `sel` mit `selText` oder geprüftem `fg` für Auswahl. `alt` ist ein zweiter Akzent. Prüfe die Lesbarkeit auch bei Hover, Fokus, Fehler und geöffneten Menüs.
 3. Nutze die aufgelösten Werte aus `typography.heading`, `typography.ui`, `radius.control`, `radius.panel` und `spacing`. Binde die benötigten Schriften mit den zugehörigen Lizenzen aus `assets/fonts/` ein. Erhalte explizite Schrift-, Form- und Dichtevorgaben beim Theme-Wechsel. Beachte die [Grundlagen](foundations/README.md) und [gemeinsamen Werte](foundations/tokens.json) für skalierbare Einheiten, Mindestgrössen und Bewegung.

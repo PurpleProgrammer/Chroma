@@ -49,3 +49,7 @@ Das [Rust-Beispiel](rust/src/lib.rs) verwendet serde und serde_json. Es ist unab
 - Nach jeder Auswahl `normalize()` auf dem Entwurf ausführen. `dark(system_dark)` löst den Modus auf.
 - Bei Übernahme `export()` ausführen, das Ergebnis im Konfigurationsbereich der App speichern und bei Erfolg den Entwurf aktivieren. Dateispeicherung und Anbindung an das UI übernimmt die jeweilige App.
 - Die Logik der HTML-Demo lässt sich mit `node preferences/test.cjs` im Projektstamm testen. Der Test simuliert DOM, Systemmodus und Browserspeicher. Die Rust-Tests laufen mit `cargo test --manifest-path preferences/rust/Cargo.toml`.
+
+## Ergänzung aus Schritt 6b
+
+Neue App-Exporte enthalten zusätzlich [Design-Tokens und Komponentenregeln](../tokens/README.md). Die Referenz unter `themeTokens[id].components` gilt jeweils für das aktive Theme. Das lokale Profil bleibt unverändert.

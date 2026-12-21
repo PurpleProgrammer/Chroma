@@ -1,0 +1,229 @@
+{
+  "chroma-bloom": {
+    "name": "Chroma Bloom",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 8,
+    "panel": 12,
+    "colors": {
+      "dark": {
+        "bg": "#201226",
+        "panelbg": "#352040",
+        "fg": "#FFF6EB",
+        "accent": "#FF9A75",
+        "alt": "#FEC552",
+        "ink": "#090910",
+        "sel": "#573549",
+        "muted": "#cec4c0"
+      },
+      "light": {
+        "bg": "#FFF4DA",
+        "panelbg": "#FFFBF3",
+        "fg": "#271528",
+        "accent": "#8A164F",
+        "alt": "#FBBE32",
+        "ink": "#ffffff",
+        "sel": "#ebd4d7",
+        "muted": "#57464f"
+      }
+    },
+    "spectrum": {
+      "dark": [
+        "#ff9977",
+        "#ff84bd",
+        "#bd9cff",
+        "#82c7ff",
+        "#5be1bb",
+        "#ffcf56"
+      ],
+      "light": [
+        "#993815",
+        "#a91651",
+        "#6835a0",
+        "#145895",
+        "#006752",
+        "#805200"
+      ]
+    },
+    "fieldSpectrum": {
+      "dark": [
+        "#ff9874",
+        "#ff84bd",
+        "#c19bff",
+        "#80bfff",
+        "#56e2c0",
+        "#ffcf56"
+      ],
+      "light": [
+        "#a33912",
+        "#ad1658",
+        "#6e38ae",
+        "#135ca7",
+        "#006853",
+        "#875000"
+      ]
+    },
+    "fanSelection": {
+      "light": "#ffedf1",
+      "dark": "#402339"
+    }
+  },
+  "ember": {
+    "name": "Ember",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "colors": {
+      "dark": {
+        "bg": "#160E0B",
+        "panelbg": "#281813",
+        "fg": "#FFF7F0",
+        "accent": "#FF8500",
+        "alt": "#FFB347",
+        "ink": "#090910",
+        "sel": "#4d2b10",
+        "muted": "#ccc4be"
+      },
+      "light": {
+        "bg": "#FFF1E6",
+        "panelbg": "#FFFAF5",
+        "fg": "#391B0A",
+        "accent": "#C34600",
+        "alt": "#FF9F30",
+        "ink": "#ffffff",
+        "sel": "#f5dbcb",
+        "muted": "#654a3a"
+      }
+    }
+  },
+  "jade": {
+    "name": "Jade",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "colors": {
+      "dark": {
+        "bg": "#101C17",
+        "panelbg": "#192822",
+        "fg": "#F1EBDD",
+        "accent": "#D7B76E",
+        "alt": "#C2A15A",
+        "ink": "#17291F",
+        "sel": "#294A38",
+        "selText": "#DEF0D8",
+        "muted": "#C5D1C5",
+        "border": "#34463B",
+        "sky": "#22352C",
+        "leaf": "#D7B76E",
+        "shade": "#14231C"
+      },
+      "light": {
+        "bg": "#F7F2E6",
+        "panelbg": "#FFFCF5",
+        "fg": "#18382D",
+        "accent": "#0F3B2E",
+        "alt": "#C2A15A",
+        "ink": "#FFFFFF",
+        "sel": "#DAE8DA",
+        "selText": "#163C2B",
+        "muted": "#4B5E52",
+        "border": "#D9CEBA",
+        "sky": "#F0E9DA",
+        "leaf": "#337153",
+        "shade": "#0F3B2E"
+      }
+    },
+    "sliderFill": {
+      "light": "#C2A15A"
+    }
+  },
+  "monochrome": {
+    "name": "Monochrome",
+    "title": "IBM Plex Sans",
+    "ui": "IBM Plex Sans",
+    "radius": 6,
+    "panel": 10,
+    "colors": {
+      "dark": {
+        "bg": "#111111",
+        "panelbg": "#242424",
+        "fg": "#FAFAFA",
+        "accent": "#F5F5F5",
+        "alt": "#969696",
+        "ink": "#090910",
+        "sel": "#484848",
+        "muted": "#c7c7c7"
+      },
+      "light": {
+        "bg": "#F3F3F3",
+        "panelbg": "#FFFFFF",
+        "fg": "#151515",
+        "accent": "#161616",
+        "alt": "#909090",
+        "ink": "#ffffff",
+        "sel": "#d7d7d7",
+        "muted": "#464646"
+      }
+    }
+  },
+  "nebula": {
+    "name": "Nebula",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "colors": {
+      "dark": {
+        "bg": "#090F1F",
+        "panelbg": "#19243B",
+        "fg": "#F5F7FC",
+        "accent": "#159BFF",
+        "alt": "#7655E8",
+        "ink": "#090910",
+        "sel": "#18385c",
+        "muted": "#c1c4cb"
+      },
+      "light": {
+        "bg": "#E9EEFF",
+        "panelbg": "#F9FAFF",
+        "fg": "#111E40",
+        "accent": "#1852C6",
+        "alt": "#8062E1",
+        "ink": "#ffffff",
+        "sel": "#d3ddf5",
+        "muted": "#414c6a"
+      }
+    }
+  },
+  "parchment": {
+    "name": "Parchment",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 6,
+    "panel": 10,
+    "colors": {
+      "dark": {
+        "bg": "#2B2019",
+        "panelbg": "#3A2C21",
+        "fg": "#FAE8C6",
+        "accent": "#EAC184",
+        "alt": "#B68652",
+        "ink": "#090910",
+        "sel": "#584532",
+        "muted": "#ccbca0"
+      },
+      "light": {
+        "bg": "#F1DFBD",
+        "panelbg": "#FBF0D8",
+        "fg": "#402D20",
+        "accent": "#733D24",
+        "alt": "#C29355",
+        "ink": "#ffffff",
+        "sel": "#e4d2b9",
+        "muted": "#675443"
+      }
+    }
+  }
+}
