@@ -74,7 +74,7 @@ A markiert den aktiven Tab mit einer Linie. B nutzt eine vertiefte Schalterleist
 
 In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und der unteren Navigation. Bei D trägt auch die Beschriftung jedes Ziels dessen Farbe. Albumtitel, Tabs, Songtitel, Menü und Blättern nutzen die Bloom-Palette. Die Zeilen behalten neutrale Zusatzangaben. Die aktive Auswahl bleibt durch Form und Schriftstärke erkennbar.
 
-## 4d · Dialoge und Rückmeldungen · Entwurf zur Auswahl
+## 4d · Dialoge und Rückmeldungen · freigegeben
 
 [Download von «Nachtfahrt» ausprobieren](rueckmeldungen.html). Die Simulation verwendet keine Netzwerkverbindung. Alle sichtbaren Varianten teilen sich Fortschritt und Zustand. Beim Wechsel von Theme oder Stil bleibt der Download erhalten.
 
