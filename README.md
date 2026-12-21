@@ -41,3 +41,9 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 [Interaktive Designauswahl](preferences/index.html) · [Einstellungen für Claude und Rust](preferences/) · [Vergleichsgrafik](preferences/preview.svg)
 
 Der Konfigurator zeigt die sechs Themes alphabetisch. Der JSON-Export enthält standardmässig nur das gewählte Start-Theme. Eine App bietet den Theme-Wechsel nur an, wenn für sie weitere Themes ausdrücklich ausgewählt wurden.
+
+## Schritt 6a · Implementierungsanleitung für Claude · Entwurf
+
+Gib Claude Zugriff auf das Chroma-Repository und den JSON-Projektexport aus der [Designauswahl](preferences/). Für eine bestehende App kannst du diesen Auftrag verwenden.
+
+> Gestalte die bestehende App mit Chroma. Lies zuerst die [CLAUDE.md](CLAUDE.md) im Chroma-Repository und verwende den beigefügten JSON-Projektexport. Erhalte die Funktionen und die Marke der App. Implementiere nur die freigegebenen Themes und prüfe die Darstellung in Hell und Dunkel.
