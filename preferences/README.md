@@ -1,4 +1,4 @@
-# Schritt 5 · Designwechsel und Personalisierung
+# Schritt 5 · Designwechsel und Personalisierung · freigegeben
 
 [Designauswahl](index.html) im lokal heruntergeladenen Projekt öffnen. Bei Bedarf im Projektstamm `python -m http.server 8000 --bind 127.0.0.1` ausführen und die [lokale Vorschau](http://127.0.0.1:8000/preferences/) aufrufen. Die MiiM-Ansicht ist eine Demo. Die Einstellungen der installierten Apps bleiben unberührt.
 

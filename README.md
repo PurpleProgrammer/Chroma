@@ -36,6 +36,8 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 
 [Interaktive Medienbibliothek](components/medienbibliothek.html) · [Liste und Kacheln im Vergleich](components/medienbibliothek.svg)
 
-## Schritt 5 · Designwechsel und Personalisierung · Entwurf
+## Schritt 5 · Designwechsel und Personalisierung · freigegeben
 
 [Interaktive Designauswahl](preferences/index.html) · [Einstellungen für Claude und Rust](preferences/) · [Vergleichsgrafik](preferences/preview.svg)
+
+Der Konfigurator zeigt die sechs Themes alphabetisch. Der JSON-Export enthält standardmässig nur das gewählte Start-Theme. Eine App bietet den Theme-Wechsel nur an, wenn für sie weitere Themes ausdrücklich ausgewählt wurden.
