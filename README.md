@@ -35,3 +35,7 @@ Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen F
 ## Schritt 4e · Listen, Karten und Tabellen · freigegeben
 
 [Interaktive Medienbibliothek](components/medienbibliothek.html) · [Liste und Kacheln im Vergleich](components/medienbibliothek.svg)
+
+## Schritt 5 · Designwechsel und Personalisierung · Entwurf
+
+[Interaktive Designauswahl](preferences/index.html) · [Einstellungen für Claude und Rust](preferences/) · [Vergleichsgrafik](preferences/preview.svg)

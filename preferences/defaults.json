@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "theme": "chroma-bloom",
+  "mode": "system",
+  "style": "petal",
+  "variant": "standard",
+  "fontProfile": "theme",
+  "shape": "theme",
+  "density": "standard"
+}

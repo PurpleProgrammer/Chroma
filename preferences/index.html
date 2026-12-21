@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Designauswahl · Schritt 5</title>
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/IBMPlexSans-400.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/IBMPlexSans-700.ttf') format('truetype')}
+@font-face{font-family:'Fraunces';font-weight:700;font-display:swap;src:url('../assets/fonts/Fraunces-700.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/DMSans-400.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/DMSans-700.ttf') format('truetype')}
+*{box-sizing:border-box}
+:root{--paper:#faf7ef;--ink:#25192c;--rule:#cdc4bd;--sub:#655a67;--purple:#623480}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "DM Sans",sans-serif}
+[hidden]{display:none!important}
+main{width:min(1140px,93%);margin:auto}
+header,footer,.identity,.bar,.mode,.actions,.top,.song,.line,.buttons,.tog,.nav,.spec{display:flex;align-items:center;gap:12px}
+header,footer,.bar,.top,.line,.tog,.spec{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--rule)}
+.identity{font:700 28px Fraunces,serif;letter-spacing:-1px}
+.identity img{width:44px;height:44px;border-radius:50%;mix-blend-mode:multiply}
+header>span,footer,.sub{font-size:14px;color:var(--sub)}
+h1,h2,p{margin:0}
+h1{font:700 clamp(34px,4.2vw,55px)/1.08 Fraunces,serif;letter-spacing:-.04em;margin:30px 0 10px}
+.intro{color:var(--sub);max-width:75ch;margin-bottom:28px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:clamp(26px,5vw,72px);align-items:start}
+fieldset{margin:0 0 22px;border:0;padding:0;min-width:0}
+legend,.bar h2,summary{font-weight:700;font-size:18px;padding:0}
+legend{margin-bottom:10px}
+button,select{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #8a8089;min-height:44px;color:inherit;background:transparent;padding:8px 14px;font-weight:600}
+select{font-weight:400;background:#fffdf8;color:var(--ink);max-width:100%}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover{box-shadow:0 0 0 1px currentColor}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--purple);outline-offset:3px}
+.sr,.pick input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.pick{position:relative;cursor:pointer;min-width:0}
+.pick>span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1px solid var(--rule);border-radius:9px;padding:8px;transition:background-color .15s}
+.pick:hover>span{border-color:var(--ink)}
+.pick input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f1e9f6;font-weight:700}
+.mode,.grid,.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+svg.ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.grid .pick>span{display:block;padding:6px;border-radius:13px;background:#fffdf8}
+.grid .pick input:checked+span{background:#fffdf8}
+.mini{display:block;overflow:hidden;border-radius:8px;aspect-ratio:1.9}
+.mini svg{display:block;width:100%;height:auto}
+.tag{display:flex;align-items:center;justify-content:space-between;padding:7px 4px 2px;font-weight:700;font-size:15px}
+.tag:after{content:'';width:16px;height:16px;border:1px solid #968990;border-radius:50%;flex:none}
+:checked+span .tag:after{content:'✓';display:grid;place-items:center;background:var(--ink);border-color:var(--ink);font:700 12px/1 sans-serif;color:white}
+.styles .pick>span{flex-direction:column;gap:6px;padding:12px 6px}
+.sample{display:block;width:58px;height:22px;background:#33203c}
+.sample.clear{border-radius:6px}
+.sample.studio{border-radius:4px;background:linear-gradient(#694c74,#372542);box-shadow:inset 0 2px 4px #110e1880,0 3px 0 #ae9aaf}
+.sample.petal{border-radius:17px 4px;box-shadow:2px 2px var(--paper),4px 4px #ae5184}
+.fanRow{margin-top:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;min-height:44px}
+.fanRow input{width:20px;height:20px;accent-color:#622680;margin:0}
+.fan{display:inline-flex;align-items:center;justify-content:center;width:29px;height:22px;position:relative}
+.fan i{position:absolute;bottom:2px;left:11px;width:8px;height:18px;transform-origin:50% 100%;background:var(--p);border-radius:8px 1px;transform:rotate(var(--a))}
+details{border-top:1px solid var(--rule);padding:15px 0}
+summary{cursor:pointer}
+.spec{margin-top:12px}
+.spec select{width:60%}
+.actions{flex-wrap:wrap;padding:16px 0 0;border-top:1px solid var(--rule);gap:10px}
+#save{flex:1;background:var(--ink);color:#fffaf5;border-color:var(--ink)}
+#reset{border-color:transparent;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#notice{font-size:14px;margin-top:10px;color:#483452;min-height:2.8em}
+aside{position:sticky;top:16px;min-width:0}
+.bar{margin-bottom:13px;flex-wrap:wrap}
+#compare{font-size:14px;padding:6px 12px;min-height:38px}
+#compare[aria-pressed=true]{background:var(--ink);color:white}
+#screen{background:var(--bg);color:var(--fg);border-radius:var(--panel);border:1px solid var(--line);padding:var(--pad);font:var(--body);box-shadow:0 14px 30px -18px #36224555;overflow-wrap:anywhere}
+#screen,#screen button,#screen .song,#screen .tabs,#screen .tab{transition:background-color 180ms,color 120ms,border-color 180ms,border-radius 180ms,box-shadow 180ms}
+#screen button{border-radius:var(--r);border-color:transparent;font-size:14px;min-height:max(44px,var(--hit));padding:7px;display:flex;align-items:center;justify-content:center;gap:6px}
+#screen button:hover{background:var(--sel);color:var(--selText)}
+#screen button:focus-visible{outline-color:var(--fg)}
+.word{display:flex;align-items:center;gap:9px;letter-spacing:-1px;font-size:21px;font-weight:700}
+.wave{width:42px;height:22px}
+.top small,.meta,.song small,#screen .meta{color:var(--muted);font-size:13px;font-weight:400}
+.hero{display:flex;gap:var(--gap);align-items:center;margin:calc(var(--gap) + 8px) 0}
+.cover{display:block;width:36%;max-width:146px;flex:none;aspect-ratio:1;border-radius:var(--r);box-shadow:0 5px 12px #0002}
+.hero .copy{flex:1;min-width:0}
+#title{font:var(--heading);letter-spacing:-.04em;margin:5px 0}
+.over{font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--accent)}
+#screen .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:var(--gap) 0;border-bottom:1px solid var(--line)}
+#screen .tabs button{font-size:13px;padding:6px 3px;gap:4px}
+#screen .tab[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+#screen .song{border-top:1px solid var(--line);padding:calc(var(--gap) * .55) 0;min-height:var(--row);gap:9px}
+#screen .song:first-child{border:0}
+.song .num{color:var(--muted);width:22px;font-size:13px;font-variant-numeric:tabular-nums}
+.song b{display:block;font-size:15px}
+.song .name{flex:1}
+#screen .heart{width:44px;flex:none;color:var(--song)}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.info{padding:16px 0;min-height:145px;color:var(--muted)}
+#screen .line{border-top:1px solid var(--line);padding-top:var(--gap);margin-top:var(--gap)}
+#screen .switch{width:48px;flex:none;padding:0}
+.switch i{display:block;width:44px;height:24px;border:1px solid var(--muted);border-radius:16px;background:var(--panelbg);padding:3px}
+.switch i:before{content:'';display:block;width:16px;height:16px;background:var(--muted);border-radius:50%;transition:transform 120ms}
+.switch[aria-checked=true] i{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked=true] i:before{transform:translateX(20px);background:var(--ink)}
+#screen.studio .tabs{background:var(--panelbg);box-shadow:inset 0 3px 7px #0003;padding:4px;border-radius:var(--r)}
+#screen.studio .tab[aria-pressed=true]{box-shadow:inset 0 3px 6px #0004,0 1px #ffffff44;background:var(--sel);color:var(--selText)}
+#screen.studio .switch i,#screen.studio .switch i:before{border-radius:4px}
+#screen.petal .tabs{border:0}
+#screen.petal .tab[aria-pressed=true]{background:var(--sel);color:var(--selText);border-radius:22px 5px;box-shadow:2px 2px var(--bg),4px 4px var(--edge)}
+#screen.petal .switch i,#screen.petal .switch i:before{border-radius:16px 4px}
+#screen.exclusive .word,#screen.exclusive h2{color:var(--c5)}
+#screen.exclusive .song b,#screen.exclusive .tabs .tab{color:var(--song)}
+#screen.exclusive .hero .meta{color:var(--c2)}
+#screen .fan{width:20px;transform:scale(.78);margin-right:3px}
+#screen .fan i{left:7px}
+#label{margin:16px 0 3px;font-weight:700}
+#stored{margin:8px 0 16px;color:var(--sub);font-size:14px}
+footer{border-top:1px solid var(--rule);padding:20px 0 24px;margin-top:14px;flex-wrap:wrap}
+footer a{color:inherit}
+#jump{display:none}
+@media(max-width:920px){.wrap{grid-template-columns:minmax(0,1fr) 340px;gap:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tag{font-size:14px}.mode,.styles{font-size:14px;gap:6px}.sample{width:45px}.mode .pick>span{flex-direction:column}.actions button{font-size:14px}}
+@media(max-width:760px){.wrap{display:flex;flex-direction:column;gap:10px}aside,.settings{width:100%}aside{position:static}#jump{display:block;position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:3;border-bottom:1px solid var(--rule);color:inherit;font-weight:700}#preview{scroll-margin-top:54px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:13px}#reset{width:100%}header>span{font-size:12px}.identity{font-size:23px}.spec{font-size:14px}}
+@media(max-width:505px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:10px}.cover{width:31%}.tag{font-size:14px}#screen .tabs button{font-size:12px}#title{font-size:22px}.styles{font-size:13px}.actions{gap:6px}.bar h2{font-size:17px}#screen{padding:min(16px,var(--pad))}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+.back{display:none;color:var(--ink)}
+@media(max-width:760px){.back{display:inline-block}#settings{scroll-margin-top:54px}}
+#screen .hero{display:flex}#wave{display:flex}
+#screen .heart:hover{color:var(--selText)}
+#screen .tab{white-space:nowrap}
+#screen .tabs .fan{flex:none}
+@media(max-width:365px){#screen .tabs .fan{display:none}#screen .hero .cover{width:25%}#screen .hero h2{font-size:20px}}
+@media(max-width:380px){.identity{font-size:19px;gap:6px}.identity img{height:34px;width:34px}.tag{font-size:12px}.grid{gap:7px}}
+#screen:not(.exclusive) .heart[aria-pressed=true]{color:var(--accent)}
+#screen .tab[aria-pressed=true]{color:var(--tabink)}
+#screen.petal .tab[aria-pressed=true],#screen.studio .tab[aria-pressed=true]{color:var(--selText)}
+#screen.exclusive .tabs .tab[aria-pressed=true]{color:var(--song)}
+#screen .switch:focus-visible{outline-offset:1px}
+</style>
+<main>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>05 &nbsp; / &nbsp; Designauswahl</span></header>
+<h1>Dein Chroma</h1>
+<p class="intro">Wähle Farben und Formen für MiiM. Probiere sie direkt im Album aus und übernimm die Kombination, die zu dir passt.</p>
+<a id="jump" href="#preview">Zur Vorschau ↓</a>
+<div class="wrap">
+<div class="settings" id="settings">
+<fieldset><legend>Darstellung</legend><div class="mode" id="modes"></div></fieldset>
+<fieldset><legend>Theme</legend><div class="grid" id="themes"></div></fieldset>
+<fieldset><legend>Bedienelemente</legend><div class="styles" id="styles"></div>
+<label class="fanRow" id="fanRow" hidden><input type="checkbox" id="fan"><span id="fanMark"></span> Fächer <span class="sub">Nur für Chroma Bloom</span></label>
+</fieldset>
+<details><summary>Schrift, Form und Dichte</summary>
+<p class="sub">Deine eigenen Vorgaben bleiben auch bei einem Theme-Wechsel erhalten.</p>
+<label class="spec">Schrift<select id="fontProfile"><option value="theme">Wie im Theme</option><option value="editorial">Fraunces + DM Sans</option><option value="inter">Inter</option><option value="plex">IBM Plex Sans</option></select></label>
+<label class="spec">Form<select id="shape"><option value="theme">Wie im Theme</option><option value="precise">Präzise</option><option value="balanced">Ausgewogen</option><option value="soft">Weich</option></select></label>
+<label class="spec">Dichte<select id="density"><option value="compact">Kompakt</option><option value="standard">Standard</option><option value="roomy">Grosszügig</option></select></label>
+</details>
+<div class="actions"><button id="reset">Standard laden</button><button id="discard">Verwerfen</button><button id="save">Übernehmen</button></div>
+<p id="notice" role="status"></p>
+</div>
+<aside id="preview" aria-label="Live-Vorschau">
+<div class="bar"><h2 id="state">Live-Vorschau</h2><button id="compare" aria-pressed="false">Bisheriges Design</button></div>
+<article id="screen" aria-label="Interaktive MiiM-Demo">
+<div class="top"><div class="word"><span id="wave"></span>MiiM</div><small>Sammlung / Alben</small></div>
+<div class="hero"><div id="art" style="display:contents"></div><div class="copy"><div class="over">ALBUM · 2026</div><h2 id="title">Nachtfahrt</h2><div class="meta">Mira West · 3 Titel</div></div></div>
+<div class="tabs" id="tabs" role="group" aria-label="Albumansicht"></div>
+<div id="songs"></div>
+<div class="line"><div><b>Nur über WLAN</b><div class="meta">Für Offline-Downloads</div></div><button id="wifi" class="switch" role="switch" aria-label="Nur über WLAN" aria-checked="true"><i></i></button></div>
+</article>
+<p id="label"></p><p class="sub" id="profile"></p><p id="stored"></p>
+<a href="#settings" class="back">Zur Auswahl ↑</a>
+</aside>
+</div>
+<footer><span>Chroma · Purple Design System</span><button id="export">Aktive Auswahl als JSON</button></footer>
+
+</main>
+<script>
+const themes=[
+  {
+    "name": "Chroma Bloom",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 8,
+    "panel": 12,
+    "modes": [
+      {
+        "bg": "#201226",
+        "panelbg": "#352040",
+        "fg": "#FFF6EB",
+        "accent": "#FF9A75",
+        "alt": "#FEC552",
+        "ink": "#090910",
+        "sel": "#573549",
+        "muted": "#cec4c0"
+      },
+      {
+        "bg": "#FFF4DA",
+        "panelbg": "#FFFBF3",
+        "fg": "#271528",
+        "accent": "#8A164F",
+        "alt": "#FBBE32",
+        "ink": "#ffffff",
+        "sel": "#ebd4d7",
+        "muted": "#57464f"
+      }
+    ]
+  },
+  {
+    "name": "Jade",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#101C17",
+        "panelbg": "#192822",
+        "fg": "#F1EBDD",
+        "accent": "#D7B76E",
+        "alt": "#C2A15A",
+        "ink": "#17291F",
+        "sel": "#294A38",
+        "selText": "#DEF0D8",
+        "muted": "#C5D1C5",
+        "border": "#34463B",
+        "sky": "#22352C",
+        "leaf": "#D7B76E",
+        "shade": "#14231C"
+      },
+      {
+        "bg": "#F7F2E6",
+        "panelbg": "#FFFCF5",
+        "fg": "#18382D",
+        "accent": "#0F3B2E",
+        "alt": "#C2A15A",
+        "ink": "#FFFFFF",
+        "sel": "#DAE8DA",
+        "selText": "#163C2B",
+        "muted": "#4B5E52",
+        "border": "#D9CEBA",
+        "sky": "#F0E9DA",
+        "leaf": "#337153",
+        "shade": "#0F3B2E"
+      }
+    ]
+  },
+  {
+    "name": "Parchment",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#2B2019",
+        "panelbg": "#3A2C21",
+        "fg": "#FAE8C6",
+        "accent": "#EAC184",
+        "alt": "#B68652",
+        "ink": "#090910",
+        "sel": "#584532",
+        "muted": "#ccbca0"
+      },
+      {
+        "bg": "#F1DFBD",
+        "panelbg": "#FBF0D8",
+        "fg": "#402D20",
+        "accent": "#733D24",
+        "alt": "#C29355",
+        "ink": "#ffffff",
+        "sel": "#e4d2b9",
+        "muted": "#675443"
+      }
+    ]
+  },
+  {
+    "name": "Ember",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#160E0B",
+        "panelbg": "#281813",
+        "fg": "#FFF7F0",
+        "accent": "#FF8500",
+        "alt": "#FFB347",
+        "ink": "#090910",
+        "sel": "#4d2b10",
+        "muted": "#ccc4be"
+      },
+      {
+        "bg": "#FFF1E6",
+        "panelbg": "#FFFAF5",
+        "fg": "#391B0A",
+        "accent": "#C34600",
+        "alt": "#FF9F30",
+        "ink": "#ffffff",
+        "sel": "#f5dbcb",
+        "muted": "#654a3a"
+      }
+    ]
+  },
+  {
+    "name": "Monochrome",
+    "title": "IBM Plex Sans",
+    "ui": "IBM Plex Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#111111",
+        "panelbg": "#242424",
+        "fg": "#FAFAFA",
+        "accent": "#F5F5F5",
+        "alt": "#969696",
+        "ink": "#090910",
+        "sel": "#484848",
+        "muted": "#c7c7c7"
+      },
+      {
+        "bg": "#F3F3F3",
+        "panelbg": "#FFFFFF",
+        "fg": "#151515",
+        "accent": "#161616",
+        "alt": "#909090",
+        "ink": "#ffffff",
+        "sel": "#d7d7d7",
+        "muted": "#464646"
+      }
+    ]
+  },
+  {
+    "name": "Nebula",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#090F1F",
+        "panelbg": "#19243B",
+        "fg": "#F5F7FC",
+        "accent": "#159BFF",
+        "alt": "#7655E8",
+        "ink": "#090910",
+        "sel": "#18385c",
+        "muted": "#c1c4cb"
+      },
+      {
+        "bg": "#E9EEFF",
+        "panelbg": "#F9FAFF",
+        "fg": "#111E40",
+        "accent": "#1852C6",
+        "alt": "#8062E1",
+        "ink": "#ffffff",
+        "sel": "#d3ddf5",
+        "muted": "#414c6a"
+      }
+    ]
+  }
+]
+const $=id=>document.getElementById(id)
+
+const palette=[['#ff9977','#ff84bd','#bd9cff','#82c7ff','#5be1bb','#ffcf56'],['#993815','#a91651','#6835a0','#145895','#006752','#805200']]
+function artwork(i,p,bloom){
+ const [sky,sun,far,near,land,light]=bloom?['#361e62','#ffce64','#ff885c','#cb4679','#20142f','#7bdbc8']:[p.panelbg,p.alt,p.accent,p.muted,p.bg,p.fg]
+ const x=[75,29,55][i],y=[32,44,22][i]
+ return `<svg class="cover" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="${sky}" d="M0 0H108V108H0Z"/>
+ <circle fill="${sun}" cx="${x}" cy="${y}" r="21"/>
+ <g stroke="${light}" stroke-width=".6">${[12,18,24,30].map((v,j)=>`<path d="M6 ${v}h${22-j*5}"/>`).join('')}</g>
+ <path fill="${far}" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
+ <path fill="${near}" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
+ <path fill="${land}" d="M0 75Q50 58 108 68V108H0Z"/>
+ <path fill="none" stroke="${sun}" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
+ <path fill="${light}" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
+ <path fill="${land}" d="M11 62H58L63 65 11 68Z"/>
+ <path stroke="${light}" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="${light}">MiiM — 0${i+1}</text></svg>`
+}
+const tokens={"fontProfiles": {"editorial": {"label": "E \u00b7 Fraunces + DM Sans", "heading": "Fraunces", "ui": "DM Sans", "fallback": "serif"}, "inter": {"label": "A \u00b7 Inter", "heading": "Inter", "ui": "Inter", "fallback": "sans"}, "plex": {"label": "B \u00b7 IBM Plex Sans", "heading": "IBM Plex Sans", "ui": "IBM Plex Sans", "fallback": "sans"}}, "shape": {"precise": {"control": 6, "panel": 10, "dialog": 14}, "balanced": {"control": 8, "panel": 12, "dialog": 18}, "soft": {"control": 14, "panel": 18, "dialog": 24}}, "density": {"compact": {"gap": 8, "pad": 12, "margin": 16, "control": 36, "row": 40}, "standard": {"gap": 12, "pad": 16, "margin": 24, "control": 40, "row": 48}, "roomy": {"gap": 16, "pad": 24, "margin": 32, "control": 48, "row": 56}}}
+const keys=['chroma-bloom','jade','parchment','ember','monochrome','nebula']
+const labels={clear:'Klar',studio:'Studio',petal:'Blütenblatt'}
+const modes={system:'System',light:'Hell',dark:'Dunkel'}
+const path={system:'M3 4h18v13H3z M8 21h8m-4-4v4',light:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',dark:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z',heart:'M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z'}
+const ico=k=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${path[k]}"/></svg>`
+const fan='<span class="fan" aria-hidden="true">'+['#ffb820','#ff622b','#ed267d','#9747f5','#327ad8','#11ac8c'].map((c,i)=>`<i style="--p:${c};--a:${25*i-62}deg"></i>`).join('')+'</span>'
+const defaults={version:1,theme:'chroma-bloom',mode:'system',style:'petal',variant:'standard',fontProfile:'theme',shape:'theme',density:'standard'}
+const storageKey='chroma.miim.preview.appearance.v1'
+const os=window.matchMedia('(prefers-color-scheme: dark)')
+const hasFan=p=>p.theme==='chroma-bloom'&&p.style==='petal'
+const resolved=p=>p.mode==='system'?(os.matches?'dark':'light'):p.mode
+function normalize(raw){
+ const x={...defaults}
+ if(!raw||raw.version!==1)return x
+ const allowed={theme:keys,mode:Object.keys(modes),style:Object.keys(labels),variant:['standard','fan'],fontProfile:['theme',...Object.keys(tokens.fontProfiles)],shape:['theme',...Object.keys(tokens.shape)],density:Object.keys(tokens.density)}
+ for(const k of Object.keys(allowed))if(allowed[k].includes(raw[k]))x[k]=raw[k]
+ if(!hasFan(x)||raw.theme!==x.theme||raw.style!==x.style)x.variant='standard'
+ return x
+}
+let active={...defaults},saved=false,startNote=''
+try{
+ const stored=localStorage.getItem(storageKey)
+ if(stored!==null){
+  const val=JSON.parse(stored)
+  active=normalize(val)
+  saved=Object.keys(active).every(k=>val?.[k]===active[k])
+  if(!saved)startNote='Ungültige Einstellungen wurden durch Standardwerte ersetzt.'
+ }
+}catch{startNote='Gespeicherte Einstellungen konnten nicht geladen werden.'}
+let draft={...active},compare=false,tab=0
+const likes=new Set([1])
+const dirty=()=>JSON.stringify(draft)!==JSON.stringify(active)
+function change(k,v){
+ compare=false
+ draft=normalize({...draft,[k]:v})
+}
+function reset(){draft={...defaults};compare=false}
+function discard(){draft={...active};compare=false}
+function apply(){
+ const raw=JSON.stringify(draft)
+ try{
+  localStorage.setItem(storageKey,raw)
+  if(localStorage.getItem(storageKey)!==raw)throw Error()
+ }catch{return 'Speichern nicht möglich. Die bisherige Auswahl bleibt aktiv. Prüfe den lokalen Browserspeicher.'}
+ active={...draft};compare=false;saved=true
+ return 'Übernommen und in diesem Browser gespeichert.'
+}
+const choice=(name,key,html)=>`<label class="pick"><input type="radio" name="${name}" value="${key}"><span>${html}</span></label>`
+function mini(i,light){
+ const t=themes[i],p=t.modes[+light],bloom=!i
+ const tone=j=>bloom?palette[+light][j]:p.accent
+ const art=artwork(0,p,bloom).replace('class="cover"','x="10" y="11" width="47" height="47"')
+ return `<svg aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="${p.bg}"/>${art}
+ <text x="65" y="29" font-size="14" font-family="${t.title}" font-weight="700" fill="${p.fg}">Nachtfahrt</text>
+ <text x="65" y="43" font-size="9" font-family="${t.ui}" fill="${p.muted}">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="${p.muted}" opacity=".4"/>
+ <rect x="65" y="51" width="55" height="3" fill="${i===1&&light?p.alt:p.accent}"/>
+ <circle cx="120" cy="52" r="4" fill="${p.accent}"/>
+ <rect x="10" y="67" width="170" height="24" rx="${t.radius/2}" fill="${p.panelbg}"/>
+ ${[0,1,2].map(j=>`<circle cx="${23+j*55}" cy="79" r="4" fill="${tone(j+1)}"/><rect x="${32+j*55}" y="77" width="27" height="4" rx="2" fill="${p.fg}" opacity=".75"/>`).join('')}</svg>`
+}
+function describe(x){
+ const t=themes[keys.indexOf(x.theme)]
+ return [t.name,modes[x.mode]+(x.mode==='system'?' ('+modes[resolved(x)]+')':''),labels[x.style]+(x.variant==='fan'?' · Fächer':'')].join(' · ')
+}
+function showApp(x){
+ const i=keys.indexOf(x.theme),t=themes[i],light=resolved(x)==='light',p=t.modes[+light],exclusive=x.variant==='fan'
+ const shade=j=>i===0?palette[+light][j]:!light&&i===5?'#68bdff':p.accent
+ const font=x.fontProfile==='theme'?{heading:t.title,ui:t.ui}:tokens.fontProfiles[x.fontProfile]
+ const shape=x.shape==='theme'?{control:t.radius,panel:t.panel}:tokens.shape[x.shape]
+ const density=tokens.density[x.density]
+ const screen=$('screen')
+ screen.className=x.style+(exclusive?' exclusive':'')
+ const vars={...p,tabink:shade(0),sel:exclusive?(light?'#ffedf1':'#402339'):p.sel,selText:p.selText||p.fg,line:p.border||p.muted+'55',r:shape.control+'px',panel:shape.panel+'px',pad:density.pad+'px',gap:density.gap+'px',row:density.row+'px',hit:density.control+'px',body:'400 15px/1.4 "'+font.ui+'",sans-serif',heading:'700 clamp(22px,2vw,29px)/1.16 "'+font.heading+'",serif',edge:i===0?shade(tab+3):p.alt,c2:shade(2),c5:shade(5)}
+ for(const [k,v] of Object.entries(vars))screen.style.setProperty('--'+k,v)
+ $('wave').innerHTML='<svg class="wave" aria-hidden="true" viewBox="0 0 42 24">'+[6,14,21,10,16,7,12].map((h,j)=>`<rect x="${j*6}" y="${12-h/2}" width="3" height="${h}" rx="1.5" fill="${shade(j%6)}"/>`).join('')+'</svg>'
+ $('art').innerHTML=artwork(0,p,!i)
+ $('tabs').innerHTML=['Titel','Info','Ähnlich'].map((label,j)=>`<button class="tab" data-tab="${j}" style="--song:${shade(j+3)}" aria-pressed="${j===tab}">${exclusive&&j===tab?fan:''}${label}</button>`).join('')
+ const rows=tab===0?['Letztes Licht','Über den Pass','Am Zürichsee']:['Morgenrot','Gezeiten','Arvenwald']
+ $('songs').innerHTML=tab===1?'<p class="info">Mira West · 2026<br>3 Titel · 13:06 min<br><br>Aufnahmen entlang der Gotthardstrecke.</p>':rows.map((name,j)=>{
+  const id=tab*3+j
+  return `<div class="song" style="--song:${shade([1,3,4][j])}"><span class="num">0${j+1}</span><div class="name"><b>${name}</b><small>${tab?['Jan Frei','Nora Blau','Jan Frei'][j]:'Mira West'}</small></div><small>${tab?'Album':['4:12','3:48','5:06'][j]}</small><button class="heart" aria-label="Favorit · ${name}" aria-pressed="${likes.has(id)}" data-id="${id}">${ico('heart')}</button></div>`
+ }).join('')
+ $('profile').textContent=[...new Set([font.heading,font.ui])].join(' + ')+' · '+({compact:'Kompakt',standard:'Standard',roomy:'Grosszügig'})[x.density]
+}
+function render(note=''){
+ const shown=compare?active:draft
+ const light=resolved(draft)==='light'
+ for(const el of document.querySelectorAll('.pick input'))el.checked=draft[el.name]===el.value
+ for(const k of ['fontProfile','shape','density'])$(k).value=draft[k]
+ $('fanRow').hidden=!hasFan(draft)
+ $('fan').checked=draft.variant==='fan'
+ keys.forEach((k,i)=>$('m'+i).innerHTML=mini(i,light))
+ $('compare').disabled=$('discard').disabled=!dirty()
+ $('compare').setAttribute('aria-pressed',String(compare))
+ $('compare').textContent=compare?'Zur Vorschau':'Bisheriges Design'
+ $('save').disabled=saved&&!dirty()
+ $('state').textContent=compare?'Bisheriges Design':'Live-Vorschau'
+ $('label').textContent=describe(shown)
+ $('jump').textContent='Vorschau · '+themes[keys.indexOf(shown.theme)].name+' ↓'
+ $('stored').textContent=(saved?'Gespeichert · ':'Aktiv · ')+describe(active)
+ $('notice').textContent=note||(dirty()?'Vorschau · Noch nicht übernommen.':'Übernehmen speichert nur die Darstellung in diesem Browser.')
+ showApp(shown)
+}
+$('modes').innerHTML=Object.entries(modes).map(([k,v])=>choice('mode',k,ico(k)+v)).join('')
+$('themes').innerHTML=themes.map((t,i)=>choice('theme',keys[i],`<span class="mini" id="m${i}"></span><span class="tag">${t.name}</span>`)).join('')
+$('styles').innerHTML=Object.entries(labels).map(([k,v])=>choice('style',k,`<i class="sample ${k}"></i>${v}`)).join('')
+$('fanMark').innerHTML=fan
+$('settings').onchange=e=>{
+ const el=e.target,wasFan=draft.variant==='fan'
+ if(el.id==='fan')change('variant',el.checked?'fan':'standard')
+ else change(el.name||el.id,el.value)
+ render(wasFan&&!hasFan(draft)?'Fächer ist nur bei Chroma Bloom mit Blütenblatt verfügbar.':'')
+}
+$('save').onclick=()=>render(apply())
+$('reset').onclick=()=>{reset();render(dirty()?'Standard als Vorschau geladen. Zum Speichern übernehmen.':'Standard ist bereits aktiv.')}
+$('discard').onclick=()=>{discard();render('Änderungen verworfen.')}
+$('compare').onclick=()=>{compare=!compare;render()}
+$('tabs').onclick=e=>{
+ const b=e.target.closest('[data-tab]')
+ if(!b)return
+ tab=+b.dataset.tab
+ showApp(compare?active:draft)
+ $('tabs').children[tab].focus({preventScroll:true})
+}
+$('songs').onclick=e=>{
+ const b=e.target.closest('[data-id]')
+ if(!b)return
+ const id=+b.dataset.id
+ if(likes.has(id))likes.delete(id);else likes.add(id)
+ b.setAttribute('aria-pressed',String(likes.has(id)))
+}
+$('wifi').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))}
+$('export').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(active,null,2)+'\n'],{type:'application/json'}))
+ const a=document.createElement('a')
+ a.href=url;a.download='chroma-miim.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+ $('notice').textContent=dirty()?'Exportiert wurde die aktive Auswahl. Übernimm die Vorschau, um sie zu exportieren.':'Aktive Auswahl exportiert.'
+}
+os.addEventListener('change',()=>render())
+render(startNote)
+
+</script></html>

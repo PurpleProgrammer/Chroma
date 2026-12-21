@@ -1,0 +1,40 @@
+# Schritt 5 · Designwechsel und Personalisierung
+
+[Designauswahl](index.html) im lokal heruntergeladenen Projekt öffnen. Bei Bedarf im Projektstamm `python -m http.server 8000 --bind 127.0.0.1` ausführen und die [lokale Vorschau](http://127.0.0.1:8000/preferences/) aufrufen. Die MiiM-Ansicht ist eine Demo. Die Einstellungen der installierten Apps bleiben unberührt.
+
+![Vereinfachte Ansicht der Designauswahl](preview.svg)
+
+## Ausprobieren
+
+1. Ein Theme wählen. Die sechs Miniaturen folgen dem ausgewählten Modus. «System» reagiert auch auf Änderungen während der Laufzeit. Ohne dunkle Systempräferenz wird Hell angezeigt.
+2. Klar, Studio oder Blütenblatt wählen. Fächer ist nur bei Chroma Bloom und Blütenblatt verfügbar. Ein Wechsel zu einem anderen Theme oder Stil setzt Fächer auf Standard. Bei der Rückkehr lässt sich Fächer erneut einschalten.
+3. Schrift, Form und Dichte unabhängig einstellen. Zwischen den Album-Tabs wechseln, Herzen markieren oder den WLAN-Schalter bedienen. Diese Beispieldaten bleiben beim Wechsel erhalten und werden beim Neuladen zurückgesetzt.
+4. «Bisheriges Design» zeigt die aktive Einstellung, «Zur Vorschau» wieder den Entwurf. «Verwerfen» stellt die aktive Auswahl wieder her. «Standard laden» ändert nur den Entwurf.
+5. «Übernehmen» speichert das Profil im Browser unter `chroma.miim.preview.appearance.v1`. Nach Neuladen derselben Adresse erscheint das übernommene Profil. Bei blockiertem Speicher bleibt die Vorschau verfügbar. Bei lokal geöffneten Dateien hängt die Speicherung vom Browser und vom Dateipfad ab.
+6. «Aktive Auswahl als JSON» exportiert das übernommene Profil. Die Datei enthält keine Favoriten oder Musikeinstellungen.
+
+## Integration für Claude
+
+[defaults.json](defaults.json) beschreibt den vorgeschlagenen Startwert der MiiM-Demo. Jede App kann ihren eigenen Standard und ihren eigenen Speicherort festlegen. Keine Auswahl aus einem anderen Projekt ungefragt übernehmen.
+
+| Feld | Werte und Verhalten |
+| --- | --- |
+| version | 1 |
+| theme | chroma-bloom, jade, parchment, ember, monochrome, nebula |
+| mode | system, light, dark. Die Auswahl speichern und den effektiven Modus zur Laufzeit bestimmen. |
+| style | clear, studio, petal |
+| variant | standard oder fan. fan erfordert chroma-bloom und petal. |
+| fontProfile | theme, editorial, inter, plex |
+| shape | theme, precise, balanced, soft |
+| density | compact, standard, roomy |
+
+Die [Grundlagen](../foundations/tokens.json), [Theme-Kennungen](../themes/) und [Stilregeln](../components/control-styles.json) sind die Referenz. Das v1-Profil beschreibt die Auswahl und enthält keine kopierten Farbwerte. Schrift und Form nur bei `theme` aus dem Theme ableiten. Bewegungseinstellungen des Systems respektieren. Den Entwurf vom aktiven Profil trennen und erst nach erfolgreichem Speichern übernehmen. Fehlerhafte Dateien beim Laden unangetastet lassen. Bei unbekannter Version die App-Standards verwenden. Bei einzelnen fehlerhaften Feldern nur diese zurücksetzen. Niemals durch einen Rückfall auf Standardwerte Fächer aktivieren.
+
+## Rust und Tests
+
+Das [Rust-Beispiel](rust/src/lib.rs) verwendet serde und serde_json. Es ist unabhängig vom UI-Toolkit. Das Verzeichnis preferences inklusive defaults.json zusammen übernehmen.
+
+- Mit `Appearance::load(&json)` einlesen und eine Kopie für die Vorschau anlegen.
+- Nach jeder Auswahl `normalize()` auf dem Entwurf ausführen. `dark(system_dark)` löst den Modus auf.
+- Bei Übernahme `export()` ausführen, das Ergebnis im Konfigurationsbereich der App speichern und bei Erfolg den Entwurf aktivieren. Dateispeicherung und Anbindung an das UI übernimmt die jeweilige App.
+- Die Logik der HTML-Demo lässt sich mit `node preferences/test.cjs` im Projektstamm testen. Der Test simuliert DOM, Systemmodus und Browserspeicher. Die Rust-Tests laufen mit `cargo test --manifest-path preferences/rust/Cargo.toml`.
