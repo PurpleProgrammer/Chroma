@@ -11,7 +11,17 @@
 3. Schrift, Form und Dichte unabhängig einstellen. Zwischen den Album-Tabs wechseln, Herzen markieren oder den WLAN-Schalter bedienen. Diese Beispieldaten bleiben beim Wechsel erhalten und werden beim Neuladen zurückgesetzt.
 4. «Bisheriges Design» zeigt die aktive Einstellung, «Zur Vorschau» wieder den Entwurf. «Verwerfen» stellt die aktive Auswahl wieder her. «Standard laden» ändert nur den Entwurf.
 5. «Übernehmen» speichert das Profil im Browser unter `chroma.miim.preview.appearance.v1`. Nach Neuladen derselben Adresse erscheint das übernommene Profil. Bei blockiertem Speicher bleibt die Vorschau verfügbar. Bei lokal geöffneten Dateien hängt die Speicherung vom Browser und vom Dateipfad ab.
-6. «Aktive Auswahl als JSON» exportiert das übernommene Profil. Die Datei enthält keine Favoriten oder Musikeinstellungen.
+6. Unter «Für deine App» optional einen Namen angeben und mit «Vorschau als JSON herunterladen» den aktuellen Entwurf direkt exportieren. «Übernehmen» ist dafür nicht erforderlich. Der Vergleichsmodus muss zuerst beendet werden. App-Name und zusätzliche Themes gelten nur für den Export und werden beim Neuladen gelöscht.
+
+## App-Auswahl
+
+Der Konfigurator zeigt alle sechs Themes alphabetisch. Die App erhält standardmässig nur das gewählte Design. Soll sie eine Auswahl anbieten, zuerst das Start-Theme wählen und danach «Weitere Themes für diese App» öffnen. Das Ändern des Start-Themes, Verwerfen und Zurücksetzen löschen die zusätzliche Auswahl. Die internen Theme-Kennungen bleiben stabil.
+
+Der Export enthält das v1-Profil und zusätzliche Projektfelder. Für Claude und die App gilt Folgendes.
+
+- Nur die Kennungen aus `allowedThemes` implementieren. `theme` ist das Start-Theme. Bei nur einem Eintrag die Theme-Auswahl ausblenden. Bei mehreren Einträgen nur diese anbieten. `showThemePicker` gibt diesen Zustand an. Die Hell-Dunkel-Einstellung ist unabhängig davon.
+- `themeTokens` enthält nur die gewählten Themes mit Hell- und Dunkelfarben, effektivem Schriftprofil, Radien und passender Variante. Fächer ist exklusiv für Bloom. Schriftdateien aus dem Projekt einbinden. `spacing` und `motion` liefern Abstände und Übergänge. Die Komponenten aus den Schritten 4a bis 4e dienen als Umsetzungsreferenz.
+- Bei einer alten, nicht mehr verfügbaren Auswahl zum Start-Theme der App zurückkehren. Eine fehlerhafte Projektdatei als Konfigurationsfehler behandeln. Das Projektprofil getrennt von persönlichen Laufzeiteinstellungen halten.
 
 ## Integration für Claude
 
@@ -34,7 +44,8 @@ Die [Grundlagen](../foundations/tokens.json), [Theme-Kennungen](../themes/) und 
 
 Das [Rust-Beispiel](rust/src/lib.rs) verwendet serde und serde_json. Es ist unabhängig vom UI-Toolkit. Das Verzeichnis preferences inklusive defaults.json zusammen übernehmen.
 
-- Mit `Appearance::load(&json)` einlesen und eine Kopie für die Vorschau anlegen.
+- Den App-Export mit `Project::load(&json)` lesen. `choices()` liefert die zulässigen Themes und `resolve(saved_theme)` prüft den persönlichen Wunsch.
+- Ein eigenständiges lokales Profil mit `Appearance::load(&json)` einlesen und eine Kopie für die Vorschau anlegen.
 - Nach jeder Auswahl `normalize()` auf dem Entwurf ausführen. `dark(system_dark)` löst den Modus auf.
 - Bei Übernahme `export()` ausführen, das Ergebnis im Konfigurationsbereich der App speichern und bei Erfolg den Entwurf aktivieren. Dateispeicherung und Anbindung an das UI übernimmt die jeweilige App.
 - Die Logik der HTML-Demo lässt sich mit `node preferences/test.cjs` im Projektstamm testen. Der Test simuliert DOM, Systemmodus und Browserspeicher. Die Rust-Tests laufen mit `cargo test --manifest-path preferences/rust/Cargo.toml`.

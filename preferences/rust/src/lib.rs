@@ -104,3 +104,65 @@ mod tests {
         assert_eq!(Appearance::load("invalid"), Appearance::default());
     }
 }
+
+/// A project export is separate from the user's mutable appearance settings.
+#[derive(Debug)]
+pub struct Project {
+    pub default: Appearance,
+    allowed: Vec<Theme>,
+    tokens: Value,
+}
+
+impl Project {
+    pub fn load(json: &str) -> Result<Self, &'static str> {
+        let root: Value = serde_json::from_str(json).map_err(|_| "invalid JSON")?;
+        let mut default: Appearance = serde_json::from_value(root.clone()).map_err(|_| "invalid profile")?;
+        if default.version != 1 { return Err("unsupported profile version"); }
+        default.normalize();
+        let allowed: Vec<Theme> = serde_json::from_value(root["allowedThemes"].clone())
+            .map_err(|_| "invalid allowedThemes")?;
+        let tokens = &root["themeTokens"];
+        if !allowed.contains(&default.theme)
+            || tokens.as_object().map(|m| m.len()) != Some(allowed.len())
+            || root["showThemePicker"].as_bool() != Some(allowed.len() > 1) {
+            return Err("inconsistent project configuration");
+        }
+        for (i, theme) in allowed.iter().enumerate() {
+            let key = serde_json::to_value(theme).map_err(|_| "unknown theme")?;
+            let key = key.as_str().ok_or("invalid theme key")?;
+            if allowed[..i].contains(theme) || !tokens[key].is_object() {
+                return Err("duplicate theme or missing tokens");
+            }
+        }
+        Ok(Self { default, allowed, tokens: tokens.clone() })
+    }
+
+    pub fn choices(&self) -> &[Theme] { &self.allowed }
+
+    pub fn theme_tokens(&self, theme: Theme) -> Option<&Value> {
+        if !self.allowed.contains(&theme) { return None; }
+        let key = serde_json::to_value(theme).ok()?;
+        self.tokens.get(key.as_str()?)
+    }
+
+    pub fn resolve(&self, saved: Option<Theme>) -> Appearance {
+        let mut result = self.default.clone();
+        if let Some(theme) = saved.filter(|t| self.allowed.contains(t)) {
+            result.theme = theme;
+        }
+        result.normalize();
+        result
+    }
+}
+
+#[test]
+fn app_restricts_themes_to_the_export() {
+    let mut json = serde_json::to_value(Appearance::default()).unwrap();
+    json["theme"] = serde_json::json!("jade");
+    json["allowedThemes"] = serde_json::json!(["jade"]);
+    json["themeTokens"] = serde_json::json!({"jade":{}});
+    json["showThemePicker"] = serde_json::json!(false);
+    let app = Project::load(&json.to_string()).unwrap();
+    assert_eq!(app.resolve(Some(Theme::Ember)).theme, Theme::Jade);
+    assert!(app.theme_tokens(Theme::Ember).is_none());
+}

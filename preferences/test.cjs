@@ -53,3 +53,33 @@ launch()("assert.equal(active.theme,'chroma-bloom');assert(startNote.length)")
 stored='{"version":1,"theme":"invalid","variant":"fan","style":"petal"}'
 launch()("assert.equal(active.variant,'standard');assert(!saved)")
 console.log('57 appearance combinations, OS changes, preview, apply, rollback and storage recovery passed.')
+const testProject=launch()
+testProject(`
+assert.equal(ordered.map(i=>themes[i].name).join(','),'Chroma Bloom,Ember,Jade,Monochrome,Nebula,Parchment')
+assert.equal($('themes').innerHTML.match(/class="tag">[^<]+/g).map(x=>x.split('>')[1]).join(','),'Chroma Bloom,Ember,Jade,Monochrome,Nebula,Parchment')
+for(const key of keys){
+ change('theme',key)
+ render()
+ assert.equal(project().allowedThemes.join(','),key)
+ assert.equal(project().showThemePicker,false)
+ assert.equal(Object.keys(project().themeTokens).join(','),key)
+ assert.equal(project().themeTokens[key].name,themes[keys.indexOf(key)].name)
+ for(let mask=0;mask<64;mask++){
+  const extras=keys.filter((_,i)=>mask&(1<<i))
+  const config=buildProject(draft,extras)
+  assert.equal(config.allowedThemes.length,new Set([key,...extras]).size)
+  assert.equal(config.allowedThemes.join(','),Object.keys(config.themeTokens).join(','))
+  assert.equal(config.showThemePicker,config.allowedThemes.length>1)
+  assert(config.allowedThemes.includes(key))
+ }
+}
+reset();change('variant','fan');render()
+$('extra1').checked=true
+assert.equal(project().themeTokens.jade.variant,'standard')
+assert.equal(project().themeTokens['chroma-bloom'].variant,'fan')
+change('theme','ember');render()
+assert.equal(project().allowedThemes.join(','),'ember')
+assert.equal(active.theme,'chroma-bloom')
+assert.equal(project().theme,'ember')
+`)
+console.log('Alphabetical order and 384 project selections passed.')

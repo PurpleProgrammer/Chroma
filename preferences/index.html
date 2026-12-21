@@ -130,11 +130,24 @@ footer a{color:inherit}
 #screen.petal .tab[aria-pressed=true],#screen.studio .tab[aria-pressed=true]{color:var(--selText)}
 #screen.exclusive .tabs .tab[aria-pressed=true]{color:var(--song)}
 #screen .switch:focus-visible{outline-offset:1px}
+#project{border-top:1px solid var(--rule);padding-top:16px;margin:12px 0}
+#project h2{font-size:18px;margin-bottom:10px}
+#appName{font:inherit;color:var(--ink);border:1px solid #8a8089;border-radius:8px;background:#fffdf8;padding:9px 11px;min-height:44px;width:100%;margin:5px 0 10px}
+#extraList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#extraList label{display:flex;align-items:center;font-size:14px;cursor:pointer;gap:5px;min-height:40px}
+#extraList input{height:18px;width:18px;accent-color:var(--purple)}
+#project details{border:0;padding:8px 0 12px}
+#project summary{font-size:15px}
+#export{color:white;background:var(--ink);width:100%;font-size:15px}
+#scope{margin:3px 0 8px;font-size:14px}
+#downloadStatus{overflow-wrap:anywhere}
+aside{position:static}
+@media(min-width:761px) and (min-height:940px){aside{position:sticky}}
 </style>
 <main>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>05 &nbsp; / &nbsp; Designauswahl</span></header>
 <h1>Dein Chroma</h1>
-<p class="intro">Wähle Farben und Formen für MiiM. Probiere sie direkt im Album aus und übernimm die Kombination, die zu dir passt.</p>
+<p class="intro">Wähle das Design für deine App. MiiM zeigt dir die Vorschau. Die JSON-Datei enthält nur die Themes, die du für dein Projekt auswählst.</p>
 <a id="jump" href="#preview">Zur Vorschau ↓</a>
 <div class="wrap">
 <div class="settings" id="settings">
@@ -162,10 +175,19 @@ footer a{color:inherit}
 <div class="line"><div><b>Nur über WLAN</b><div class="meta">Für Offline-Downloads</div></div><button id="wifi" class="switch" role="switch" aria-label="Nur über WLAN" aria-checked="true"><i></i></button></div>
 </article>
 <p id="label"></p><p class="sub" id="profile"></p><p id="stored"></p>
+<div id="project">
+<h2>Für deine App</h2>
+<label class="sub" for="appName">App-Name (optional)</label>
+<input id="appName" type="text" placeholder="z. B. Renovo" maxlength="60" autocomplete="off">
+<details><summary>Weitere Themes für diese App</summary><p class="sub">Ein Wechsel des Start-Themes setzt die Zusatzwahl zurück.</p><div id="extraList"></div></details>
+<p id="scope" aria-live="polite"></p>
+<button id="export">Vorschau als JSON herunterladen</button>
+<p id="downloadStatus" class="sub" role="status"></p>
+</div>
 <a href="#settings" class="back">Zur Auswahl ↑</a>
 </aside>
 </div>
-<footer><span>Chroma · Purple Design System</span><button id="export">Aktive Auswahl als JSON</button></footer>
+<footer><span>Chroma · Purple Design System</span><span>05 · App-Konfiguration</span></footer>
 
 </main>
 <script>
@@ -376,6 +398,7 @@ function artwork(i,p,bloom){
 }
 const tokens={"fontProfiles": {"editorial": {"label": "E \u00b7 Fraunces + DM Sans", "heading": "Fraunces", "ui": "DM Sans", "fallback": "serif"}, "inter": {"label": "A \u00b7 Inter", "heading": "Inter", "ui": "Inter", "fallback": "sans"}, "plex": {"label": "B \u00b7 IBM Plex Sans", "heading": "IBM Plex Sans", "ui": "IBM Plex Sans", "fallback": "sans"}}, "shape": {"precise": {"control": 6, "panel": 10, "dialog": 14}, "balanced": {"control": 8, "panel": 12, "dialog": 18}, "soft": {"control": 14, "panel": 18, "dialog": 24}}, "density": {"compact": {"gap": 8, "pad": 12, "margin": 16, "control": 36, "row": 40}, "standard": {"gap": 12, "pad": 16, "margin": 24, "control": 40, "row": 48}, "roomy": {"gap": 16, "pad": 24, "margin": 32, "control": 48, "row": 56}}}
 const keys=['chroma-bloom','jade','parchment','ember','monochrome','nebula']
+const ordered=themes.map((_,i)=>i).sort((a,b)=>themes[a].name.localeCompare(themes[b].name,'de-CH'))
 const labels={clear:'Klar',studio:'Studio',petal:'Blütenblatt'}
 const modes={system:'System',light:'Hell',dark:'Dunkel'}
 const path={system:'M3 4h18v13H3z M8 21h8m-4-4v4',light:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',dark:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z',heart:'M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z'}
@@ -407,12 +430,16 @@ try{
 let draft={...active},compare=false,tab=0
 const likes=new Set([1])
 const dirty=()=>JSON.stringify(draft)!==JSON.stringify(active)
+function clearExtras(){
+ for(const i of ordered)$('extra'+i).checked=false
+}
 function change(k,v){
+ if(k==='theme'&&v!==draft.theme)clearExtras()
  compare=false
  draft=normalize({...draft,[k]:v})
 }
-function reset(){draft={...defaults};compare=false}
-function discard(){draft={...active};compare=false}
+function reset(){clearExtras();draft={...defaults};compare=false}
+function discard(){clearExtras();draft={...active};compare=false}
 function apply(){
  const raw=JSON.stringify(draft)
  try{
@@ -479,9 +506,10 @@ function render(note=''){
  $('stored').textContent=(saved?'Gespeichert · ':'Aktiv · ')+describe(active)
  $('notice').textContent=note||(dirty()?'Vorschau · Noch nicht übernommen.':'Übernehmen speichert nur die Darstellung in diesem Browser.')
  showApp(shown)
+ updateExport()
 }
 $('modes').innerHTML=Object.entries(modes).map(([k,v])=>choice('mode',k,ico(k)+v)).join('')
-$('themes').innerHTML=themes.map((t,i)=>choice('theme',keys[i],`<span class="mini" id="m${i}"></span><span class="tag">${t.name}</span>`)).join('')
+$('themes').innerHTML=ordered.map(i=>choice('theme',keys[i],`<span class="mini" id="m${i}"></span><span class="tag">${themes[i].name}</span>`)).join('')
 $('styles').innerHTML=Object.entries(labels).map(([k,v])=>choice('style',k,`<i class="sample ${k}"></i>${v}`)).join('')
 $('fanMark').innerHTML=fan
 $('settings').onchange=e=>{
@@ -509,12 +537,46 @@ $('songs').onclick=e=>{
  b.setAttribute('aria-pressed',String(likes.has(id)))
 }
 $('wifi').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))}
+function buildProject(profile,extra=[],app=''){
+ const selected=normalize(profile)
+ const allowedThemes=ordered.filter(i=>keys[i]===selected.theme||extra.includes(keys[i])).map(i=>keys[i])
+ const themeTokens={}
+ for(const key of allowedThemes){
+  const t=themes[keys.indexOf(key)]
+  const font=selected.fontProfile==='theme'?{heading:t.title,ui:t.ui}:tokens.fontProfiles[selected.fontProfile]
+  const shape=selected.shape==='theme'?{control:t.radius,panel:t.panel}:tokens.shape[selected.shape]
+  const variant=key==='chroma-bloom'?selected.variant:'standard'
+  themeTokens[key]={name:t.name,variant,typography:{heading:font.heading,ui:font.ui},radius:{control:shape.control,panel:shape.panel},colors:{light:t.modes[1],dark:t.modes[0]}}
+  if(key==='chroma-bloom')themeTokens[key].spectrum={light:palette[1],dark:palette[0]}
+ }
+ return {...selected,app:app.trim()||null,allowedThemes,showThemePicker:allowedThemes.length>1,themeTokens,spacing:tokens.density[selected.density],motion:{feedbackMs:120,panelMs:180,dialogMs:240,respectReducedMotion:true}}
+}
+function project(){
+ return buildProject(draft,ordered.filter(i=>$('extra'+i).checked).map(i=>keys[i]),$('appName').value||'')
+}
+function updateExport(){
+ for(const i of ordered){
+  const current=keys[i]===draft.theme
+  $('extra'+i).disabled=current
+  if(current)$('extra'+i).checked=false
+  $('opt'+i).hidden=current
+ }
+ const config=project()
+ $('scope').textContent=compare?'Für den Export zur Vorschau zurückkehren.':config.showThemePicker?'Start mit '+config.themeTokens[draft.theme].name+' · '+config.allowedThemes.length+' Themes in der App.':'Nur '+config.themeTokens[draft.theme].name+' · Keine Theme-Auswahl in der App.'
+ $('export').disabled=compare
+}
+$('extraList').innerHTML=ordered.map(i=>`<label id="opt${i}"><input type="checkbox" id="extra${i}">${themes[i].name}</label>`).join('')
+$('extraList').onchange=updateExport
 $('export').onclick=()=>{
- const url=URL.createObjectURL(new Blob([JSON.stringify(active,null,2)+'\n'],{type:'application/json'}))
+ if(compare)return
+ const config=project()
+ const slug=(config.app||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+ const url=URL.createObjectURL(new Blob([JSON.stringify(config,null,2)+'\n'],{type:'application/json'}))
  const a=document.createElement('a')
- a.href=url;a.download='chroma-miim.json';a.click()
+ a.href=url;a.download='chroma-'+(slug?slug+'-':'')+config.theme+'.json'
+ document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(url),2000)
- $('notice').textContent=dirty()?'Exportiert wurde die aktive Auswahl. Übernimm die Vorschau, um sie zu exportieren.':'Aktive Auswahl exportiert.'
+ $('downloadStatus').textContent='Download gestartet · '+a.download
 }
 os.addEventListener('change',()=>render())
 render(startNote)
