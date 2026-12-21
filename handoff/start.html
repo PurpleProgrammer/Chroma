@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Übergabe an Claude</title>
+<style>
+/* FONTS */
+*{box-sizing:border-box}
+body{background:#faf7ef;color:#281b2e;margin:0;font:16px/1.5 'DM Sans',sans-serif}
+main{width:min(970px,92%);margin:auto}
+header,.brand,.row,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid #cfc6c1}
+.brand,h1,h2{font:700 27px Fraunces,serif;letter-spacing:-.03em;margin:0}
+.brand img{width:46px;border-radius:50%;mix-blend-mode:multiply}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:32px 0 12px}
+h2{font-size:24px}
+p{margin:0 0 16px}
+a{color:inherit;text-underline-offset:4px}
+small,footer{font-size:14px;color:#665a67}
+.wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(22px,5vw,62px);margin:32px 0}
+section,aside{min-width:0}
+label,legend,summary{font-weight:700}
+label{display:block}
+fieldset{padding:0;margin:22px 0;border:0;min-width:0}
+legend{padding:0;margin-bottom:10px}
+button,input,textarea{font:inherit;min-height:44px;max-width:100%}
+textarea{background:#fffdf8;border:1px solid #958796;border-radius:12px;display:block;padding:13px;width:100%;margin:9px 0;resize:vertical}
+input[type=file]{width:100%;margin:10px 0}
+input::file-selector-button,button{font:inherit;cursor:pointer;background:#281b2e;color:#fffaf2;border:0;border-radius:16px 5px;padding:12px 15px;font-weight:700}
+button{width:100%;margin-top:14px}
+button:disabled{background:#d6ced5;color:#544752;cursor:default}
+:focus-visible{outline:3px solid #964be0;outline-offset:3px}
+.row label{flex:1;padding:14px 10px;border:1px solid #c3b7c1;border-radius:18px 5px;cursor:pointer;display:flex;align-items:center;gap:7px;min-width:145px;font-size:15px}
+.row label:has(:checked){background:#f0e6f7;border-color:#523355;box-shadow:2px 2px #faf7ef,4px 4px #a55588}
+input[type=radio]{min-height:0;width:18px;height:18px;accent-color:#522955;margin:0}
+.card{padding:24px;background:#201226;color:#fff6eb;border-radius:28px 7px;overflow-wrap:anywhere}
+.card h2{font-size:27px;margin-bottom:8px}
+#swatches{display:flex;gap:6px;margin:18px 0}
+#swatches i{height:24px;flex:1;border-radius:12px 3px;box-shadow:inset 0 0 0 1px #988a9744}
+#description{font-size:15px;white-space:pre-line;margin:0}
+#status{margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+#status.error{color:#9d1e3c}
+summary{cursor:pointer;margin:14px 0}
+pre{font:14px/1.5 'DM Sans',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid #cfc6c1;border-bottom:0}
+@media(max-width:720px){.wrap{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+<main>
+<header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>06d &nbsp; / &nbsp; Purple Design System</small></header>
+<h1>Übergabe an Claude</h1>
+<p>Wähle dein Design, ergänze den Auftrag und erstelle ein ZIP für genau diese App.</p>
+<div class="wrap">
+<section>
+<label for="profile">1 · JSON-Datei auswählen</label>
+<input id="profile" type="file" accept=".json,application/json">
+<small>Noch kein Export? <a href="Chroma_6b.html" target="_blank" rel="noopener">Design konfigurieren ↗</a></small>
+<fieldset><legend>2 · Projektart</legend>
+<div class="row"><label><input type="radio" name="kind" value="existing" checked>Bestehende App</label><label><input type="radio" name="kind" value="new">Neue App</label></div></fieldset>
+<label for="brief">3 · Dein Auftrag <small>(optional)</small></label>
+<textarea rows="5" id="brief" maxlength="12000"></textarea>
+<small id="hint"></small>
+</section>
+<aside>
+<div class="card" id="card">
+<h2 id="app">Dein Projekt</h2>
+<div id="swatches"></div>
+<p id="description">Lade einen Export aus Schritt 6b. Hier siehst du, welche Themes und Einstellungen Claude erhält.</p>
+</div>
+<button id="download" disabled>ZIP für Claude erstellen</button>
+<p id="status" role="status" aria-live="polite"></p>
+<details id="review" hidden><summary>Auftrag vorab lesen</summary><pre id="text"></pre></details>
+<p>Gib Claude das erzeugte ZIP und bei einer bestehenden App Zugriff auf deren Quellcode.</p>
+<small>Die Dateien bleiben lokal. Ein Upload oder Versand findet hier nicht statt.</small>
+</aside>
+</div>
+<footer><a href="Chroma_6c.html" target="_blank" rel="noopener">JSON in der Beispiel-App testen ↗</a><span>Chroma · Projektformat 1 · Tokens 1.0.0</span></footer>
+<details><summary>Schriftlizenzen</summary><pre>LICENSES</pre></details>
+</main>
+<script>
+// PAYLOAD
+// LOGIC
+const el=id=>document.getElementById(id)
+const kind=()=>document.querySelector('[name=kind]:checked').value
+let current=null,seq=0
+function display(){
+ const modernize=kind()==='existing'
+ el('brief').placeholder=modernize?'Welche Ansichten sollen sich ändern? Was muss erhalten bleiben?':'Was soll die App können? Für wen und auf welcher Plattform?'
+ el('hint').textContent=modernize?'Zum Beispiel nur die Medienbibliothek und alle bisherigen Tastenkürzel beibehalten.':'Ergänze die wichtigsten Funktionen hier oder im Chat mit Claude.'
+ el('status').textContent=''
+ el('status').className=''
+ el('download').disabled=!current
+ el('review').hidden=!current
+ el('text').textContent=current?prepare(current,kind(),el('brief').value).text:''
+ const t=current?.themeTokens[current.theme]
+ const colors=t?.colors[current.mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):current.mode]
+ el('card').style.backgroundColor=colors?.bg||''
+ el('card').style.color=colors?.fg||''
+ el('app').textContent=current?.app||'Dein Projekt'
+ const sw=colors?[colors.accent,colors.alt,colors.muted,colors.sel,colors.fg]:['#ffb820','#ff622b','#ed267d','#9747f5','#327ad8','#11ac8c']
+ el('swatches').replaceChildren(...sw.map(c=>{const dot=document.createElement('i');dot.style.backgroundColor=c;return dot}))
+ el('description').textContent=current?[
+ 'Start mit '+t.name+' · '+({dark:'Dunkel',light:'Hell',system:'System'})[current.mode],
+ ({petal:'Blütenblatt',clear:'Klar',studio:'Studio'})[current.style]+(current.variant==='fan'?' · Fächer':'')+' · '+t.typography.heading,
+ current.showThemePicker?'Theme-Auswahl · '+current.allowedThemes.map(id=>current.themeTokens[id].name).join(', '):'Ein Theme · ohne Theme-Wechsler'
+ ].join('\n'):'Lade einen Export aus Schritt 6b. Hier siehst du, welche Themes und Einstellungen Claude erhält.'
+}
+el('profile').onchange=async e=>{
+ const file=e.target.files[0],request=++seq
+ current=null;display()
+ if(!file)return
+ try{
+  if(file.size>2000000)throw Error('Datei zu gross.')
+  const raw=await file.text()
+  if(request!==seq)return
+  current=checkProfile(JSON.parse(raw));display()
+ }catch(err){
+  if(request!==seq)return
+  current=null;display()
+  el('status').className='error'
+  el('status').textContent=(err instanceof SyntaxError?'Ungültige JSON-Datei.':err.message)+' Bitte wähle einen aktuellen Projektexport.'
+ }
+}
+document.querySelectorAll('[name=kind]').forEach(r=>r.onchange=display)
+el('brief').oninput=display
+el('download').onclick=()=>{
+ if(!current)return
+ const result=prepare(current,kind(),el('brief').value)
+ const a=document.createElement('a')
+ const url=URL.createObjectURL(archive(result.files))
+ a.href=url;a.download=result.filename;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+ el('status').textContent='Download gestartet · '+result.filename
+}
+display()
+</script></html>

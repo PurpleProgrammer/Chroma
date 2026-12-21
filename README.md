@@ -54,6 +54,12 @@ Gib Claude Zugriff auf das Chroma-Repository und den JSON-Projektexport aus der 
 
 Die [Designauswahl](preferences/) exportiert jetzt auch die aufgelösten Farbrollen und Komponentenregeln der ausgewählten Themes.
 
-## Schritt 6c · Framework-Integration · Entwurf
+## Schritt 6c · Framework-Integration · freigegeben
 
 [Einbindung und Tests](integrations/) · [Web und Tauri](integrations/web/) · [Rust und egui](integrations/egui/)
+
+## Schritt 6d · Übergabepaket für Claude · Entwurf
+
+[Anleitung und Paketbau](handoff/) · [Neue App](handoff/new.md) · [Bestehende App](handoff/existing.md) · [Abnahme](handoff/acceptance.md)
+
+Mit `python3 handoff/build.py` das wiederverwendbare ZIP erstellen. Nach dem Entpacken START.html öffnen und mit einem Projektexport ein eigenes ZIP für die Ziel-App erzeugen.

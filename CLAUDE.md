@@ -2,6 +2,10 @@
 
 Diese Anleitung gilt für die Umsetzung von Chroma in einer App. Die Pfade beziehen sich auf das [Chroma-Repository](https://github.com/PurpleProgrammer/Chroma). Bei Änderungen an Chroma selbst bleiben die freigegebenen Beispiele erhalten, sofern der Auftrag sie nicht ausdrücklich betrifft.
 
+## Übergabe als ZIP
+
+Wenn diese Datei unter `Chroma/CLAUDE.md` in einem Übergabepaket liegt, lies im übergeordneten Ordner `AUFTRAG.md`, `chroma-project.json` und `ABNAHME.md`. Die Projektdatei im übergeordneten Ordner bestimmt die Auswahl. `tokens/example.json` und `preferences/defaults.json` sind nur Beispiele. Alle relativen Referenzpfade dieser Anleitung funktionieren ab dem Ordner Chroma. Halte das Referenzpaket vom Quellcode der App getrennt und übernimm nur die jeweils benötigten Dateien mit ihren Lizenzen.
+
 ## 1. Auftrag und Projekt klären
 
 1. Lies die Anweisungen der Ziel-App. Prüfe Framework, bestehende Komponenten, Theme-Verwaltung und Tests. Benenne den wichtigsten Arbeitsablauf der betroffenen Ansicht.
