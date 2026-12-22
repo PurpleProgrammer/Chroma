@@ -41,6 +41,22 @@ export function validate(p) {
   for(const k of ['gap','pad','margin','control','row'])size(p.spacing?.[k],'spacing.'+k)
   for(const k of ['feedbackMs','panelMs','dialogMs'])size(p.motion?.[k],'motion.'+k)
   for(const k of ['touch','pointer','tv'])size(p.designTokens.input?.[k]?.target,'input.'+k)
+  if(p.appColors!==undefined){
+    const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
+    const rgb=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)
+    requireField(object(p.appColors),'appColors')
+    for(const [key,item] of Object.entries(p.appColors)){
+      const path='appColors.'+key
+      requireField(/^[a-zA-Z][a-zA-Z0-9_]{0,47}$/.test(key)&&!['constructor','prototype'].includes(key),path)
+      requireField(object(item)&&typeof item.label==='string'&&item.label.trim()&&rgb(item.base)
+        &&['text','border','background','icon'].includes(item.usage)&&['auto','manual'].includes(item.adjustment)
+        &&object(item.values)&&Object.keys(item.values).length===keys.length,path)
+      for(const id of keys)for(const scheme of ['light','dark']){
+        const pair=item.values[id]?.[scheme]
+        requireField(rgb(pair?.normal)&&rgb(pair?.selected),path+'.'+id+'.'+scheme)
+      }
+    }
+  }
   return p
 }
 
@@ -60,7 +76,14 @@ export function resolve(p,choice={},env={}) {
   v.ui='"'+t.typography.ui+'", sans-serif'
   for(const k of ['feedback','panel','dialog'])v[k+'Time']=(env.reduced?0:p.motion[k+'Ms'])+'ms'
   v.track=t.variant==='fan'?'linear-gradient(90deg,'+t.components.gradient.stops.join(',')+')':v.sliderFill
-  return {theme,mode,scheme,style:p.style,variant:t.variant,components:t.components,vars:v}
+  const appColors=Object.create(null)
+  for(const [key,item] of Object.entries(p.appColors||{})){
+    const pair=item.values[theme][scheme]
+    appColors[key]={normal:pair.normal,selected:pair.selected}
+    v['app-'+key+'-normal']=pair.normal
+    v['app-'+key+'-selected']=pair.selected
+  }
+  return {appColors,theme,mode,scheme,style:p.style,variant:t.variant,components:t.components,vars:v}
 }
 
 // One scope per app root. Call dispose before removing it or replacing the project.

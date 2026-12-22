@@ -18,3 +18,7 @@
 }
 /* Retain the existing diff markers and monospace filename alignment.
    Check the contrast of --rv-change and --rv-sunset in each approved mode. */
+
+/* For a text role named changedText, on panel and selection respectively. */
+[data-ch-theme] .rename-preview { --marker: var(--ch-app-changed-text-normal, var(--rv-change)); }
+[data-ch-theme] .rename-preview [aria-selected="true"] { --marker: var(--ch-app-changed-text-selected, var(--rv-change)); }

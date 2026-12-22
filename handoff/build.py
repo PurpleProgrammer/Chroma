@@ -56,7 +56,7 @@ def main():
         kit.mkdir()
         (kit/'START.html').write_text(output,encoding='utf-8')
         (kit/'LIESMICH.md').write_text(read('README.md'),encoding='utf-8')
-        node('tokens/build.cjs','--check','--offline',kit/'Chroma_6b.html')
+        node('tokens/build.cjs','--check','--offline',kit/'Chroma_6e.html')
         node('integrations/web/build.cjs',kit/'Chroma_6c.html')
         dest=tmp/'Chroma_Claude_Handoff.zip'
         with ZipFile(dest,'w',ZIP_DEFLATED,compresslevel=9) as z:
@@ -77,7 +77,7 @@ def main():
                 z.extractall(tmp/kind)
         extracted=tmp/'new'/'Chroma'
         node('tokens/build.cjs','--check',cwd=extracted)
-        node('preferences/test.cjs',check/'Chroma_6b.html',cwd=extracted)
+        node('preferences/test.cjs',check/'Chroma_6e.html',cwd=extracted)
         node('integrations/web/test.mjs',check/'Chroma_6c.html',cwd=extracted)
         (root/dest.name).write_bytes(dest.read_bytes())
         print(dest.name, dest.stat().st_size, 'bytes;',len(files),'reference files verified per project.')

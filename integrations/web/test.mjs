@@ -6,8 +6,8 @@ const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
 const sample=JSON.parse(read('../../tokens/example.json'))
 const html=read('../../preferences/index.html')
 const nodes={}
-const document={getElementById(id){return nodes[id]??={value:'',style:{setProperty(){}},setAttribute(){}}},querySelectorAll(){return []}}
-const context=vm.createContext({document,window:{matchMedia:()=>({matches:false,addEventListener(){}})}})
+const document={getElementById(id){return nodes[id]??={dataset:{},replaceChildren(){},value:'',style:{setProperty(){}},setAttribute(){}}},createElement(){return {style:{},append(){},setAttribute(){}}},querySelectorAll(){return []}}
+const context=vm.createContext({Option:class{},document,window:{matchMedia:()=>({matches:false,addEventListener(){}})}})
 vm.runInContext(html.split('<script>')[1].split('</script>')[0],context)
 const all=vm.runInContext(`keys.flatMap(theme=>Object.keys(labels).flatMap(style=>
   (hasFan({theme,style})?['standard','fan']:['standard']).flatMap(variant=>
@@ -79,3 +79,27 @@ if(process.argv[2]){
  assert.equal(els.theme.value,'chroma-bloom')
  console.log('Standalone import, fallback, selection and retained state passed')
 }
+const custom=vm.runInContext(`(()=>{
+ const p=buildProject(defaults,keys)
+ listX=['text','border','background','icon'].map(usage=>({...seedX(),usage,key:usage+'Role'}))
+ if(bundleX(p).length)throw Error('auto contrast')
+ listX=[seedX()]
+ return p
+})()`,context)
+const previousCSS=new Map(css)
+const live=mount(root,custom,{media})
+for(const theme of custom.allowedThemes)for(const mode of ['dark','light']){
+ const state=live.select({theme,mode})
+ for(const [id,item] of Object.entries(custom.appColors)){
+  const expected=item.values[theme][mode]
+  for(const k of ['normal','selected']){
+   assert.equal(state.appColors[id][k],expected[k])
+   assert.equal(css.get('--ch-app-'+item.usage+'-role-'+k),expected[k])
+  }
+ }
+}
+live.dispose()
+assert.deepEqual(css,previousCSS)
+delete custom.appColors.textRole.values.jade.light.selected
+assert.throws(()=>validate(custom))
+console.log('App colours passed for all six themes, both modes, both states and four uses')

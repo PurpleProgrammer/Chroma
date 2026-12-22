@@ -2,7 +2,7 @@
 
 Das wiederverwendbare Paket enthält drei lokale HTML-Dateien. Entpacke das ZIP vollständig und öffne **START.html** im Browser. Ein GitHub-Zugang ist für die Übergabe nicht erforderlich.
 
-1. **Design wählen.** Öffne den Konfigurator über START.html oder direkt über Chroma_6b.html. Wähle den App-Namen, das Start-Theme und bei Bedarf weitere Themes. Lade die Vorschau als JSON herunter. Wenn du bereits einen aktuellen 6b-Export hast, verwende ihn direkt.
+1. **Design wählen.** Öffne den Konfigurator über START.html oder direkt über Chroma_6e.html. Wähle den App-Namen, das Start-Theme und bei Bedarf weitere Themes. Lade die Vorschau als JSON herunter. Wenn du bereits einen aktuellen 6b-Export hast, verwende ihn direkt.
 2. **Auswahl prüfen.** Optional kannst du den Export in Chroma_6c.html an einer Dateiliste ausprobieren. Diese Demo verändert keine Dateien.
 3. **Auftrag erstellen.** Lade die JSON-Datei in START.html, wähle die Projektart und ergänze deine Anforderungen. Das ZIP entsteht im Browser. Eine Internetverbindung wird dafür nicht benötigt.
 4. **Übergeben.** Gib Claude das neu erzeugte Projekt-ZIP. Bei einer bestehenden App braucht Claude ausserdem Zugang zum Quellcode der Ziel-App. Falls dein Werkzeug keine ZIP-Dateien liest, entpacke das Projekt-ZIP in einen eigenen Ordner neben dem App-Projekt und verweise darauf.
@@ -29,3 +29,5 @@ python3 handoff/build.py
 ```
 
 Der Build prüft die Token-Synchronisierung, erzeugt die drei HTML-Dateien, testet die Übergabe und schreibt Chroma_Claude_Handoff.zip. Die Vorlagendatei start.html im Quellordner ist erst nach dem Build mit den Referenzen befüllt.
+
+Ab Schritt 6e kannst du im Konfigurator «App-Farben» öffnen und das Renovo-Beispiel laden. Die Übergabe enthält alle definierten Rollen in der Projektdatei. Die Test-App zeigt die Textrolle `changedText` in der Dateiliste. Prüfe weitere Rollen direkt im Konfigurator.

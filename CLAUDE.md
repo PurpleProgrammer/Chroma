@@ -76,3 +76,7 @@ Prüfe vor der Übergabe die betroffenen Ansichten mit echten oder repräsentati
 ## 6. Adapter für Zielprojekte
 
 Für Exporte ab Schritt 6b zuerst die [Framework-Integration](integrations/README.md) prüfen. Verwende für statische Web- und Tauri-Oberflächen das Modul in integrations/web und für egui 0.31 den Rust-Adapter in integrations/egui. Prüfe bei selbst gezeichneten Oberflächen auch die direkten Zeichenaufrufe. Behalte das vorhandene Toolkit bei und übertrage die Farbrollen auf dessen Komponenten. Liefere keine Beispieldaten oder ungewählten Themes mit der Ziel-App aus.
+
+## App-Farben · 6e
+
+Lies das optionale Feld `appColors` im Projekt. Ordne jede Rolle gemäss `label` und `usage` der jeweiligen Funktion zu. Nutze `values[theme][scheme][state]` mit dem aktiven Theme, dem aufgelösten Modus light oder dark und normal oder selected. Die Grundfarbe dient der Konfiguration. Verwende die exportierten Zustandswerte und prüfe den Kontrast auf den tatsächlichen Flächen. Bei fehlendem Feld keine Beispielrollen ergänzen. Siehe [App-Farben](preferences/README.md).

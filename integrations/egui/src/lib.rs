@@ -25,6 +25,8 @@ pub struct Skin {
     pub dark: bool,
     pub style: Style,
     pub variant: Variant,
+    /// Values for normal and selected rows, respectively.
+    pub app_colors: BTreeMap<String, [Color32; 2]>,
     pub colors: BTreeMap<String, Color32>,
     pub components: Value,
     pub heading: String,
@@ -98,12 +100,35 @@ impl Adapter {
         for role in ROLES.split_whitespace() {
             colors.insert(role.to_owned(),color(&roles[role])?);
         }
+        let mut app_colors = BTreeMap::new();
+        if let Some(items) = self.raw.get("appColors") {
+            let id = serde_json::to_value(profile.theme).map_err(|_| "invalid theme")?;
+            let key = id.as_str().ok_or("invalid theme")?;
+            let rgb = |v: &Value| {
+                if v.as_str().map(str::len) != Some(7) { return Err("expected #RRGGBB"); }
+                color(v)
+            };
+            for (name, item) in items.as_object().ok_or("invalid appColors")? {
+                if !name.starts_with(|c: char| c.is_ascii_alphabetic()) || name.len() > 48
+                    || !name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+                    || matches!(name.as_str(), "constructor" | "prototype")
+                    || !matches!(item["usage"].as_str(), Some("text" | "background" | "icon" | "border"))
+                    || !matches!(item["adjustment"].as_str(), Some("auto" | "manual"))
+                    || item["label"].as_str().unwrap_or("").trim().is_empty()
+                    || item["values"].as_object().map(|v| v.len()) != Some(self.choices().len()) {
+                    return Err("invalid app colour");
+                }
+                rgb(&item["base"])?;
+                let pair = &item["values"][key][if dark {"dark"} else {"light"}];
+                app_colors.insert(name.clone(), [rgb(&pair["normal"])?, rgb(&pair["selected"])?]);
+            }
+        }
         let spacing = &self.raw["spacing"];
         let input = &self.raw["designTokens"]["input"][if opts.touch {"touch"} else {"pointer"}];
         let seconds = size(&self.raw["motion"]["feedbackMs"])? / 1000.0;
         Ok(Skin {
             theme:profile.theme, mode:profile.mode, dark, style:profile.style, variant:profile.variant,
-            colors, components:components.clone(), heading:font(&t["typography"]["heading"])?,
+            app_colors, colors, components:components.clone(), heading:font(&t["typography"]["heading"])?,
             ui_font:font(&t["typography"]["ui"])?,
             radius:size(&t["radius"]["control"])? as u8,
             panel_radius:size(&t["radius"]["panel"])? as u8,
@@ -172,4 +197,22 @@ mod tests {
         assert!(color(&Value::String("#ab34ff80".into())).unwrap().a()==128);
         assert!(color(&Value::String("#nothex".into())).is_err());
     }
+}
+
+#[test]
+fn app_color_modes_and_states() {
+    let mut raw: Value = serde_json::from_str(include_str!("../../../tokens/example.json")).unwrap();
+    let pair = serde_json::json!({
+        "dark":{"normal":"#FF903D","selected":"#FFAA60"},
+        "light":{"normal":"#913800","selected":"#913800"}
+    });
+    raw["appColors"] = serde_json::json!({"changedText":{
+        "label":"Datei","base":"#FF903D","usage":"text","adjustment":"manual",
+        "values":{"jade":pair.clone(),"chroma-bloom":pair}
+    }});
+    let adapter = Adapter::load(&raw.to_string()).unwrap();
+    let skin = adapter.resolve(Options {mode:Some(Mode::Dark), ..Default::default()}).unwrap();
+    assert_eq!(skin.app_colors["changedText"][1], Color32::from_rgb(255,170,96));
+    raw["appColors"]["changedText"]["values"]["jade"]["light"]["normal"] = Value::Null;
+    assert!(Adapter::load(&raw.to_string()).is_err());
 }

@@ -6,8 +6,8 @@ let stored=null,block=false
 const localStorage={getItem(){return stored},setItem(k,value){if(block)throw Error('disabled');stored=value}}
 function launch(){
  const nodes={},os={matches:true,addEventListener(_,cb){this.change=cb}}
- const document={getElementById(id){return nodes[id]??={style:{setProperty(k,v){this[k]=v}},setAttribute(k,v){this[k]=v}}},querySelectorAll(){return []}}
- const context=vm.createContext({window:{matchMedia:()=>os},document,localStorage,assert,os})
+ const document={getElementById(id){return nodes[id]??={value:"",dataset:{},replaceChildren(){},style:{setProperty(k,v){this[k]=v}},setAttribute(k,v){this[k]=v}}},createElement(){return {style:{},append(){},setAttribute(){}}},querySelectorAll(){return []}}
+ const context=vm.createContext({Option:class{},window:{matchMedia:()=>os},document,localStorage,assert,os})
  vm.runInContext(code,context)
  return text=>vm.runInContext(text,context)
 }
@@ -123,3 +123,20 @@ const example=tokenTest("buildProject({...defaults,variant:'fan'},['jade'],'MiiM
 const examplePath=__dirname+'/../tokens/example.json'
 if(process.env.CHROMA_UPDATE_EXAMPLE==='1')fs.writeFileSync(examplePath,JSON.stringify(example,null,2)+'\n')
 assert.deepEqual(JSON.parse(JSON.stringify(example)),JSON.parse(fs.readFileSync(examplePath,'utf8')))
+run(`
+listX=[]
+const plain=project()
+bundleX(plain)
+assert(!('appColors' in plain))
+listX=[seedX(),seedX()]
+assert(bundleX(project()).length)
+listX=[{...seedX(),mode:'manual',overrides:{'monochrome/dark/selected':'#484848'}}]
+const mono=()=>buildProject({...defaults,theme:'monochrome',style:'clear'})
+assert(bundleX(mono()).length)
+listX[0].mode='auto'
+const auto=mono()
+assert.equal(bundleX(auto).length,0)
+const pair=auto.appColors.changedText.values.monochrome.dark
+assert.equal(pair.normal,'#FF903D')
+assert(ratioX(pair.selected,'#484848')>=4.5)
+`)

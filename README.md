@@ -63,3 +63,9 @@ Die [Designauswahl](preferences/) exportiert jetzt auch die aufgelösten Farbrol
 [Anleitung und Paketbau](handoff/) · [Neue App](handoff/new.md) · [Bestehende App](handoff/existing.md) · [Abnahme](handoff/acceptance.md)
 
 Mit `python3 handoff/build.py` das wiederverwendbare ZIP erstellen. Nach dem Entpacken START.html öffnen und mit einem Projektexport ein eigenes ZIP für die Ziel-App erzeugen.
+
+## Schritt 6e · App-Farben · freigegeben
+
+[Konfigurator](preferences/index.html) · [Anleitung und JSON-Format](preferences/README.md) · [Claude-Übergabe](handoff/)
+
+Wähle «App-Farben» und dann «Renovo-Beispiel laden» für den Praxistest. Neue Projekte starten ohne zusätzliche Farben.

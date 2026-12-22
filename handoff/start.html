@@ -44,14 +44,14 @@ footer{border-top:1px solid #cfc6c1;border-bottom:0}
 @media(max-width:720px){.wrap{grid-template-columns:1fr}.card{padding:18px}}
 </style>
 <main>
-<header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>06d &nbsp; / &nbsp; Purple Design System</small></header>
+<header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>06e &nbsp; / &nbsp; Purple Design System</small></header>
 <h1>Übergabe an Claude</h1>
 <p>Wähle dein Design, ergänze den Auftrag und erstelle ein ZIP für genau diese App.</p>
 <div class="wrap">
 <section>
 <label for="profile">1 · JSON-Datei auswählen</label>
 <input id="profile" type="file" accept=".json,application/json">
-<small>Noch kein Export? <a href="Chroma_6b.html" target="_blank" rel="noopener">Design konfigurieren ↗</a></small>
+<small>Noch kein Export? <a href="Chroma_6e.html" target="_blank" rel="noopener">Design konfigurieren ↗</a></small>
 <fieldset><legend>2 · Projektart</legend>
 <div class="row"><label><input type="radio" name="kind" value="existing" checked>Bestehende App</label><label><input type="radio" name="kind" value="new">Neue App</label></div></fieldset>
 <label for="brief">3 · Dein Auftrag <small>(optional)</small></label>
@@ -62,7 +62,7 @@ footer{border-top:1px solid #cfc6c1;border-bottom:0}
 <div class="card" id="card">
 <h2 id="app">Dein Projekt</h2>
 <div id="swatches"></div>
-<p id="description">Lade einen Export aus Schritt 6b. Hier siehst du, welche Themes und Einstellungen Claude erhält.</p>
+<p id="description">Lade einen Export aus dem Konfigurator. Hier siehst du, welche Themes und Einstellungen Claude erhält.</p>
 </div>
 <button id="download" disabled>ZIP für Claude erstellen</button>
 <p id="status" role="status" aria-live="polite"></p>
@@ -99,8 +99,9 @@ function display(){
  el('description').textContent=current?[
  'Start mit '+t.name+' · '+({dark:'Dunkel',light:'Hell',system:'System'})[current.mode],
  ({petal:'Blütenblatt',clear:'Klar',studio:'Studio'})[current.style]+(current.variant==='fan'?' · Fächer':'')+' · '+t.typography.heading,
- current.showThemePicker?'Theme-Auswahl · '+current.allowedThemes.map(id=>current.themeTokens[id].name).join(', '):'Ein Theme · ohne Theme-Wechsler'
- ].join('\n'):'Lade einen Export aus Schritt 6b. Hier siehst du, welche Themes und Einstellungen Claude erhält.'
+ current.showThemePicker?'Theme-Auswahl · '+current.allowedThemes.map(id=>current.themeTokens[id].name).join(', '):'Ein Theme · ohne Theme-Wechsler',
+ 'App-Farben · '+(Object.keys(current.appColors||{}).join(', ')||'keine')
+ ].join('\n'):'Lade einen Export aus dem Konfigurator. Hier siehst du, welche Themes und Einstellungen Claude erhält.'
 }
 el('profile').onchange=async e=>{
  const file=e.target.files[0],request=++seq

@@ -53,3 +53,15 @@ Das [Rust-Beispiel](rust/src/lib.rs) verwendet serde und serde_json. Es ist unab
 ## Ergänzung aus Schritt 6b
 
 Neue App-Exporte enthalten zusätzlich [Design-Tokens und Komponentenregeln](../tokens/README.md). Die Referenz unter `themeTokens[id].components` gilt jeweils für das aktive Theme. Das lokale Profil bleibt unverändert.
+
+## Schritt 6e · App-Farben
+
+Öffne «App-Farben» und wähle «Farbe hinzufügen». Für einen Probelauf lädt «Renovo-Beispiel laden» Monochrome in Dunkel mit dem Stil Klar und der Textrolle `changedText`. Die Dateivorschau ist ein Beispiel für alle Projekte. Das Laden ersetzt den aktuellen Entwurf. App-Farben sind nur bis zum Neuladen verfügbar. Sichere sie über den JSON-Export.
+
+Die Automatik behält die Grundfarbe, wenn der Kontrast reicht. Sonst mischt sie in 255 Stufen Schwarz oder Weiss bei. Text wird gegen die Zeile geprüft, Hintergrund gegen die Schrift (je 4,5:1). Rahmen und Symbole benötigen 3:1 gegenüber der Zeile. Normal verwendet `panel` und `text`, Auswahl verwendet `selection` und `onSelection`. Andere Flächen und Interaktionszustände separat prüfen.
+
+Manuell lassen sich die vier Werte je freigegebenem Theme ändern. Eine andere Grundfarbe oder Verwendung löscht die individuellen Korrekturen. Falsche oder doppelte technische Namen und zu geringer Kontrast sperren den Export.
+
+Das optionale Feld `appColors` ordnet jedem technischen Namen `label`, `usage`, `base`, `adjustment` und `values` zu. Beispielpfad für den Wert einer ausgewählten Zeile ist `appColors.changedText.values.monochrome.dark.selected`. Ohne App-Farben fehlt das Feld. Projektversion 1 bleibt gültig.
+
+Web und Tauri liefern `state.appColors.changedText.normal` und die CSS-Variablen `--ch-app-changed-text-normal` und `--ch-app-changed-text-selected`. Grossbuchstaben werden mit einem Bindestrich in Kleinbuchstaben umgewandelt. In egui liefert `skin.app_colors.get("changedText")` das optionale Paar in der Reihenfolge normal, ausgewählt.

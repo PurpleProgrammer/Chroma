@@ -12,3 +12,5 @@ Dokumentiere pro zutreffendem Punkt das Ergebnis und die verwendete Testmethode.
 - [ ] Hauptablauf, Fehler-, Lade- und Leerzustände geprüft. Für bestehende Apps die Ergebnisse vor und nach der Änderung vergleichen.
 - [ ] Nur benötigte Fonts, Lizenzen und Implementierungsdateien ausgeliefert. Keine Konfiguratorseiten, Demos, Beispielprofile oder nicht freigegebenen Themes im App-Paket.
 - [ ] Builds und Tests der Ziel-App ausgeführt. Visuelle Prüfungen mit Plattform und Ansicht aufführen. Simulierte Tests separat nennen.
+
+- [ ] Alle definierten App-Farben passen zu ihrer Funktion und bleiben in jedem freigegebenen Theme bei Hell, Dunkel, Systemwechsel und Auswahl lesbar. Ohne App-Farben bleibt das Verhalten erhalten.

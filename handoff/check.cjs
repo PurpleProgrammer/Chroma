@@ -3,24 +3,24 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const [dir,dest]=process.argv.slice(2)
 const read=f=>fs.readFileSync(path.join(dir,f),'utf8')
 const nodes={},document={
- getElementById(id){return nodes[id]??={value:'',style:{setProperty(){}},setAttribute(){},replaceChildren(){}}},
- querySelectorAll(){return []},querySelector(){return {value:'existing'}},createElement(){return {style:{}}}
+ getElementById(id){return nodes[id]??={dataset:{},replaceChildren(){},value:'',style:{setProperty(){}},setAttribute(){}}},
+ querySelectorAll(){return []},querySelector(){return {value:'existing'}},createElement(){return {style:{},append(){},setAttribute(){}}}
 }
 const matchMedia=()=>({matches:false,addEventListener(){}})
 const env={document,window:{matchMedia},matchMedia,atob,Blob,TextEncoder}
 const page=(name,extra={})=>{
- const context=vm.createContext({...env,...extra})
+ const context=vm.createContext({Option:class{},...env,...extra})
  const script=read(name).split('<script>')[1].split('</script>')[0]
  vm.runInContext(script,context)
  return code=>vm.runInContext(code,context)
 }
 async function run(){
- const config=page('Chroma_6b.html')
+ const config=page('Chroma_6e.html')
  const start=page('START.html')
  assert(nodes.download.disabled)
  for(const kind of ['existing','new']){
   const sample=config(kind==='existing'?
-    "buildProject({...defaults,theme:'jade'},[],'München & Zürich')":
+    "($('exampleX').onclick(),(()=>{const p=project();bundleX(p);return p})())":
     "buildProject({...defaults,variant:'fan'},['jade'],'Neue App')")
   const data=JSON.stringify(sample)
   await nodes.profile.onchange({target:{files:[{size:data.length,text:async()=>data}]}})

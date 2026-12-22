@@ -32,6 +32,7 @@ small{font-size:14px}
 .file strong{color:var(--ch-primary)}
 .file.head{font:700 14px/1.4 var(--ch-ui);padding-top:0}
 #sample{display:flex;gap:4px;flex-wrap:wrap}
+#scope #files.with-change .changed{color:var(--ch-app-changed-text-normal)}
 #sample span{height:17px;width:32px;border:1px solid var(--ch-border);border-radius:4px}
 #scope[data-ch-variant=fan] .ch-title{color:var(--ch-secondary)}
 #scope[data-ch-variant=fan] .file:nth-child(2) strong{color:var(--ch-success)}
@@ -71,7 +72,7 @@ const example=await (await fetch('../../tokens/example.json')).json()
 const el=id=>document.getElementById(id)
 let runtime,simulation=false,generation=0
 function rows(){
- el('files').innerHTML=[1,2,3].map(i=>`<div class="file"><span>DSC_0${483+i}.jpg</span><span>${simulation?'✓':'→'}</span><strong>Engadin_0${i}.jpg</strong></div>`).join('')
+ el('files').innerHTML=[1,2,3].map(i=>`<div class="file"><span>DSC_0${483+i}.jpg</span><span>${simulation?'✓':'→'}</span><strong class="changed">Engadin_0${i}.jpg</strong></div>`).join('')
  el('after').textContent=simulation?'Simuliert':'Vorschau'
  el('count').textContent=simulation?'3 Änderungen simuliert':'3 Fotos'
  el('apply').disabled=simulation
@@ -81,6 +82,7 @@ function loadProject(data){
  validate(data)
  runtime?.dispose()
  runtime=mount(el('scope'),data,{onChange:s=>{
+   el('files').className=data.appColors?.changedText?.usage==='text'?'with-change':''
    el('theme').value=s.theme;el('mode').value=s.mode
    el('detail').textContent=data.themeTokens[s.theme].name+' · '+(s.scheme==='dark'?'Dunkel':'Hell')+' · '+(s.variant==='fan'?'Fächer':{clear:'Klar',studio:'Studio',petal:'Blütenblatt'}[s.style])
  }})
