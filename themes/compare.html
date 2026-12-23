@@ -164,7 +164,7 @@ function render(){
  const list=isPair?pair:data.map((_,i)=>[i,mode]).filter(([i])=>view==='all'||stars.has(i))
  el('count').textContent=isPair?'Choose either side independently.':list.length+' of '+data.length+' Themes'
  el('grid').innerHTML=list.map(([i,m],j)=>{
- const side=j?'rechts':'links'
+ const side=j?'right':'left'
  const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Mode ${side}" id="mode${j}"><option value="0">Dark</option><option value="1" ${m?'selected':''}>Light</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}</strong><button data-compare="${i}">Compare</button></div>`
  return `<section>${top}${study(i,m)}<p class="desc">${data[i][5]}</p><div class="actions"><button id="fav${j}" aria-pressed="${stars.has(i)}" data-fav="${i}">${stars.has(i)?'★ Favorite':'☆ Save'}</button>${isPair?'':'<button data-both="'+i+'">Light and dark</button>'}</div></section>`
  }).join('')||'<p>Select “Save” in the overview to collect favorites here.</p>'

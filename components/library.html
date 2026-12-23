@@ -471,7 +471,7 @@ function render(focusId='',focusKey='',cursor=null){
   const headers=Object.entries(cols).slice(1).map(([k,v])=>`<th scope="col" ${s.sort===k?'aria-sort="'+(s.dir===1?'ascending':'descending')+'"':''}>${btn('sort:'+k,v+(s.sort===k?' '+arrow:''))}</th>`).join('')
   const content=!total?`<div class="empty"><p>No albums match your filters.</p>${btn('all','Clear search and filters')}</div>`:table?`<div class="tablebox" tabindex="0" role="region" aria-label="Album table, scroll horizontally"><table><thead><tr>${headers}<th scope="col"><span class="sr">Favorite</span></th></tr></thead><tbody>${list}</tbody></table></div>`:`<div class="${grid?'grid':'list'}">${list}</div>`
   return `<section class="${id}" data-id="${id}"><div class="caption">${id} · ${variants[id][0]} <span>${variants[id][1]}</span></div>
-  <article aria-label="Musikbibliothek · ${variants[id][0]}">
+  <article aria-label="Music library · ${variants[id][0]}">
   <div class="head"><div><div class="stamp">${wave} MiiM</div><h2>Albums</h2></div>
   <div class="views" role="group" aria-label="View">${Object.entries({list:'List',grid:'Grid',table:'Table'}).map(([v,label],i)=>btn('view:'+v,(v===s.view&&id==='D'?fan:icon(v))+label,`aria-pressed="${v===s.view}" ${colors(i+1)}`)).join('')}</div></div>
   <div class="finder"><div class="search">${icon('search')}<input data-cmd="query" aria-label="Search albums, artists and tracks" placeholder="Album, artist or track" value="${safe(s.q)}" autocomplete="off">${btn('clear',icon('clear'),'aria-label="Clear search" '+(!s.q?'disabled':''))}</div>

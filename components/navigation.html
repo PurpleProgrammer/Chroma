@@ -431,11 +431,11 @@ function render(){
  board.innerHTML=[...styles].map(id=>`<section class="${id}" aria-label="${variants[id][0]}">
  <div class="caption">${id} · ${variants[id][0]} <span>${variants[id][1]}</span></div>
  <article data-style="${id}" ${colors(0)}>
- <nav class="side" aria-label="Hauptnavigation ${id}"><div class="brand">${wave} MiiM</div>
+ <nav class="side" aria-label="Main navigation ${id}"><div class="brand">${wave} MiiM</div>
  ${roots.map((r,i)=>`<button class="nav" ${colors(i+1)} data-go="root-${i}" ${i===root?'aria-current="page"':''}>${icon(r)}${r}</button>`).join('')}</nav>
  <div class="pane"><div class="top">
  <button data-go="back" aria-label="Back" ${historyStack.length?'':'disabled'}>${icon('back')}</button>
- <nav class="crumb" aria-label="Pfad ${id}">${detail?`<button data-go="root-${root}"><span>${roots[root]}</span></button> / `:''}${deep?`<button data-go="up"><span>${name}</span></button> / `:''}<span aria-current="page">${title()}</span></nav>
+ <nav class="crumb" aria-label="Breadcrumb ${id}">${detail?`<button data-go="root-${root}"><span>${roots[root]}</span></button> / `:''}${deep?`<button data-go="up"><span>${name}</span></button> / `:''}<span aria-current="page">${title()}</span></nav>
  ${detail?`<button class="more" aria-expanded="false" aria-controls="menu${id}" aria-label="Album actions for ${name}" data-go="more">${icon('more')}</button>
  <div class="menu" id="menu${id}" hidden><button data-go="fav">${icon('Favorites')}${fav.has(album)?'Remove from favorites':'Add to favorites'}</button><button data-go="queue">${icon('Queue')}${queue.has(album)?'Remove from queue':'Add to queue'}</button></div>`:''}</div>
  <div class="hero">${artwork(detail?album:ids()[0]??0,p,bloom)}<div><div class="eyebrow">${deep?'TITEL':detail?'ALBUM · '+year:'MiiM'}</div><h2 tabindex="-1">${title()}</h2><small>${detail?artist+' · '+(deep?times[track]:'3 tracks'):ids().length+(ids().length===1?' Album':' Albums')}</small></div></div>
