@@ -114,8 +114,16 @@ dialog.D .primary{box-shadow:2px 2px var(--bg),4px 4px var(--edge)}
 .D .stamp{background:var(--bg)}
 @media(forced-colors:active){.track{outline:1px solid CanvasText}.fill{background:Highlight!important;forced-color-adjust:none}.D .fill{width:var(--pct)}}
 
+
+.chroma-language{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:8px 0;font:14px/1.4 system-ui,sans-serif}
+.chroma-language :is(a,strong){display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:20px}
+.chroma-language strong{color:#fff;background:#402552}
+.chroma-language a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.chroma-language a.separate::after{content:' ↗';margin-left:4px}
+.chroma-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 <main>
+<div class="chroma-language" role="navigation" aria-label="Language"><strong aria-current="page">English</strong><a hreflang="de-CH" lang="de-CH" href="feedback.de.html">Deutsch</a></div>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Dialogs and feedback</span></header>
 <h1>Music on the go</h1>
 <p>Start the album download or jump to a message. In the loading state, disconnect and resume the download. Select ⓘ to check the space required.</p>
@@ -525,4 +533,20 @@ $('scenes').onclick=e=>{if(e.target.dataset.scene)choose(e.target.dataset.scene)
 for(const key of ['theme','mode','layout','effect'])$(key).onchange=()=>draw()
 $('reset').onclick=()=>choose('empty')
 choose('empty')
-</script></html>
+</script><script data-preserve-draft>
+{
+  const link = document.querySelector('.chroma-language a')
+  function keepDraft(event) {
+    if (link.contains(event.target)) return
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = 'Opens the other language in a new tab. Your edits stay here.'
+    link.setAttribute('aria-label', link.textContent + ' · ' + link.title)
+    link.classList.add('separate')
+  }
+  for (const type of ['input', 'change', 'click']) {
+    document.addEventListener(type, keepDraft)
+  }
+}
+</script>
+</html>

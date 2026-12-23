@@ -57,8 +57,16 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 .chroma-bloom .play svg{fill:currentColor}
 .chroma-bloom .play{background:var(--accent);color:var(--ink);box-shadow:3px 3px #ffb739,6px 6px #ed386b}
 .jade{box-shadow:inset 0 0 0 1px var(--border)}.jade .active{color:var(--selText)}.jade .eq{fill:var(--selText)}
+
+.chroma-language{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:8px 0;font:14px/1.4 system-ui,sans-serif}
+.chroma-language :is(a,strong){display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:20px}
+.chroma-language strong{color:#fff;background:#402552}
+.chroma-language a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.chroma-language a.separate::after{content:' ↗';margin-left:4px}
+.chroma-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 <main>
+<div class="chroma-language" role="navigation" aria-label="Language"><strong aria-current="page">English</strong><a hreflang="de-CH" lang="de-CH" href="compare.de.html">Deutsch</a></div>
 <header><strong>Chroma</strong><span>1.0 &nbsp; / &nbsp; Theme selection &nbsp; · &nbsp; Purple Design System</span></header>
 <h1>Six themes for Chroma</h1>
 <p>See all six Chroma themes in light and dark modes. Compare two views or use the same cover throughout. Playback controls are for display only.</p>
@@ -181,4 +189,20 @@ el('grid').onclick=e=>{
  if(both!==undefined)compare([+both,1],[+both,0])
 }
 render()
-</script></html>
+</script><script data-preserve-draft>
+{
+  const link = document.querySelector('.chroma-language a')
+  function keepDraft(event) {
+    if (link.contains(event.target)) return
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = 'Opens the other language in a new tab. Your edits stay here.'
+    link.setAttribute('aria-label', link.textContent + ' · ' + link.title)
+    link.classList.add('separate')
+  }
+  for (const type of ['input', 'change', 'click']) {
+    document.addEventListener(type, keepDraft)
+  }
+}
+</script>
+</html>

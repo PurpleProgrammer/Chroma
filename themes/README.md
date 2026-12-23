@@ -1,3 +1,5 @@
+**English** · [Deutsch](README.de.md)
+
 # Six themes
 
 Compare the same album in both modes. See also [components](../components/) and [integration](../integrations/).

@@ -1,3 +1,5 @@
+**English** · [Deutsch](README.de.md)
+
 # Design foundations
 
 [Shared values](tokens.json) define the scales. See [design principles](principles.md) for review questions. Run `python3 -m http.server 8000 --bind 127.0.0.1` at the project root and [preview the same file list](http://127.0.0.1:8000/foundations/preview.html) at different sizes.

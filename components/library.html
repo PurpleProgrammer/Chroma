@@ -139,8 +139,16 @@ article button:hover:enabled small{color:inherit}
 article .meta .links button{width:40px}
 article table .heart{width:38px}
 details{margin-bottom:24px}
+
+.chroma-language{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:8px 0;font:14px/1.4 system-ui,sans-serif}
+.chroma-language :is(a,strong){display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:20px}
+.chroma-language strong{color:#fff;background:#402552}
+.chroma-language a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.chroma-language a.separate::after{content:' ↗';margin-left:4px}
+.chroma-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 <main>
+<div class="chroma-language" role="navigation" aria-label="Language"><strong aria-current="page">English</strong><a hreflang="de-CH" lang="de-CH" href="library.de.html">Deutsch</a></div>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Lists, cards and tables</span></header>
 <h1>Twelve albums, three views</h1>
 <p>Switch between list, grid and table views. Open an album for its tracks or tap the heart to save it. All views share your selection.</p>
@@ -528,4 +536,20 @@ $('theme').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`
 for(const id of ['theme','mode','layout','effect'])$(id).onchange=()=>render()
 $('reset').onclick=()=>{change('reset');render()}
 render()
-</script></html>
+</script><script data-preserve-draft>
+{
+  const link = document.querySelector('.chroma-language a')
+  function keepDraft(event) {
+    if (link.contains(event.target)) return
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = 'Opens the other language in a new tab. Your edits stay here.'
+    link.setAttribute('aria-label', link.textContent + ' · ' + link.title)
+    link.classList.add('separate')
+  }
+  for (const type of ['input', 'change', 'click']) {
+    document.addEventListener(type, keepDraft)
+  }
+}
+</script>
+</html>

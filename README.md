@@ -1,3 +1,5 @@
+**English** · [Deutsch](README.de.md)
+
 ![Chroma – Purple Design System (PDS)](assets/brand/chroma-banner.png)
 
 [![Chroma tests on main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Release candidate 1](https://img.shields.io/badge/Chroma-1.0.0--rc.1-7041a5)](CHANGELOG.md)
@@ -22,6 +24,8 @@ Choose Jade alone and the app hides the theme picker. Add Ember and the picker o
 [Components](components/) · [Foundations](foundations/) · [Logo and banner](assets/brand/)
 
 ## Quick start
+
+English is the default. Select **Deutsch** on any page for German. The language of the handoff page determines the language of your Claude brief.
 
 [Download the source ZIP](https://github.com/PurpleProgrammer/Chroma/archive/refs/heads/main.zip), extract it and open `preferences/index.html` in your browser.
 
@@ -66,3 +70,5 @@ Both platforms use the same [design tokens](tokens/). Choose the adapter that ma
 - GitHub Actions checks the configurator, handoff and web and Rust adapters.
 
 [Changelog](CHANGELOG.md) · [Version](VERSION) · [Test runs](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml)
+
+[Contributing](CONTRIBUTING.md)

@@ -1,6 +1,8 @@
+**English** · [Deutsch](README.de.md)
+
 # Claude handoff
 
-Extract the entire kit and open **START.html** in a browser. The three pages work offline without a GitHub account.
+Extract the entire kit and open **START.html** in a browser. Choose English or Deutsch before editing. Each language opens its own page. After an edit, the language link opens a new tab so your draft stays in the original tab. The three tools work offline without a GitHub account.
 
 1. **Configure design** opens Configurator.html. Choose an app name, initial theme and optional alternatives. Download the preview as JSON or reuse an existing current project export.
 2. **Test JSON in the sample app** opens Preview.html. Check the profile on a simulated file list. Your files stay untouched.

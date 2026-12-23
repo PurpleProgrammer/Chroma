@@ -74,7 +74,7 @@ if(process.argv[2]){
  await upload(JSON.stringify(jade))
  assert.equal(els.picker.hidden,true)
  await upload('{bad')
- assert(els.error.textContent.includes('Invalid'))
+ assert(els.error.textContent.includes(process.argv[2].endsWith('.de.html')?'Ungültige':'Invalid'))
  assert.equal(els.theme.value,'jade')
  els.example.onclick()
  assert.equal(els.theme.value,'chroma-bloom')

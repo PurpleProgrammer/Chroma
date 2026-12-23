@@ -141,8 +141,16 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 @media(min-width:1120px){#board.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}}
 @container(max-width:360px){.actions button{width:100%}}
 section{container-type:inline-size}
+
+.chroma-language{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:8px 0;font:14px/1.4 system-ui,sans-serif}
+.chroma-language :is(a,strong){display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:20px}
+.chroma-language strong{color:#fff;background:#402552}
+.chroma-language a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.chroma-language a.separate::after{content:' ↗';margin-left:4px}
+.chroma-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 <main>
+<div class="chroma-language" role="navigation" aria-label="Language"><strong aria-current="page">English</strong><a hreflang="de-CH" lang="de-CH" href="controls.de.html">Deutsch</a></div>
 <header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Controls</span></header>
 <h1>Controls</h1>
 <p>Compare audio quality options and the actions below. D is a variation of C exclusive to Chroma Bloom. Queue simulates a download request. No files are downloaded.</p>
@@ -416,4 +424,20 @@ $('layout').onchange=$('effect').onchange=showControls
 $('theme').onchange=$('mode').onchange=()=>{style();showControls()}
 $('reset').onclick=()=>{saved=null;state={...initial};sync()}
 showControls();style();sync()
-</script></html>
+</script><script data-preserve-draft>
+{
+  const link = document.querySelector('.chroma-language a')
+  function keepDraft(event) {
+    if (link.contains(event.target)) return
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = 'Opens the other language in a new tab. Your edits stay here.'
+    link.setAttribute('aria-label', link.textContent + ' · ' + link.title)
+    link.classList.add('separate')
+  }
+  for (const type of ['input', 'change', 'click']) {
+    document.addEventListener(type, keepDraft)
+  }
+}
+</script>
+</html>

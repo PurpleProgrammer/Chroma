@@ -1,6 +1,11 @@
+**English** · [Deutsch](CHANGELOG.de.md)
+
 # Chroma changelog
 
 ## Unreleased
+
+- Added German alongside the English default in the documentation, all interactive views and the offline kit.
+- Verify both languages, navigation links and generated project instructions during packaging.
 
 ## 1.0.0-rc.1
 

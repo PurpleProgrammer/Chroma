@@ -1,3 +1,5 @@
+**English** · [Deutsch](CLAUDE.de.md)
+
 # Chroma · Purple Design System
 
 Use this guide when applying Chroma to an app. Paths are relative to the [Chroma repository](https://github.com/PurpleProgrammer/Chroma) or the extracted Chroma folder. When editing Chroma itself, preserve approved examples unless explicitly asked to change them.

@@ -44,8 +44,16 @@ summary{cursor:pointer;margin:14px 0}
 pre{font:14px/1.5 'DM Sans',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{border-top:1px solid #cfc6c1;border-bottom:0}
 @media(max-width:720px){.wrap{grid-template-columns:1fr}.card{padding:18px}}
+
+.chroma-language{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:8px 0;font:14px/1.4 system-ui,sans-serif}
+.chroma-language :is(a,strong){display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:20px}
+.chroma-language strong{color:#fff;background:#402552}
+.chroma-language a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.chroma-language a.separate::after{content:' ↗';margin-left:4px}
+.chroma-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 <main>
+<div class="chroma-language" role="navigation" aria-label="Language"><strong aria-current="page">English</strong><a hreflang="de-CH" lang="de-CH" href="start.de.html">Deutsch</a></div>
 <header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>Purple Design System</small></header>
 <h1>Claude handoff</h1>
 <p>Choose a design, add project instructions and build a ZIP for this app.</p>
@@ -140,4 +148,20 @@ el('download').onclick=()=>{
  el('status').textContent='Download started · '+result.filename
 }
 display()
-</script></html>
+</script><script data-preserve-draft>
+{
+  const link = document.querySelector('.chroma-language a')
+  function keepDraft(event) {
+    if (link.contains(event.target)) return
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = 'Opens the other language in a new tab. Your edits stay here.'
+    link.setAttribute('aria-label', link.textContent + ' · ' + link.title)
+    link.classList.add('separate')
+  }
+  for (const type of ['input', 'change', 'click']) {
+    document.addEventListener(type, keepDraft)
+  }
+}
+</script>
+</html>

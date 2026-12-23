@@ -1,3 +1,5 @@
+**English** · [Deutsch](README.de.md)
+
 # Components
 
 Open the HTML references in a downloaded copy with the adjacent assets folder intact. The SVGs summarize layouts. Use the live pages for fonts, input and focus behavior.

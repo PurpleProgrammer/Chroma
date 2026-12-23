@@ -1,6 +1,8 @@
+**English** · [Deutsch](existing.de.md)
+
 # Existing app redesign with Chroma
 
-Read the entire brief including Workflow, the target project instructions, `Chroma/CLAUDE.md`, `chroma-project.json` and `ACCEPTANCE.md`. The project profile defines the permitted design. Other JSON files are examples.
+Use English unless another language is requested. Read the entire brief including Workflow, the target project instructions, `Chroma/CLAUDE.md`, `chroma-project.json` and `ACCEPTANCE.md`. The project profile defines the permitted design. Other JSON files are examples.
 
 ## Comparison when approval is pending
 

@@ -1,3 +1,5 @@
+**English** · [Deutsch](acceptance.de.md)
+
 # Target app acceptance
 
 Record each applicable result and method. Explain any checks left open.

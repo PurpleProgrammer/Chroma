@@ -44,7 +44,8 @@ assert.equal(JSON.parse(stored).theme,'jade')
 run=launch()
 run("assert.equal(active.theme,'jade');assert.equal(active.density,'compact');change('theme','ember')")
 block=true
-run("assert(apply().includes('Unable to save'));assert.equal(active.theme,'jade');assert(dirty())")
+const storageError=html.includes('<html lang="de-CH"')?'nicht möglich':'Unable to save'
+run(`assert(apply().includes('${storageError}'));assert.equal(active.theme,'jade');assert(dirty())`)
 block=false
 run("reset();apply()")
 assert.equal(JSON.parse(stored).mode,'system')

@@ -1,6 +1,8 @@
+**English** · [Deutsch](new.de.md)
+
 # New app with Chroma
 
-Read this entire brief, including Workflow, then `Chroma/CLAUDE.md`, `chroma-project.json` and `ACCEPTANCE.md`. The project profile defines the permitted design. Other JSON files are examples.
+Use English unless another language is requested. Read this entire brief, including Workflow, then `Chroma/CLAUDE.md`, `chroma-project.json` and `ACCEPTANCE.md`. The project profile defines the permitted design. Other JSON files are examples.
 
 ## Preview when approval is pending
 

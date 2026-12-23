@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Medienbibliothek</title>
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/IBMPlexSans-400.ttf') format('truetype')}
+@font-face{font-family:'IBM Plex Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/IBMPlexSans-700.ttf') format('truetype')}
+@font-face{font-family:'Fraunces';font-weight:700;font-display:swap;src:url('../assets/fonts/Fraunces-700.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url('../assets/fonts/DMSans-400.ttf') format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url('../assets/fonts/DMSans-700.ttf') format('truetype')}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 'DM Sans',sans-serif;color:#241827;background:#faf7ef}
+main{width:min(1450px,94%);margin:auto}
+header,.tools,.row,.actions,.caption,.identity,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.caption{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #bdb4a8}
+.identity{font:700 28px Fraunces,serif;letter-spacing:-1px}
+.identity img{width:48px;height:48px;border-radius:50%;mix-blend-mode:multiply}
+header span,footer{font-size:14px}
+h1{font:700 clamp(34px,4.6vw,64px)/1.08 Fraunces,serif;letter-spacing:-.04em;margin:30px 0 12px}
+p{margin:0 0 20px;max-width:78ch}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid #726879;border-radius:6px;min-height:44px;padding:8px 13px;cursor:pointer;max-width:100%}
+.tools{margin:22px 0 28px;gap:12px 20px;font-size:15px}
+.tools label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#reset{margin-left:auto}
+.tools button:hover,.tools select:hover{background:#e9e3da}
+.tools select{color-scheme:light}
+.tools option{background-color:#faf7ef;color:#241827}
+:focus-visible{outline:3px solid #76318f;outline-offset:2px}
+[hidden]{display:none!important}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#board.single{grid-template-columns:minmax(0,900px);justify-content:center}
+section{min-width:0;container-type:inline-size;border-top:1px solid #bdb4a8}
+.caption{font-size:20px;font-weight:bold;padding:12px 0}
+.caption span{font-weight:400;font-size:13px}
+article{background:var(--bg);color:var(--fg);border-radius:var(--panel);font:var(--body);padding:clamp(12px,3.8cqw,26px);border:1px solid var(--line);min-width:0}
+article button,.search{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px;border-radius:var(--r);font-size:14px;line-height:1.25;min-height:44px}
+article button:hover:enabled{background-color:var(--sel);color:var(--selText)}
+article button:disabled{opacity:.35;cursor:default}
+article :focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+article svg:not(.art,.wave){width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.head,.finder,.views,.filters,.pager,.entry,.foot,.meta,.links,.stamp{display:flex;align-items:center;gap:8px}
+.head,.pager,.foot,.meta{justify-content:space-between}
+.stamp{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.wave{height:22px;width:46px}
+h2{font:700 clamp(26px,5.5cqw,38px)/1.13 var(--title);letter-spacing:-.04em;margin:7px 0 0}
+.head{margin-bottom:18px;flex-wrap:wrap}
+.views{background:var(--panelbg);border-radius:var(--r);padding:3px;gap:2px;border:1px solid var(--line)}
+.views button{padding:5px 8px;font-weight:600;font-size:13px}
+.search{background:var(--panelbg);flex:1;padding:0 0 0 12px;min-width:0;border:1px solid var(--muted);color:var(--muted)}
+.search input{min-width:0;width:100%;height:42px;font:inherit;color:var(--fg);border:0;outline:0;background:none;padding:0}
+.search input::placeholder{color:var(--muted);opacity:1}
+.search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.search button,.square{padding:0;width:44px;flex:none}
+.finder>button{border-color:var(--muted)}
+.filters{margin:12px 0 8px;flex-wrap:wrap;gap:6px}
+.filters button{border:1px solid var(--line);border-radius:20px;background:var(--panelbg);font-size:13px;min-height:38px;padding:7px 11px}
+article button[aria-pressed=true]:not(.heart){font-weight:700;background:var(--sel);color:var(--selText)}
+.meta{font-size:13px;color:var(--muted);padding:4px 0 9px;flex-wrap:wrap}
+.meta button{padding:5px;min-height:38px;font-size:13px}
+.meta select{background:var(--bg);color:var(--fg);border-color:var(--line);font-size:13px;padding:6px;min-height:38px;color-scheme:var(--scheme)}
+.meta option{background:var(--panelbg);color:var(--fg)}
+.links{gap:3px}
+.art{display:block;flex:none;width:56px;aspect-ratio:1;border-radius:5px;overflow:hidden}
+.entry{border-top:1px solid var(--line);gap:2px}
+.album{flex:1;min-width:0;text-align:left;display:flex;justify-content:flex-start;padding:9px 5px;gap:12px}
+.copy{flex:1;min-width:0}
+.copy b,.copy small,.clip{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy b{font-size:16px}
+small{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.heart[aria-pressed=true]{color:var(--key)}
+article .heart[aria-pressed=true] svg{fill:currentColor}
+.badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:14px}
+.badge.local{color:var(--mint)}
+.badge:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.album[aria-expanded=true] .chev{transform:rotate(180deg)}
+.extra{padding:12px 16px 14px;background:var(--panelbg);border-radius:var(--r);margin-bottom:8px;font-size:13px}
+.extra p{margin:0 0 9px;color:var(--muted)}
+.extra ol{padding-left:22px;margin:0}
+.extra li{padding:4px 0}
+.extra li::marker{color:var(--key)}
+.extra time{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{min-width:0;align-self:start;border-radius:var(--r);background:var(--panelbg);border:1px solid var(--line);padding:9px}
+.tile .album{display:grid;width:100%;grid-template-columns:1fr auto;gap:10px 3px;padding:0 0 5px}
+.tile .art{width:100%;grid-column:1/-1}
+.tile .extra{padding:8px 1px;margin:0;border-top:1px solid var(--line)}
+.foot{margin-top:2px}
+.tablebox{overflow-x:auto}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}
+td,th{padding:4px 2px;border-bottom:1px solid var(--line)}
+th button{font-size:13px;font-weight:600;color:var(--muted);padding:5px 3px}
+th[aria-sort] button{color:var(--key)}
+td .album{font-weight:600;white-space:nowrap;padding:6px 3px}
+td .extra{text-align:left;min-width:236px}
+td:nth-child(2){white-space:nowrap}
+.pager{border-top:1px solid var(--line);padding-top:12px;margin-top:10px;font-variant-numeric:tabular-nums}
+.pager button{min-width:44px;font-weight:600}
+.pager [aria-current]{color:var(--ink);background:var(--accent)}
+.empty{padding:28px 10px;text-align:center;background:var(--panelbg);border-radius:var(--r)}
+.empty p{margin:0 0 12px}
+.empty button{border-color:var(--muted)}
+.A .views [aria-pressed=true],.A .filters [aria-pressed=true]{box-shadow:inset 0 -3px var(--key)}
+.B .views,.B .tile,.B .search,.B .extra{box-shadow:inset 0 3px 6px #0003,0 1px #ffffff22}
+.B .filters button,.B .views button,.B .pager button{border-radius:5px}
+.B button[aria-pressed=true]:not(.heart){box-shadow:inset 0 3px 6px #0005;border-color:var(--key)}
+:is(.C,.D) :is(.search,.extra,.tile,.views,.filters button,.views button,.pager button,.art){border-radius:21px 5px}
+:is(.C,.D) :is(.views,.filters) button[aria-pressed=true],:is(.C,.D) .tile,:is(.C,.D) .pager [aria-current]{box-shadow:2px 2px var(--bg),4px 4px var(--edge)}
+:is(.C,.D) .album[aria-expanded=true]{color:var(--key)}
+.bloom :is(.C,.D) :is(.views,.filters) svg{color:var(--key)}
+.D h2,.D .meta strong{color:var(--c5)}
+.D .stamp{color:var(--c2)}
+.D .album b,.D .entry .album,.D td .album,.D .views button,.D .filters button,.D .tile .album{color:var(--key)}
+.D .tile .extra{color:var(--fg)}
+.D .badge.local{color:var(--c4)}
+.fan{display:inline-flex;position:relative;width:22px;height:19px}
+.fan i{position:absolute;left:7px;bottom:3px;width:7px;height:15px;background:var(--petal);border-radius:6px 1px;transform-origin:50% 100%;transform:rotate(var(--angle));animation:open .24s ease-out}
+@keyframes open{from{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.fan i{animation:none}}
+footer{border-top:1px solid #bdb4a8;margin-top:30px;padding:16px 0 26px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1120px){#board{grid-template-columns:100%}}
+@media(max-width:580px){.tools label{justify-content:space-between;width:100%}.tools select{max-width:65%}#reset{margin-left:0}}
+@container(max-width:560px){.head{gap:14px}.views{width:100%}.views button{flex:1}.filters button{padding:6px 9px}.grid{gap:11px}.album{gap:8px}.copy b{font-size:14px}}
+@container(max-width:440px){.entry>.badge{display:none}.entry .compact{display:inline}.badge{padding:3px 6px;font-size:11px}.art{width:44px}.views button{padding:5px;font-size:12px;gap:4px}.tile{padding:6px}.tile .foot{gap:0}.tile .heart{width:36px}.tile .extra{font-size:12px}.extra time{display:block;float:none}.filters{gap:5px}.filters button{flex:auto;min-height:44px}.pager button{padding:4px}.views .ico{width:17px}.pager .links{gap:1px}}
+@container(min-width:441px){.entry .compact{display:none}}
+@container(max-width:350px){.grid{grid-template-columns:100%}.views button{flex-direction:column}.meta{gap:3px}.pager button{min-width:38px}.pager{gap:0}.filters button{padding:4px 6px}.entry .album{gap:6px}.entry .copy small{white-space:normal}}
+.D article{--sel:var(--fan-surface)}
+.D article :is(.views,.filters) button[aria-pressed]{color:var(--key)}
+.D article .tile .copy b,.D article td .album{color:var(--key)}
+article button:focus-visible{outline-offset:-2px}
+.pager button[aria-current="page"]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+article .heart:hover:enabled{color:var(--key)}
+article .views button:focus-visible{outline-offset:0}
+article button:hover:enabled small{color:inherit}
+.tile .copy{overflow:hidden}
+.tile .album{grid-template-columns:minmax(0,1fr) auto}
+article .meta .links button{width:40px}
+article table .heart{width:38px}
+details{margin-bottom:24px}
+
+.chroma-language{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:8px 0;font:14px/1.4 system-ui,sans-serif}
+.chroma-language :is(a,strong){display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:20px}
+.chroma-language strong{color:#fff;background:#402552}
+.chroma-language a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.chroma-language a.separate::after{content:' ↗';margin-left:4px}
+.chroma-language a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+<main>
+<div class="chroma-language" role="navigation" aria-label="Sprache"><a hreflang="en" lang="en" href="library.html">English</a><strong aria-current="page">Deutsch</strong></div>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Listen, Karten und Tabellen</span></header>
+<h1>Zwölf Alben, drei Ansichten</h1>
+<p>Wechsle zwischen Liste, Kacheln und Tabelle. Öffne ein Album für die Titelliste oder markiere es mit dem Herz. Alle Varianten zeigen dieselbe Auswahl.</p>
+<div class="tools">
+<label>Theme <select id="theme"></select></label>
+<label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
+<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
+<label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
+<button id="reset">Zurücksetzen</button>
+</div>
+<div id="live" role="status" class="sr"></div>
+<div id="board"></div>
+<footer><span>Chroma · Purple Design System</span><span>Beispieldaten · Änderungen gelten bis zum Neuladen.</span></footer>
+
+</main>
+<script>
+const themes=[
+  {
+    "name": "Chroma Bloom",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 8,
+    "panel": 12,
+    "modes": [
+      {
+        "bg": "#201226",
+        "panelbg": "#352040",
+        "fg": "#FFF6EB",
+        "accent": "#FF9A75",
+        "alt": "#FEC552",
+        "ink": "#090910",
+        "sel": "#573549",
+        "muted": "#cec4c0"
+      },
+      {
+        "bg": "#FFF4DA",
+        "panelbg": "#FFFBF3",
+        "fg": "#271528",
+        "accent": "#8A164F",
+        "alt": "#FBBE32",
+        "ink": "#ffffff",
+        "sel": "#ebd4d7",
+        "muted": "#57464f"
+      }
+    ]
+  },
+  {
+    "name": "Jade",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#101C17",
+        "panelbg": "#192822",
+        "fg": "#F1EBDD",
+        "accent": "#D7B76E",
+        "alt": "#C2A15A",
+        "ink": "#17291F",
+        "sel": "#294A38",
+        "selText": "#DEF0D8",
+        "muted": "#C5D1C5",
+        "border": "#34463B",
+        "sky": "#22352C",
+        "leaf": "#D7B76E",
+        "shade": "#14231C"
+      },
+      {
+        "bg": "#F7F2E6",
+        "panelbg": "#FFFCF5",
+        "fg": "#18382D",
+        "accent": "#0F3B2E",
+        "alt": "#C2A15A",
+        "ink": "#FFFFFF",
+        "sel": "#DAE8DA",
+        "selText": "#163C2B",
+        "muted": "#4B5E52",
+        "border": "#D9CEBA",
+        "sky": "#F0E9DA",
+        "leaf": "#337153",
+        "shade": "#0F3B2E"
+      }
+    ]
+  },
+  {
+    "name": "Parchment",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#2B2019",
+        "panelbg": "#3A2C21",
+        "fg": "#FAE8C6",
+        "accent": "#EAC184",
+        "alt": "#B68652",
+        "ink": "#090910",
+        "sel": "#584532",
+        "muted": "#ccbca0"
+      },
+      {
+        "bg": "#F1DFBD",
+        "panelbg": "#FBF0D8",
+        "fg": "#402D20",
+        "accent": "#733D24",
+        "alt": "#C29355",
+        "ink": "#ffffff",
+        "sel": "#e4d2b9",
+        "muted": "#675443"
+      }
+    ]
+  },
+  {
+    "name": "Ember",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#160E0B",
+        "panelbg": "#281813",
+        "fg": "#FFF7F0",
+        "accent": "#FF8500",
+        "alt": "#FFB347",
+        "ink": "#090910",
+        "sel": "#4d2b10",
+        "muted": "#ccc4be"
+      },
+      {
+        "bg": "#FFF1E6",
+        "panelbg": "#FFFAF5",
+        "fg": "#391B0A",
+        "accent": "#C34600",
+        "alt": "#FF9F30",
+        "ink": "#ffffff",
+        "sel": "#f5dbcb",
+        "muted": "#654a3a"
+      }
+    ]
+  },
+  {
+    "name": "Monochrome",
+    "title": "IBM Plex Sans",
+    "ui": "IBM Plex Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#111111",
+        "panelbg": "#242424",
+        "fg": "#FAFAFA",
+        "accent": "#F5F5F5",
+        "alt": "#969696",
+        "ink": "#090910",
+        "sel": "#484848",
+        "muted": "#c7c7c7"
+      },
+      {
+        "bg": "#F3F3F3",
+        "panelbg": "#FFFFFF",
+        "fg": "#151515",
+        "accent": "#161616",
+        "alt": "#909090",
+        "ink": "#ffffff",
+        "sel": "#d7d7d7",
+        "muted": "#464646"
+      }
+    ]
+  },
+  {
+    "name": "Nebula",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#090F1F",
+        "panelbg": "#19243B",
+        "fg": "#F5F7FC",
+        "accent": "#159BFF",
+        "alt": "#7655E8",
+        "ink": "#090910",
+        "sel": "#18385c",
+        "muted": "#c1c4cb"
+      },
+      {
+        "bg": "#E9EEFF",
+        "panelbg": "#F9FAFF",
+        "fg": "#111E40",
+        "accent": "#1852C6",
+        "alt": "#8062E1",
+        "ink": "#ffffff",
+        "sel": "#d3ddf5",
+        "muted": "#414c6a"
+      }
+    ]
+  }
+]
+const $=id=>document.getElementById(id)
+const board=$('board')
+const palette=[['#ff9977','#ff84bd','#bd9cff','#82c7ff','#5be1bb','#ffcf56'],['#993815','#a91651','#6835a0','#145895','#006752','#805200']]
+function artwork(i,p,bloom){
+ const [sky,sun,far,near,land,light]=bloom?['#361e62','#ffce64','#ff885c','#cb4679','#20142f','#7bdbc8']:[p.panelbg,p.alt,p.accent,p.muted,p.bg,p.fg]
+ const x=[75,29,55][i],y=[32,44,22][i]
+ return `<svg class="cover" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="${sky}" d="M0 0H108V108H0Z"/>
+ <circle fill="${sun}" cx="${x}" cy="${y}" r="21"/>
+ <g stroke="${light}" stroke-width=".6">${[12,18,24,30].map((v,j)=>`<path d="M6 ${v}h${22-j*5}"/>`).join('')}</g>
+ <path fill="${far}" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
+ <path fill="${near}" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
+ <path fill="${land}" d="M0 75Q50 58 108 68V108H0Z"/>
+ <path fill="none" stroke="${sun}" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
+ <path fill="${light}" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
+ <path fill="${land}" d="M11 62H58L63 65 11 68Z"/>
+ <path stroke="${light}" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="${light}">MiiM — 0${i+1}</text></svg>`
+}
+const variants={A:['Klar','Linie'],B:['Studio','Vertiefte Flächen'],C:['Blütenblatt','Versetzte Kanten'],D:['Fächer','Bloom exklusiv']}
+const albums=[
+ ['Nachtfahrt','Mira West',2026,'MP3',1,'Letztes Licht|Über den Pass|Am Zürichsee'],
+ ['Morgenrot','Jan Frei',2025,'FLAC',0,'Tagwache|Bergwind|Ausblick'],
+ ['Gezeiten','Nora Blau',2024,'FLAC',1,'An der Mole|Salzluft|Heimweg'],
+ ['Zwischen den Zeilen','Ada Lind',2026,'MP3',0,'Seite eins|Leselicht|Nachwort'],
+ ['Horizont','Mira West',2023,'MP3',1,'Westwärts|Unterwegs|Fernlicht'],
+ ['Lausanne','Émile Rey',2022,'FLAC',1,'Rivage|Lumière|Le lac'],
+ ['Stadt aus Glas','Karo Rot',2025,'MP3',0,'Fensterplatz|Spiegelbild|Über den Dächern'],
+ ['Polarlicht','Lio Berg',2021,'FLAC',1,'Eiszeit|Norden|Grüner Himmel'],
+ ['Arvenwald','Jan Frei',2024,'FLAC',0,'Harz|Kronen|Moos'],
+ ['Nach dem Regen','Nora Blau',2022,'MP3',1,'Pfützen|Aufklaren|Spätsommer'],
+ ['Für einen Augenblick','Ada Lind',2020,'MP3',1,'Lichtspiel|Schwarzweiss|Zeitlupe'],
+ ['Sonnenwende','Karo Rot',2026,'FLAC',0,'Mittsommer|Tanz im Hof|Glut']
+].map(([name,artist,year,format,local,songs],id)=>({id,name,artist,year,format,local,songs:songs.split('|')}))
+const icons={
+ list:'M8 5H21M8 12H21M8 19H21M3 5H4M3 12H4M3 19H4',
+ grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+ table:'M3 4H21V20H3ZM3 10H21M3 15H21M10 4V20',
+ search:'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 15L22 21',
+ clear:'M5 5L19 19M5 19L19 5',
+ cover:'M3 3H21V21H3ZM3 17L9 10 14 16 17 13 21 17M16 7h.5',
+ heart:'M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z',
+ down:'M6 9L12 15 18 9',prev:'M15 5L8 12 15 19',next:'M9 5L16 12 9 19',
+ offline:'M12 3V15M6 9L12 15 18 9M3 16V21H21V16',check:'M4 12L10 18 21 6'
+}
+const icon=k=>`<svg class="ico ${k==='down'?'chev':''}" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`
+function cover(i,p,bloom){
+ if(i===0)return artwork(0,p,bloom).replace('class="cover"','class="art"')
+ const choices=[['#281335','#ff8e70','#9256b0','#ffcf5e'],['#373669','#ff9879','#ba4161','#ffdf8a'],['#102c47','#59dfbc','#3869c7','#f2e4ba'],['#331e43','#ff75a7','#7742b9','#8be4ff']]
+ const [base,a,b,c]=bloom?choices[i%4]:[p.bg,p.accent,p.alt,p.fg]
+ const repeat=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
+ const shape=[
+ ()=>repeat(10,j=>`<rect x="${j*11}" y="${14+(j%4)*10}" width="8" height="68" rx="4" fill="${j%2?a:b}"/>`),
+ ()=>`<circle cx="59" cy="46" r="30" fill="${c}"/>`+repeat(6,j=>`<path d="M0 ${31+10*j}L27 ${50+9*j} 74 ${35+11*j} 108 ${19+j*13}V108H0Z" fill="${[a,b,base][j%3]}"/>`),
+ ()=>`<circle cx="30" cy="26" r="13" fill="${c}"/>`+repeat(8,j=>`<path d="M-12 ${31+8*j}q28 22 60 0t70 0" stroke="${j%3?a:b}" stroke-width="5" fill="none"/>`),
+ ()=>repeat(8,j=>`<ellipse cx="54" cy="49" rx="${14+j*3}" ry="40" stroke="${j%2?a:c}" fill="none" stroke-width="2" transform="rotate(${j*21} 54 49)"/>`),
+ ()=>repeat(7,j=>`<circle cx="89" cy="90" r="${85-j*12}" fill="${[b,a,c,base][j%4]}"/>`),
+ ()=>repeat(10,j=>`<path d="M${j*12} 0L${j*12-26} 108" stroke="${j%3===0?c:a}" stroke-width="7"/>`)+`<circle cx="63" cy="46" r="29" fill="${b}"/>`
+ ][i%6]()
+ return `<svg class="art" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="${base}"/><g transform="${i>=6?'rotate(90 54 54)':'translate(0 0)'}">${shape}</g><rect x="4" y="89" width="55" height="15" fill="${base}"/><text x="8" y="100" font-family="sans-serif" font-weight="bold" font-size="7" letter-spacing="1" fill="${c}">MiiM — ${String(i+1).padStart(2,'0')}</text></svg>`
+}
+const initial=()=>({q:'',view:'list',filters:new Set(),fav:new Set([0,2,4,5,8,10]),sort:'id',dir:1,page:1,open:null,covers:true})
+let s=initial()
+const fold=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('ß','ss')
+const cols={id:'Sammlung',name:'Album',artist:'Interpret',year:'Jahr',format:'Format',local:'Offline'}
+function result(){
+ const words=fold(s.q).trim().split(/\s+/)
+ const f=k=>s.filters.has(k)
+ const items=albums.filter(a=>(!f('fav')||s.fav.has(a.id))&&(!f('local')||a.local)&&(!(f('MP3')||f('FLAC'))||f(a.format))&&words.every(w=>fold([a.name,a.artist,...a.songs,a.year,a.format].join(' ')).includes(w)))
+ items.sort((a,b)=>s.dir*String(a[s.sort]).localeCompare(String(b[s.sort]),'de-CH',{numeric:true})||a.id-b.id)
+ const pages=Math.max(1,Math.ceil(items.length/4))
+ s.page=Math.min(pages,Math.max(1,s.page))
+ return {pages,total:items.length,items:items.slice(4*(s.page-1),4*s.page)}
+}
+function change(action,value){
+ const [op,k]=action.split(':')
+ if(op==='reset'){s=initial();return}
+ if(op==='view'){s.view=k;return}
+ if(op==='covers'){s.covers=!s.covers;return}
+ if(op==='open'){s.open=s.open===+k?null:+k;return}
+ if(op==='heart'){if(s.fav.has(+k))s.fav.delete(+k);else s.fav.add(+k);return}
+ if(op==='page'){s.page=+k;return}
+ if(op==='query')s.q=value
+ if(op==='clear')s.q=''
+ if(op==='all'){s.filters.clear();s.q=''}
+ if(op==='filter'){if(s.filters.has(k))s.filters.delete(k);else s.filters.add(k)}
+ if(op==='sort'){s.dir=s.sort===k?-s.dir:1;s.sort=k}
+ if(op==='select'){s.sort=value;s.dir=1}
+ if(op==='reverse')s.dir*=-1
+ s.page=1
+}
+const safe=v=>v.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function render(focusId='',focusKey='',cursor=null){
+ const t=themes[+$('theme').value],mode=+$('mode').value,p=t.modes[mode],bloom=t.name==='Chroma Bloom'
+ const layout=$('layout').value,extra=layout==='C'&&bloom
+ $('variants').hidden=!extra
+ const ids=layout==='all'?(bloom?'ABCD':'ABC'):extra?$('effect').value:layout
+ board.style.setProperty('--fan-surface',mode?'#ffedf1':'#402339')
+ board.className=(bloom?'bloom ':'')+(ids.length===1?'single':'')
+ const key=i=>bloom?palette[mode][i%6]:t.name==='Nebula'&&!mode?'#68bdff':p.accent
+ const vars={...p,scheme:mode?'light':'dark',line:p.border||p.muted+'60',selText:p.selText||p.fg,r:t.radius+'px',panel:t.panel+'px',body:'400 14px/1.45 "'+t.ui+'",sans-serif',title:'"'+t.title+'",serif',mint:key(4),key:key(0),edge:p.alt}
+ palette[mode].forEach((c,i)=>vars['c'+i]=c)
+ for(const [k,v] of Object.entries(vars))board.style.setProperty('--'+k,v)
+ const colors=i=>`style="--key:${key(i)};--edge:${bloom?key(i):p.alt}"`
+ const {items,pages,total}=result()
+ const wave='<svg class="wave" viewBox="0 0 42 24" aria-hidden="true">'+[6,14,21,10,16,7,12].map((h,i)=>`<rect x="${i*6}" y="${12-h/2}" width="3" height="${h}" rx="1.5" fill="${key(i)}"/>`).join('')+'</svg>'
+ const fan='<span class="fan" aria-hidden="true">'+palette[0].map((c,i)=>`<i style="--petal:${c};--angle:${i*25-62}deg"></i>`).join('')+'</span>'
+ const btn=(cmd,txt,attrs='',cls='')=>`<button class="${cls}" data-cmd="${cmd}" ${attrs}>${txt}</button>`
+ const badge=a=>`<span class="badge ${a.local?'local':''}">${a.local?'Offline':'Stream'}</span>`
+ const heart=a=>btn('heart:'+a.id,icon('heart'),`aria-label="Favorit · ${a.name}" aria-pressed="${s.fav.has(a.id)}"`,'heart square')
+ const rows=items.map(a=>({...a,art:cover(a.id,p,bloom)}))
+ const arrow=s.dir===1?'↑':'↓'
+ const sorts=Object.entries(cols).map(([k,v])=>`<option value="${k}" ${s.sort===k?'selected':''}>${v}</option>`).join('')
+ const pagesHTML=pages>1?`<nav class="pager" aria-label="Seiten">${btn('page:'+(s.page-1),icon('prev'),'aria-label="Vorherige Seite" '+(s.page===1?'disabled':''))}<div class="links">${Array.from({length:pages},(_,i)=>btn('page:'+(i+1),i+1,'aria-label="Seite '+(i+1)+'" '+(s.page===i+1?'aria-current="page"':''))).join('')}</div>${btn('page:'+(s.page+1),icon('next'),'aria-label="Nächste Seite" '+(s.page===pages?'disabled':''))}</nav>`:''
+ const markup=[...ids].map(id=>{
+  const table=s.view==='table',grid=s.view==='grid'
+  const list=rows.map((a,i)=>{
+   const opened=a.id===s.open,detailId='detail'+id+a.id
+   const copy=`<span class="copy"><b>${a.name}</b><small>${a.artist} · ${a.year}${grid?'':'<span class="compact"> · '+(a.local?'Offline':'Stream')+'</span>'}</small></span>`
+   const trigger=btn('open:'+a.id,(table?a.name:(grid||s.covers?a.art:'')+copy)+icon('down'),`aria-expanded="${opened}" aria-controls="${detailId}"`,'album')
+   const details=`<div class="extra" id="${detailId}" ${opened?'':'hidden'}><p><b>${a.name}</b> · ${a.format} · 13:06 min</p><ol>${a.songs.map((v,j)=>`<li>${v}<time>${['4:12','3:48','5:06'][j]}</time></li>`).join('')}</ol></div>`
+   const tone=colors([1,3,4,5][i])
+   if(table)return `<tr ${tone}><td>${trigger}</td><td>${a.artist}</td><td>${a.year}</td><td>${a.format}</td><td>${badge(a)}</td><td>${heart(a)}</td></tr><tr ${opened?'':'hidden'}><td colspan="6">${details}</td></tr>`
+   return grid?`<div class="tile" ${tone}>${trigger}<div class="foot">${badge(a)}${heart(a)}</div>${details}</div>`:`<div ${tone}><div class="entry">${trigger}${badge(a)}${heart(a)}</div>${details}</div>`
+  }).join('')
+  const headers=Object.entries(cols).slice(1).map(([k,v])=>`<th scope="col" ${s.sort===k?'aria-sort="'+(s.dir===1?'ascending':'descending')+'"':''}>${btn('sort:'+k,v+(s.sort===k?' '+arrow:''))}</th>`).join('')
+  const content=!total?`<div class="empty"><p>Kein Album passt zu dieser Auswahl.</p>${btn('all','Suche und Filter löschen')}</div>`:table?`<div class="tablebox" tabindex="0" role="region" aria-label="Albumtabelle, seitlich scrollbar"><table><thead><tr>${headers}<th scope="col"><span class="sr">Favorit</span></th></tr></thead><tbody>${list}</tbody></table></div>`:`<div class="${grid?'grid':'list'}">${list}</div>`
+  return `<section class="${id}" data-id="${id}"><div class="caption">${id} · ${variants[id][0]} <span>${variants[id][1]}</span></div>
+  <article aria-label="Musikbibliothek · ${variants[id][0]}">
+  <div class="head"><div><div class="stamp">${wave} MiiM</div><h2>Alben</h2></div>
+  <div class="views" role="group" aria-label="Ansicht">${Object.entries({list:'Liste',grid:'Kacheln',table:'Tabelle'}).map(([v,label],i)=>btn('view:'+v,(v===s.view&&id==='D'?fan:icon(v))+label,`aria-pressed="${v===s.view}" ${colors(i+1)}`)).join('')}</div></div>
+  <div class="finder"><div class="search">${icon('search')}<input data-cmd="query" aria-label="Alben, Interpreten und Titel durchsuchen" placeholder="Album, Interpret oder Titel" value="${safe(s.q)}" autocomplete="off">${btn('clear',icon('clear'),'aria-label="Suche löschen" '+(!s.q?'disabled':''))}</div>
+  ${s.view==='list'?btn('covers',icon('cover'),`aria-pressed="${s.covers}" aria-label="Cover anzeigen" title="Cover ein- oder ausblenden"`,'square'):''}</div>
+  <div class="filters" role="group" aria-label="Filter">${[['fav','Favoriten',1],['local','Offline',4],['MP3','MP3',0],['FLAC','FLAC',3]].map(([k,label,i])=>btn('filter:'+k,(s.filters.has(k)?icon('check'):k==='fav'?icon('heart'):k==='local'?icon('offline'):'')+label,`aria-pressed="${s.filters.has(k)}" ${colors(i)}`)).join('')}</div>
+  <div class="meta"><strong>${total===1?'1 Album':total+' Alben'}</strong><div class="links"><select aria-label="Sortieren nach" data-cmd="select">${sorts}</select>${btn('reverse',arrow,'aria-label="Sortierung umkehren" title="Sortierung umkehren"')}</div></div>
+  ${content}${pagesHTML}</article></section>`
+ }).join('')
+ if(cursor!==null){
+  // Keep the active input in the DOM so typing and the mobile keyboard are uninterrupted.
+  const staging=document.createElement('div')
+  staging.innerHTML=markup
+  for(const card of staging.children){
+   const current=board.querySelector('.'+card.dataset.id)
+   const input=current.querySelector('input')
+   if(input!==document.activeElement)input.value=s.q
+   current.querySelector('[data-cmd="clear"]').disabled=!s.q
+   const old=current.querySelector('article'),fresh=card.querySelector('article')
+   old.querySelectorAll(':scope > .meta,:scope > .list,:scope > .grid,:scope > .tablebox,:scope > .empty,:scope > .pager').forEach(el=>el.remove())
+   old.append(...Array.from(fresh.children).slice(3))
+  }
+ }else board.innerHTML=markup
+ $('live').textContent=total+' Treffer · Seite '+s.page+' von '+pages
+ if(focusId&&cursor===null){
+  const card=board.querySelector('.'+focusId)
+  const target=card.querySelector('[data-cmd="'+focusKey+'"]:enabled')||card.querySelector('[aria-current]')||card.querySelector('input')
+  target.focus({preventScroll:true})
+
+ }
+}
+board.onclick=e=>{
+ const b=e.target.closest('button[data-cmd]')
+ if(!b)return
+ const id=b.closest('section').dataset.id,cmd=b.dataset.cmd
+ const box=b.closest('.tablebox'),scroll=box?.scrollLeft||0
+ change(cmd)
+ render(id,cmd==='clear'||cmd==='all'?'query':cmd)
+ const table=board.querySelector('.'+id+' .tablebox')
+ if(table&&scroll)table.scrollLeft=scroll
+ if(cmd.startsWith('page:'))board.querySelector('.'+id+' .meta').scrollIntoView({block:'nearest'})
+}
+board.onchange=e=>{
+ if(e.target.dataset.cmd==='select'){
+  change('select',e.target.value)
+  render(e.target.closest('section').dataset.id,'select')
+ }
+}
+board.oninput=e=>{
+ if(e.target.dataset.cmd!=='query'||e.isComposing)return
+ change('query',e.target.value)
+ render(e.target.closest('section').dataset.id,'query',e.target.selectionStart)
+}
+$('theme').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')
+for(const id of ['theme','mode','layout','effect'])$(id).onchange=()=>render()
+$('reset').onclick=()=>{change('reset');render()}
+render()
+</script><script data-preserve-draft>
+{
+  const link = document.querySelector('.chroma-language a')
+  function keepDraft(event) {
+    if (link.contains(event.target)) return
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = 'Öffnet die andere Sprache in einem neuen Tab. Deine Eingaben bleiben hier erhalten.'
+    link.setAttribute('aria-label', link.textContent + ' · ' + link.title)
+    link.classList.add('separate')
+  }
+  for (const type of ['input', 'change', 'click']) {
+    document.addEventListener(type, keepDraft)
+  }
+}
+</script>
+</html>

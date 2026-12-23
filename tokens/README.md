@@ -1,3 +1,5 @@
+**English** · [Deutsch](README.de.md)
+
 # Design tokens and component rules
 
 Use **Download preview as JSON** in the [configurator](../preferences/index.html). Give Claude the export and access to Chroma. The [sample](example.json) demonstrates Bloom with Fan plus Jade as an explicit alternative.

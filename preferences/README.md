@@ -1,3 +1,5 @@
+**English** · [Deutsch](README.de.md)
+
 # Appearance and personalization
 
 Open [the configurator](index.html) locally. If needed, run `python3 -m http.server 8000 --bind 127.0.0.1` in the project root and open [localhost](http://127.0.0.1:8000/preferences/). MiiM is a demo. It leaves installed apps untouched.

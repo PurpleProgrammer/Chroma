@@ -39,8 +39,6 @@ def main():
     for name, data in files.items():
         stream=zlib.compressobj(9,zlib.DEFLATED,-15)
         references[name]=dict(data=encoded(stream.compress(data)+stream.flush()),size=len(data),crc=zlib.crc32(data))
-    templates={k:read(k+'.md') for k in ['new','existing','acceptance']}
-    payload='const references='+json.dumps(references)+'\nconst templates='+json.dumps(templates).replace('<','\\u003c')
     using=(root/'integrations/web/chroma.mjs').read_text(encoding='utf-8').split('export function resolve')[0].replace('export function validate','function validate')
     fonts=''
     for family,weights in [('DMSans',[400,700]),('Fraunces',[700])]:
@@ -49,15 +47,24 @@ def main():
             face='DM Sans' if family=='DMSans' else family
             fonts+=f"@font-face{{font-family:'{face}';font-weight:{weight};font-display:swap;src:url(data:font/ttf;base64,{data})}}\n"
     licenses='\n\n'.join(files[f'Chroma/assets/fonts/{name}-OFL.txt'].decode() for name in ['DMSans','Fraunces'])
-    output=(read('start.html').replace('LOGO','data:image/png;base64,'+encoded(files['Chroma/assets/brand/chroma-logo.png']))
-            .replace('LICENSES',html.escape(licenses)).replace('/* FONTS */',fonts)
-            .replace('// LOGIC',using+'\n'+read('pack.js')).replace('// PAYLOAD',payload))
+    def start(suffix):
+        # Strip repository language links from standalone project documents.
+        templates = {k: read(k+suffix+'.md').split('\n\n', 1)[1]
+                     for k in ['new', 'existing', 'acceptance']}
+        payload = 'const references='+json.dumps(references)+'\nconst templates='+json.dumps(templates).replace('<','\\u003c')
+        logic = 'const german='+json.dumps(bool(suffix))+'\n'+using+'\n'+read('pack.js')
+        return (read('start'+suffix+'.html')
+                .replace('href="start.', 'href="START.')
+                .replace('LOGO','data:image/png;base64,'+encoded(files['Chroma/assets/brand/chroma-logo.png']))
+                .replace('LICENSES',html.escape(licenses)).replace('/* FONTS */',fonts)
+                .replace('// LOGIC',logic).replace('// PAYLOAD',payload))
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
         kit=tmp/'kit'
         kit.mkdir()
-        (kit/'START.html').write_text(output,encoding='utf-8')
-        (kit/'README.md').write_text(read('README.md'),encoding='utf-8')
+        for suffix in ['', '.de']:
+            (kit/('START'+suffix+'.html')).write_text(start(suffix),encoding='utf-8')
+            (kit/('README'+suffix+'.md')).write_text(read('README'+suffix+'.md'),encoding='utf-8')
         (kit/'VERSION').write_bytes(files['Chroma/VERSION'])
         node('tokens/build.cjs','--check','--offline',kit/'Configurator.html')
         node('integrations/web/build.cjs',kit/'Preview.html')
@@ -69,19 +76,20 @@ def main():
             assert z.testzip() is None
             z.extractall(tmp/'readback')
         check=tmp/'readback'/'Chroma'
-        node('handoff/check.cjs',check,tmp)
-        for kind in ['existing','new']:
-            with ZipFile(tmp/(kind+'.zip')) as z:
-                assert z.testzip() is None
-                assert len(z.namelist())==len(files)+3
-                assert all(z.read(name)==data for name,data in files.items())
-                assert json.loads(z.read('chroma-project.json'))==json.loads((tmp/(kind+'.json')).read_bytes())
-                assert 'Review · Zürich to Milan' in z.read('BRIEF.md').decode()
-                z.extractall(tmp/kind)
-        extracted=tmp/'new'/'Chroma'
-        node('tokens/build.cjs','--check',cwd=extracted)
-        node('preferences/test.cjs',check/'Configurator.html',cwd=extracted)
-        node('integrations/web/test.mjs',check/'Preview.html',cwd=extracted)
+        for suffix in ['', '.de']:
+            node('handoff/check.cjs',check,tmp,suffix or "en")
+            for kind in ['existing','new']:
+                with ZipFile(tmp/(kind+suffix+'.zip')) as z:
+                    assert z.testzip() is None
+                    assert len(z.namelist())==len(files)+3
+                    assert all(z.read(name)==data for name,data in files.items())
+                    assert json.loads(z.read('chroma-project.json'))==json.loads((tmp/(kind+suffix+'.json')).read_bytes())
+                    assert 'Review · Zürich to Milan' in z.read('BRIEF.md').decode()
+                    z.extractall(tmp/(kind+suffix))
+            extracted=tmp/('new'+suffix)/'Chroma'
+            node('tokens/build.cjs','--check',cwd=extracted)
+            node('preferences/test.cjs',check/('Configurator'+suffix+'.html'),cwd=extracted)
+            node('integrations/web/test.mjs',check/('Preview'+suffix+'.html'),cwd=extracted)
         (root/dest.name).write_bytes(dest.read_bytes())
         print(dest.name, dest.stat().st_size, 'bytes;',len(files),'reference files verified per project.')
 if __name__=='__main__':

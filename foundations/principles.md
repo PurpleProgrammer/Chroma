@@ -1,3 +1,5 @@
+**English** · [Deutsch](principles.de.md)
+
 # What makes a Chroma app recognizable?
 
 ## Draw the task first
