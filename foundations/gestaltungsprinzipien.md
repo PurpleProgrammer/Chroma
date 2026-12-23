@@ -29,3 +29,18 @@ Vor jedem Entwurf einen typischen Vorgang und die Information benennen, die man 
 4. Ein auffälliges Element probeweise entfernen. Was wird dadurch schlechter? Wenn die Antwort unklar bleibt, die einfachere Fassung zeigen.
 
 Diese Regeln gelten auch für Claude. Änderungen am Funktionsumfang und neue Markenmotive brauchen eine eigene Entscheidung.
+
+## Eigenständigkeit am Entwurf prüfen
+
+Die folgenden Fragen helfen, austauschbare KI-Entwürfe zu erkennen. Beantworte sie an einer konkreten Ansicht.
+
+| Prüffrage | Überarbeitung, falls die Antwort unklar bleibt |
+| --- | --- |
+| Was muss ich in den ersten Sekunden sehen? | Stelle die entscheidende Information an die stärkste Position. Verschiebe seltene Aktionen in die zweite Ebene. |
+| Wenn ich Logo und Titel abdecke, woran erkenne ich die Aufgabe? | Leite den Aufbau aus den Inhalten ab. Eine Umbenennung braucht ausgerichtete Dateinamen, eine Leseseite eine ruhige Zeilenlänge. |
+| Was erklärt jede Karte, jedes Symbol und jede Farbe? | Entferne doppelte Rahmen, bedeutungslose Statuspunkte, erfundene Zahlen und dekorative Beschriftungen. Behalte Effekte, die zum gewählten Stil gehören oder einen Zustand vermitteln. |
+| Könnte dieselbe Überschrift in jeder beliebigen App stehen? | Nenne die konkrete Handlung und ihre Folge. «3 Dateien umbenennen» ist überprüfbar. |
+| Was passiert mit echten Daten? | Probiere einen langen Namen, einen einzelnen Eintrag und eine volle Ansicht. Erhalte die Ausrichtung bei wechselnden Werten. |
+| Was wäre beim Wechsel verloren? | Benenne eine Stärke des bisherigen Designs und zeige, wo sie im Entwurf erhalten bleibt. |
+
+Entscheidend ist die Wirkung im Gebrauch. Ein kräftiger Farbverlauf kann beim Fächer die Position zeigen. Auf einer Leseseite kann dieselbe Fläche von der Kapitelstruktur ablenken. Begründe die Wahl mit der konkreten Aufgabe.

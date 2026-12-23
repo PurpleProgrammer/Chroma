@@ -45,16 +45,20 @@ function checkProfile(p){
   }
   return p
 }
-function prepare(p,kind,brief){
+function prepare(p,kind,brief,approved=false){
   checkProfile(p)
   if(!['new','existing'].includes(kind))throw Error('Projektart fehlt.')
   const app=safeText(p.app)||'Ziel-App'
   const themeSummary=p.allowedThemes.map(k=>p.themeTokens[k].name).join(', ')
   const name=app.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'App'
-  const text=templates[kind]+'\n## Projekt\n\n'+[
+  const plan=approved===true
+    ? 'Die Zielansicht ist bereits freigegeben. Setze den Auftrag direkt um. Die technische und visuelle Abnahme bleibt erforderlich.'
+    : 'Zeige zuerst die Vorschau in Hell und Dunkel. Lass die Ziel-App unverändert und warte vor der vollständigen Umsetzung auf meine Entscheidung. Frage, ob ich den Entwurf übernehmen, anpassen oder verwerfen möchte.'
+  const text=templates[kind].replace('\n\n','\n\n## Vorgehen\n\n'+plan+'\n\n')+'\n## Projekt\n\n'+[
     'App · '+app,'Start · '+p.theme,'Freigegeben · '+themeSummary,
     'Theme-Wechsler · '+(p.showThemePicker?'Ja':'Nein'),
     'Modus · '+p.mode,'Stil · '+p.style+' / '+p.variant,
+    'App-Farben · '+(Object.keys(p.appColors||{}).join(', ')||'keine'),
     'Schrift · '+p.fontProfile,'Form · '+p.shape,'Dichte · '+p.density
   ].map(line=>'- '+line).join('\n')+'\n\n## Mein Auftrag\n\n'+(brief.trim()||'Verwende meinen begleitenden Auftrag im Chat.')+'\n'
   return {

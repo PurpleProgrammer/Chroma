@@ -1,8 +1,15 @@
-# Neue App mit Chroma umsetzen
+# Neue App mit Chroma gestalten
 
-Lies zuerst `Chroma/CLAUDE.md` und `chroma-project.json` aus dieser Übergabe. Die Projektdatei ist die verbindliche Designauswahl. Die übrigen JSON-Dateien sind Referenzen oder Testdaten. Ergänze die Vorgaben um die Anforderungen aus meinem Auftrag.
+Lies den gesamten Auftrag einschliesslich «Vorgehen», dann `Chroma/CLAUDE.md`, `chroma-project.json` und `ABNAHME.md`. Die Projektdatei legt die erlaubte Gestaltung fest. Andere JSON-Dateien dienen als Beispiele.
 
-1. Bestimme Zielplattform, Kernaufgabe und den wichtigsten Nutzerweg. Nutze das vereinbarte Framework oder die vorhandene Projektstruktur. Wenn eine für den Start entscheidende Angabe fehlt, frage gezielt danach.
-2. Prüfe den Export. Setze seine Vorgaben in der App zentral um. Verwende den passenden Adapter aus `Chroma/integrations/` oder übertrage die Rollen auf das vorhandene UI-Toolkit.
-3. Baue die beauftragten Ansichten mit realistischen Inhalten. Übernimm die Komponenten, die der Aufgabe dienen. Erfinde keine Zusatzfunktionen. Die Chroma-Marke und die MiiM-Beispieldaten bleiben in der Dokumentation.
-4. Implementiere die App gemäss Auftrag. Prüfe die Ergebnisse anhand von `ABNAHME.md`. Nenne die Startbefehle und dokumentiere offene Punkte.
+## Entwurf für die Kernaufgabe · bei offener Designentscheidung
+
+1. Bestimme Zielplattform, wichtigste Handlung und die Information, die man dafür zuerst braucht. Fehlt eine entscheidende Angabe, frage gezielt danach.
+2. Zeige die Hauptansicht mit repräsentativen Beispieldaten in Hell und Dunkel. Zeige auch einen für die App typischen Grenzfall, etwa einen langen Titel, einen leeren Bestand oder einen Eingabefehler.
+3. Benenne eine konkrete Gestaltungsentscheidung, die diese Aufgabe erleichtert. Prüfe anhand der Gestaltungsprinzipien, was entfallen kann.
+
+## Umsetzung nach Freigabe
+
+Verwende das vereinbarte Framework und die passenden Referenzen in `Chroma/integrations/`. Binde die Gestaltung zentral ein. Setze nur beauftragte Funktionen um. Lass Chroma-Branding und Beispieldaten aus der ausgelieferten App weg.
+
+Prüfe den Kernablauf und alle zutreffenden Punkte in `ABNAHME.md`. Liefere den dort beschriebenen Abschlussbericht mit Startbefehlen. Veröffentliche die App nur auf ausdrücklichen Auftrag.

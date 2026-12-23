@@ -28,6 +28,12 @@ Die [Designauswahl](preferences/index.html) erzeugt mit «Vorschau als JSON heru
 
 Implementiere und bündle nur freigegebene Themes. Die sechs [Theme-Definitionen](themes/README.md) bilden den Katalog des Konfigurators. In der App genügt die zur Aufgabe passende Darstellungsauswahl. Exportfunktion und Vergleichsansicht bleiben im Konfigurator.
 
+## Vor der Umsetzung · Designentscheidung
+
+Beachte das Vorgehen in `AUFTRAG.md` oder im direkten Auftrag. Wenn die Gestaltung der Zielansicht noch offen ist, erstelle zuerst eine separate Vorschau der wichtigsten Ansicht in Hell und Dunkel, mit realistischen, anonymen Beispieldaten. Bei bestehenden Apps zeige die Ausgangslage im gleichen Massstab und mit demselben Inhalt. Lass die produktive Oberfläche bis zur Entscheidung unverändert. Bei bereits erteilter Freigabe oder ausdrücklich gewünschter Direktumsetzung entfällt die erneute Rückfrage.
+
+Zeige, welche Information sofort sichtbar sein muss, und begründe eine app-spezifische Entscheidung anhand der [Gestaltungsprinzipien](foundations/gestaltungsprinzipien.md). Prüfe insbesondere, ob die Aufgabe ohne Logo erkennbar bleibt. Benenne eine Stärke des bisherigen Designs, die erhalten bleiben soll. Wenn die Vorschau technisch nicht möglich ist, nenne die Einschränkung und zeige den Entwurf in einer verfügbaren Form mit klarer Kennzeichnung.
+
 ## 3. Darstellung zentral auflösen
 
 Halte unveränderliche Projektvorgaben, gespeicherte Nutzerwahl und einen allfälligen Vorschauentwurf getrennt. Speichere stabile Kennungen pro App, keine Listenpositionen. Prüfe eine gespeicherte Wahl auch beim Start und nach Updates gegen `allowedThemes`.
@@ -66,7 +72,7 @@ Richte die Gestaltung an der [Kernaufgabe der App](foundations/gestaltungsprinzi
 
 Bei Rust liest [Project::load](preferences/rust/src/lib.rs) den Projektexport. Nutze `choices()` für die erlaubten Themes, `resolve(saved_theme)` für die gültige Auswahl und `theme_tokens(theme)` für die Werte. Prüfe zusätzlich die Inhalte der Farb- und Typografieobjekte. `Appearance::load` allein prüft keine Projektfreigaben. Binde das Ergebnis an das vorhandene UI-Toolkit und den Speicher der Ziel-App an.
 
-Prüfe vor der Übergabe die betroffenen Ansichten mit echten oder repräsentativen Inhalten.
+Prüfe vor der Übergabe die betroffenen Ansichten mit repräsentativen Testdaten. Verwende im Projekt-ZIP `ABNAHME.md`, bei direktem Repository-Zugriff `handoff/acceptance.md`. Dokumentiere die Hauptansicht in Hell und Dunkel. Nenne die tatsächlich geprüften Zustände, Geräte, Fenstergrössen, Testergebnisse und offenen Punkte im Abschlussbericht. Bewerte die technische Umsetzung und die gestalterische Freigabe getrennt.
 
 - Erststart, Neustart, ungültige gespeicherte Wahl, Hell, Dunkel und laufender Systemwechsel. Bei mehreren Themes auch den Wechsel mit offenen Eingaben testen.
 - Schmale und breite Fenster, lange Texte, Schriftvergrösserung, Tastatur und die Eingabegeräte der App prüfen. Fokus, Auswahl und Fehler müssen ohne Farbe erkennbar sein.

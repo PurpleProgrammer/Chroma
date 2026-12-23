@@ -30,6 +30,8 @@ button:disabled{background:#d6ced5;color:#544752;cursor:default}
 :focus-visible{outline:3px solid #964be0;outline-offset:3px}
 .row label{flex:1;padding:14px 10px;border:1px solid #c3b7c1;border-radius:18px 5px;cursor:pointer;display:flex;align-items:center;gap:7px;min-width:145px;font-size:15px}
 .row label:has(:checked){background:#f0e6f7;border-color:#523355;box-shadow:2px 2px #faf7ef,4px 4px #a55588}
+.approved{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:48px}
+.approved input{width:20px;height:20px;min-height:0;accent-color:#522955;margin:0}
 input[type=radio]{min-height:0;width:18px;height:18px;accent-color:#522955;margin:0}
 .card{padding:24px;background:#201226;color:#fff6eb;border-radius:28px 7px;overflow-wrap:anywhere}
 .card h2{font-size:27px;margin-bottom:8px}
@@ -44,7 +46,7 @@ footer{border-top:1px solid #cfc6c1;border-bottom:0}
 @media(max-width:720px){.wrap{grid-template-columns:1fr}.card{padding:18px}}
 </style>
 <main>
-<header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>06e &nbsp; / &nbsp; Purple Design System</small></header>
+<header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>07c &nbsp; / &nbsp; Purple Design System</small></header>
 <h1>Übergabe an Claude</h1>
 <p>Wähle dein Design, ergänze den Auftrag und erstelle ein ZIP für genau diese App.</p>
 <div class="wrap">
@@ -54,7 +56,10 @@ footer{border-top:1px solid #cfc6c1;border-bottom:0}
 <small>Noch kein Export? <a href="Chroma_6e.html" target="_blank" rel="noopener">Design konfigurieren ↗</a></small>
 <fieldset><legend>2 · Projektart</legend>
 <div class="row"><label><input type="radio" name="kind" value="existing" checked>Bestehende App</label><label><input type="radio" name="kind" value="new">Neue App</label></div></fieldset>
-<label for="brief">3 · Dein Auftrag <small>(optional)</small></label>
+<fieldset><legend>3 · Vorgehen</legend>
+<label class="approved"><input type="checkbox" id="approved" aria-describedby="plan">Entwurf bereits freigegeben</label>
+<small id="plan" role="status"></small></fieldset>
+<label for="brief">4 · Dein Auftrag <small>(optional)</small></label>
 <textarea rows="5" id="brief" maxlength="12000"></textarea>
 <small id="hint"></small>
 </section>
@@ -82,13 +87,16 @@ const kind=()=>document.querySelector('[name=kind]:checked').value
 let current=null,seq=0
 function display(){
  const modernize=kind()==='existing'
+ el('plan').textContent=el('approved').checked
+  ? 'Claude beginnt direkt mit der Umsetzung und dokumentiert anschliessend das Ergebnis.'
+  : modernize?'Claude zeigt zuerst das bisherige Design und den Entwurf in Hell und Dunkel. Du entscheidest vor dem Umbau.':'Claude zeigt zuerst die Hauptansicht in Hell und Dunkel und wartet auf deine Entscheidung.'
  el('brief').placeholder=modernize?'Welche Ansichten sollen sich ändern? Was muss erhalten bleiben?':'Was soll die App können? Für wen und auf welcher Plattform?'
  el('hint').textContent=modernize?'Zum Beispiel nur die Medienbibliothek und alle bisherigen Tastenkürzel beibehalten.':'Ergänze die wichtigsten Funktionen hier oder im Chat mit Claude.'
  el('status').textContent=''
  el('status').className=''
  el('download').disabled=!current
  el('review').hidden=!current
- el('text').textContent=current?prepare(current,kind(),el('brief').value).text:''
+ el('text').textContent=current?prepare(current,kind(),el('brief').value,el('approved').checked).text:''
  const t=current?.themeTokens[current.theme]
  const colors=t?.colors[current.mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):current.mode]
  el('card').style.backgroundColor=colors?.bg||''
@@ -105,7 +113,7 @@ function display(){
 }
 el('profile').onchange=async e=>{
  const file=e.target.files[0],request=++seq
- current=null;display()
+ current=null;el('approved').checked=false;display()
  if(!file)return
  try{
   if(file.size>2000000)throw Error('Datei zu gross.')
@@ -114,16 +122,17 @@ el('profile').onchange=async e=>{
   current=checkProfile(JSON.parse(raw));display()
  }catch(err){
   if(request!==seq)return
-  current=null;display()
+  current=null;el('approved').checked=false;display()
   el('status').className='error'
   el('status').textContent=(err instanceof SyntaxError?'Ungültige JSON-Datei.':err.message)+' Bitte wähle einen aktuellen Projektexport.'
  }
 }
-document.querySelectorAll('[name=kind]').forEach(r=>r.onchange=display)
+document.querySelectorAll('[name=kind]').forEach(r=>r.onchange=()=>{el('approved').checked=false;display()})
 el('brief').oninput=display
+el('approved').onchange=display
 el('download').onclick=()=>{
  if(!current)return
- const result=prepare(current,kind(),el('brief').value)
+ const result=prepare(current,kind(),el('brief').value,el('approved').checked)
  const a=document.createElement('a')
  const url=URL.createObjectURL(archive(result.files))
  a.href=url;a.download=result.filename;document.body.append(a);a.click();a.remove()
