@@ -1,71 +1,67 @@
 ![Chroma – Purple Design System (PDS)](assets/brand/chroma-banner.png)
 
-Chroma ist das plattformübergreifende Designsystem von PurpleProgrammer. Es verbindet gemeinsame Bedienmuster mit wechselbaren Themes für jede App.
+[![Chroma-Tests auf main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Version 1.0 in Vorbereitung](https://img.shields.io/badge/Version_1.0-in_Vorbereitung-7041a5)](CHANGELOG.md)
 
-[Logo und Banner · Chromatic Bloom](assets/brand/)
+**Chroma gibt deinen Apps eine gemeinsame Designsprache.**  
+Du bestimmst pro App, welche Themes zur Auswahl stehen. Hell, Dunkel und System bleiben unabhängig davon wählbar.
 
-## Design-Grundlagen · Entwurf 0.2
+[Themes](#eine-ansicht-sechs-themes) · [Schnelleinstieg](#schnelleinstieg) · [Mit Claude arbeiten](#mit-claude-arbeiten) · [Web und Rust](#web-und-rust) · [Änderungen](#änderungen)
 
-[Gestaltungsregeln](foundations/) · [Werte für Claude und Apps](foundations/tokens.json) · [Vorschau](foundations/preview.html)
+## Eine Ansicht, sechs Themes
 
-Die Vorschau zeigt dieselbe Dateiliste mit drei Schriftprofilen, verschiedenen Formen, Abständen und Eingabearten. Hinweise zum Öffnen stehen in den Gestaltungsregeln.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/themes-dunkel.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/themes-hell.png">
+  <img alt="Musikplayer Nachtzug in Chroma Bloom, Ember, Jade, Monochrome, Nebula und Parchment" src="assets/readme/themes-hell.png" width="100%">
+</picture>
 
-## Chroma 1.0 · Freigegebene Theme-Auswahl
+[Hell vergrössern](assets/readme/themes-hell.png) · [Dunkel vergrössern](assets/readme/themes-dunkel.png) · [Themes vergleichen](themes/)
 
-[Sechs Themes in Hell und Dunkel](themes/) · [Interaktive Albumansicht](themes/vergleich.html)
+Wählst du nur Jade, entfällt der Theme-Wechsel in der App. Gibst du zusätzlich Ember frei, erscheinen genau diese beiden Themes zur Auswahl.
 
-![Chroma Bloom, Jade, Parchment, Ember, Monochrome und Nebula](themes/paletten.svg)
+[Komponenten](components/) · [Gestaltungsgrundlagen](foundations/) · [Logo und Banner](assets/brand/)
 
-## Schritt 4a · Bedienelemente · freigegeben
+## Schnelleinstieg
 
-[Klar, Studio und Blütenblatt](components/) · [Interaktive Vorschau](components/bedienelemente.html)
+[Chroma als ZIP herunterladen](https://github.com/PurpleProgrammer/Chroma/archive/refs/heads/main.zip) und entpacken. Öffne `preferences/index.html` lokal im Browser.
 
-## Schritt 4b · Eingabefelder · freigegeben
+1. Gib den App-Namen ein und wähle das Start-Theme.
+2. Wähle den Stil der Bedienelemente. Ergänze bei Bedarf weitere Themes und eigene App-Farben.
+3. Klicke auf **Vorschau als JSON herunterladen**. Die Datei enthält deine [Designauswahl](preferences/) für dieses Projekt.
 
-[Interaktive Playlist-Vorschau](components/eingabefelder.html) · [Vier Varianten im Vergleich](components/eingabefelder.svg)
+## Mit Claude arbeiten
 
-## Schritt 4c · Navigation · freigegeben
+Erstelle das Übergabepaket einmal im entpackten Chroma-Ordner. Dafür brauchst du Python 3 und Node.js.
 
-[Interaktive Musikbibliothek](components/navigation.html) · [Blütenblatt, Fächer und vier Tab-Stile](components/navigation.svg)
+```sh
+python3 handoff/build.py
+```
 
-## Schritt 4d · Dialoge und Rückmeldungen · freigegeben
+1. Entpacke `Chroma_Claude_Handoff.zip` und öffne `START.html`.
+2. Lade deine JSON-Datei, wähle eine neue oder bestehende App und beschreibe kurz dein Vorhaben.
+3. Lade das Projekt-ZIP herunter und gib es Claude zusammen mit dem folgenden Auftrag. Bei einer bestehenden App braucht Claude auch Zugriff auf den Quellcode.
 
-[Interaktiver Album-Download](components/rueckmeldungen.html) · [Vier Ladeanzeigen im Vergleich](components/rueckmeldungen.svg)
+> Lies AUFTRAG.md, chroma-project.json und Chroma/CLAUDE.md. Folge dem vereinbarten Vorgehen und verwende nur die freigegebenen Themes. Prüfe die Umsetzung mit ABNAHME.md und melde mir Änderungen, Tests und offene Punkte.
 
-## Schritt 4e · Listen, Karten und Tabellen · freigegeben
+Standardmässig zeigt Claude dir zuerst die wichtigste Ansicht in Hell und Dunkel und wartet auf deine Freigabe. Wenn du diese Ansicht schon geprüft hast, wähle beim Erstellen des Auftrags «Entwurf bereits freigegeben».
 
-[Interaktive Medienbibliothek](components/medienbibliothek.html) · [Liste und Kacheln im Vergleich](components/medienbibliothek.svg)
+[Anleitung zur Übergabe](handoff/) · [Regeln für Claude](CLAUDE.md) · [Abnahme](handoff/acceptance.md)
 
-## Schritt 5 · Designwechsel und Personalisierung · freigegeben
+## Web und Rust
 
-[Interaktive Designauswahl](preferences/index.html) · [Einstellungen für Claude und Rust](preferences/) · [Vergleichsgrafik](preferences/preview.svg)
+Die [Design-Tokens](tokens/) liefern die gemeinsamen Werte für beide Plattformen. Wähle den Adapter passend zur Oberfläche deiner App.
 
-Der Konfigurator zeigt die sechs Themes alphabetisch. Der JSON-Export enthält standardmässig nur das gewählte Start-Theme. Eine App bietet den Theme-Wechsel nur an, wenn für sie weitere Themes ausdrücklich ausgewählt wurden.
+- [Web und Tauri](integrations/web/) für HTML-Oberflächen
+- [Rust mit egui](integrations/egui/) für native Oberflächen
 
-## Schritt 6a · Implementierungsanleitung für Claude · freigegeben
+[Einbindung und Tests](integrations/) · [Beispielprofil](tokens/example.json)
 
-Gib Claude Zugriff auf das Chroma-Repository und den JSON-Projektexport aus der [Designauswahl](preferences/). Für eine bestehende App kannst du diesen Auftrag verwenden.
+## Änderungen
 
-> Gestalte die bestehende App mit Chroma. Lies zuerst die [CLAUDE.md](CLAUDE.md) im Chroma-Repository und verwende den beigefügten JSON-Projektexport. Erhalte die Funktionen und die Marke der App. Implementiere nur die freigegebenen Themes und prüfe die Darstellung in Hell und Dunkel.
+### 1.0 · In Vorbereitung
 
-## Schritt 6b · Design-Tokens und Komponentenregeln · freigegeben
+- Claude zeigt vor der Umsetzung eine Vorschau in beiden Modi.
+- Jade hat überarbeitete Kontraste für Bedienelemente.
+- GitHub Actions prüft die Übergabe an Claude sowie die Web- und Rust-Adapter.
 
-[Aufbau und Verwendung](tokens/) · [Theme-Werte](tokens/themes.json) · [Komponenten](tokens/components.json) · [Beispiel-Export](tokens/example.json)
-
-Die [Designauswahl](preferences/) exportiert jetzt auch die aufgelösten Farbrollen und Komponentenregeln der ausgewählten Themes.
-
-## Schritt 6c · Framework-Integration · freigegeben
-
-[Einbindung und Tests](integrations/) · [Web und Tauri](integrations/web/) · [Rust und egui](integrations/egui/)
-
-## Schritt 6d · Übergabepaket für Claude · Entwurf
-
-[Anleitung und Paketbau](handoff/) · [Neue App](handoff/new.md) · [Bestehende App](handoff/existing.md) · [Abnahme](handoff/acceptance.md)
-
-Mit `python3 handoff/build.py` das wiederverwendbare ZIP erstellen. Nach dem Entpacken START.html öffnen und mit einem Projektexport ein eigenes ZIP für die Ziel-App erzeugen.
-
-## Schritt 6e · App-Farben · freigegeben
-
-[Konfigurator](preferences/index.html) · [Anleitung und JSON-Format](preferences/README.md) · [Claude-Übergabe](handoff/)
-
-Wähle «App-Farben» und dann «Renovo-Beispiel laden» für den Praxistest. Neue Projekte starten ohne zusätzliche Farben.
+[Changelog](CHANGELOG.md) · [Entwicklungsversion](VERSION) · [Testläufe](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml)

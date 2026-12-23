@@ -1,6 +1,6 @@
 # Chroma · Design-Grundlagen
 
-**Entwurf 0.2 zur Auswahl.** [tokens.json](tokens.json) enthält die gemeinsamen Werte. [preview.html](preview.html) zeigt die Auswirkungen auf eine Dateiliste. Für die lokale Vorschau im Projektordner `python -m http.server 8000 --bind 127.0.0.1` starten und [Vorschau öffnen](http://127.0.0.1:8000/foundations/preview.html).
+[tokens.json](tokens.json) enthält die gemeinsamen Werte. [preview.html](preview.html) zeigt die Auswirkungen auf eine Dateiliste. Für die lokale Vorschau im Projektordner `python -m http.server 8000 --bind 127.0.0.1` starten und [Vorschau öffnen](http://127.0.0.1:8000/foundations/preview.html).
 
 ## Was eine App übernimmt
 
@@ -54,9 +54,9 @@ Ein Profil je Theme, identisch in Hell und Dunkel. Kreise bleiben für runde Mot
 1. JSON als versionierte Quelle verwenden. In Rust etwa mit typisierten Strukturen und serde einlesen oder beim Build generieren. Unbekannte Profilnamen auf defaults zurückführen. Unvollständige Werte beim Build melden.
 2. Geräteprofil bestimmen. App-Vorgaben und Theme laden, dann persönliche Dichte, Modus und Bedienhilfen anwenden. Mindestgrössen zuletzt prüfen. Farben, Form und Titelstil dürfen sich mit dem Theme ändern. Dichte, Eingabeart und Schriftvergrösserung bleiben unabhängig.
 3. Theme und Modus getrennt speichern. Bei Systemmodus auf Änderungen reagieren. Beim Wechsel alle Werte gemeinsam aktualisieren und Fokus, Scrollposition, Eingaben und Auswahl bewahren.
-4. Vor Freigabe mit langen deutschen Beschriftungen, 200 % Schrift, Tastatur, Touch, TV, reduzierter Bewegung und beiden Helligkeitsmodi testen. Die Vorschau nutzt eine neutrale Beispielpalette. Verbindliche Farbwerte folgen erst in Schritt 3.
+4. Vor Freigabe mit langen deutschen Beschriftungen, 200 % Schrift, Tastatur, Touch, TV, reduzierter Bewegung und beiden Helligkeitsmodi testen. Die Vorschau nutzt eine neutrale Beispielpalette. Die verbindlichen Farbwerte stehen in den [Theme-Definitionen](../tokens/themes.json).
 
-## Persönliche Darstellung · freigegeben
+## Persönliche Darstellung
 
 Themes dürfen eigene Formen und Schriftvorgaben mitbringen. Nutzer können Schriftprofil, Form und Dichte unabhängig wählen. Jede Option bietet „Vom Theme übernehmen“. Nur explizite Abweichungen speichern und beim Themewechsel behalten. Beim Zurücksetzen einer einzelnen Option bleibt die übrige Auswahl erhalten. Priorität von niedrig nach hoch ist Systemstandard, App-Vorgabe, Theme, persönliche Auswahl, Anforderungen an die Bedienbarkeit.
 

@@ -1,8 +1,8 @@
-# Bedienelemente
+# Komponenten
 
-## 4a · Bedienelemente
+## Bedienelemente
 
-**Stand 4a** · A, B und C bleiben wählbar. C ist der Favorit. Fächer ist die optionale Untervariante von C für Chroma Bloom. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Die sechs Themes bleiben unverändert.
+Klar (A), Studio (B) und Blütenblatt (C) sind wählbar. Fächer ist die optionale Untervariante von C für Chroma Bloom. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Die sechs Themes bleiben unverändert.
 
 ![Vereinfachte Gegenüberstellung mit Chroma Bloom im Dunkelmodus](vergleich.svg)
 
@@ -35,7 +35,7 @@ Fächer ist ausschliesslich bei Chroma Bloom und nur nach bewusster Auswahl verf
 
 Die Regeln stehen in [control-styles.json](control-styles.json). Fächer als Variante von Blütenblatt speichern. Beim Verlassen von Chroma Bloom gilt für C wieder Standard. Die Vorschau merkt sich die explizite Wahl für Bloom bis zum Neuladen. Die Ansicht «Beide vergleichen» ist nur für die Vorschau bestimmt. Ein Wechsel verändert weder Formulardaten noch die übernommene Auswahl.
 
-## 4b · Eingabefelder · freigegeben
+## Eingabefelder
 
 Die [interaktive Vorschau](eingabefelder.html) zeigt sieben Feldtypen beim Bearbeiten einer MiiM-Playlist. Die Eingaben gelten für alle sichtbaren Varianten. Das Passwort lässt sich in jeder Ansicht einzeln einblenden. Bitte nur Testdaten verwenden.
 
@@ -48,17 +48,17 @@ Die [interaktive Vorschau](eingabefelder.html) zeigt sieben Feldtypen beim Bearb
 
 D bleibt eine optionale Variante von C für Chroma Bloom. Alle Varianten behalten ihre Feldtypen. Für das Auswahlmenü und seine Optionen gelten immer die Text- und Feldfarben des aktiven Themes. Der helle Hover-Hintergrund der Werkzeugleiste bleibt auf diese Leiste beschränkt.
 
-### Chroma Bloom · Farbentwurf für 4b
+### Chroma Bloom · Farben der Eingabefelder
 
 Sechs Farben verbinden Beschriftung, Kontur und Fokus der jeweiligen Feldgruppe. Im hellen Modus sind die Akzente dunkler. Die MiiM-Wellenform trägt alle sechs Farben. In D lässt sich in der Vorschau unter «Logo D» auch die originale Chroma-Blüte auswählen. Die Auswahl dient dem Vergleich. Die übrigen Themes und die zentralen Farbwerte bleiben unverändert.
 
 Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf teilen sich sechs Farbstopps. Die Mitte des Blatts bestimmt den Farbwert über die gesamte nutzbare Strecke, auch bei Tastatur- und Zahleneingabe.
 
-### Jade Hell · Variante B · freigegeben
+### Jade Hell · Variante B
 
 [Vergleich in Blütenblatt](jade-hell.svg). In Jade Hell übernimmt nur der gefüllte Teil der Reglerspur das bestehende Gold (#C2A15A). Die 6 px hohe Füllung erhält innen eine 1 px breite Kontur in Jadegrün (#0F3B2E). Der Griff bleibt dunkelgrün. Jade Dunkel und alle übrigen Farben bleiben unverändert.
 
-## 4c · Navigation · freigegeben
+## Navigation
 
 [Interaktive Musikbibliothek](navigation.html) · Nach dem Herunterladen des Repos lokal im Browser öffnen. Alle Ansichten verwenden denselben Navigationsverlauf und dieselben Beispieldaten.
 
@@ -74,7 +74,7 @@ A markiert den aktiven Tab mit einer Linie. B nutzt eine vertiefte Schalterleist
 
 In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und der unteren Navigation. Bei D trägt auch die Beschriftung jedes Ziels dessen Farbe. Albumtitel, Tabs, Songtitel, Menü und Blättern nutzen die Bloom-Palette. Die Zeilen behalten neutrale Zusatzangaben. Die aktive Auswahl bleibt durch Form und Schriftstärke erkennbar.
 
-## 4d · Dialoge und Rückmeldungen · freigegeben
+## Dialoge und Rückmeldungen
 
 [Download von «Nachtfahrt» ausprobieren](rueckmeldungen.html). Die Simulation verwendet keine Netzwerkverbindung. Alle sichtbaren Varianten teilen sich Fortschritt und Zustand. Beim Wechsel von Theme oder Stil bleibt der Download erhalten.
 
@@ -87,7 +87,7 @@ In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und 
 
 A nutzt einen Ring, B eine Pegelanzeige und C eine pulsierende Blüte. D bleibt eine optionale Untervariante von C für Chroma Bloom. Das Blatt auf der Fortschrittsleiste übernimmt dort den Farbton an seiner Position. Bei reduzierter Bewegung entfallen die wiederholten Animationen. Balken und Prozentwert bleiben sichtbar.
 
-## 4e · Listen, Karten und Tabellen · freigegeben
+## Listen, Karten und Tabellen
 
 Bei Tastaturfokus erhält die aktive Seitenzahl einen inneren 2-px-Rahmen in der aktuellen Textfarbe. Auf der Primärfläche gilt dafür `onPrimary`. Bei Hover folgt der Rahmen der geänderten Beschriftungsfarbe.
 

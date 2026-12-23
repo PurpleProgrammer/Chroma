@@ -1,6 +1,6 @@
 # Chroma 1.0 · Theme-Auswahl
 
-Schritt 3 ist abgeschlossen. Die sechs Gestaltungsrichtungen und ihre beiden Modi sind festgelegt. Die Vorschau dient als visuelle Referenz. Die vollständige Komponentenbibliothek und die Integration in Apps folgen separat.
+Die sechs Gestaltungsrichtungen und ihre beiden Modi sind festgelegt. Die Vorschau dient als visuelle Referenz. Siehe auch [Komponenten](../components/) und [Integration in Apps](../integrations/).
 
 ![Alle sechs Themes in Hell und Dunkel](paletten.svg)
 

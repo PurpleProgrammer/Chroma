@@ -1,4 +1,4 @@
-# Schritt 5 · Designwechsel und Personalisierung · freigegeben
+# Designwechsel und Personalisierung
 
 [Designauswahl](index.html) im lokal heruntergeladenen Projekt öffnen. Bei Bedarf im Projektstamm `python -m http.server 8000 --bind 127.0.0.1` ausführen und die [lokale Vorschau](http://127.0.0.1:8000/preferences/) aufrufen. Die MiiM-Ansicht ist eine Demo. Die Einstellungen der installierten Apps bleiben unberührt.
 
@@ -20,7 +20,7 @@ Der Konfigurator zeigt alle sechs Themes alphabetisch. Die App erhält standardm
 Der Export enthält das v1-Profil und zusätzliche Projektfelder. Für Claude und die App gilt Folgendes.
 
 - Nur die Kennungen aus `allowedThemes` implementieren. `theme` ist das Start-Theme. Bei nur einem Eintrag die Theme-Auswahl ausblenden. Bei mehreren Einträgen nur diese anbieten. `showThemePicker` gibt diesen Zustand an. Die Hell-Dunkel-Einstellung ist unabhängig davon.
-- `themeTokens` enthält nur die gewählten Themes mit Hell- und Dunkelfarben, effektivem Schriftprofil, Radien und passender Variante. Fächer ist exklusiv für Bloom. Schriftdateien aus dem Projekt einbinden. `spacing` und `motion` liefern Abstände und Übergänge. Die Komponenten aus den Schritten 4a bis 4e dienen als Umsetzungsreferenz.
+- `themeTokens` enthält nur die gewählten Themes mit Hell- und Dunkelfarben, effektivem Schriftprofil, Radien und passender Variante. Fächer ist exklusiv für Bloom. Schriftdateien aus dem Projekt einbinden. `spacing` und `motion` liefern Abstände und Übergänge. Die [Komponenten](../components/) dienen als Umsetzungsreferenz.
 - Bei einer alten, nicht mehr verfügbaren Auswahl zum Start-Theme der App zurückkehren. Eine fehlerhafte Projektdatei als Konfigurationsfehler behandeln. Das Projektprofil getrennt von persönlichen Laufzeiteinstellungen halten.
 
 ## Integration für Claude
@@ -50,11 +50,11 @@ Das [Rust-Beispiel](rust/src/lib.rs) verwendet serde und serde_json. Es ist unab
 - Bei Übernahme `export()` ausführen, das Ergebnis im Konfigurationsbereich der App speichern und bei Erfolg den Entwurf aktivieren. Dateispeicherung und Anbindung an das UI übernimmt die jeweilige App.
 - Die Logik der HTML-Demo lässt sich mit `node preferences/test.cjs` im Projektstamm testen. Der Test simuliert DOM, Systemmodus und Browserspeicher. Die Rust-Tests laufen mit `cargo test --manifest-path preferences/rust/Cargo.toml`.
 
-## Ergänzung aus Schritt 6b
+## Design-Tokens im Export
 
 Neue App-Exporte enthalten zusätzlich [Design-Tokens und Komponentenregeln](../tokens/README.md). Die Referenz unter `themeTokens[id].components` gilt jeweils für das aktive Theme. Das lokale Profil bleibt unverändert.
 
-## Schritt 6e · App-Farben
+## App-Farben
 
 Öffne «App-Farben» und wähle «Farbe hinzufügen». Für einen Probelauf lädt «Renovo-Beispiel laden» Monochrome in Dunkel mit dem Stil Klar und der Textrolle `changedText`. Die Dateivorschau ist ein Beispiel für alle Projekte. Das Laden ersetzt den aktuellen Entwurf. App-Farben sind nur bis zum Neuladen verfügbar. Sichere sie über den JSON-Export.
 

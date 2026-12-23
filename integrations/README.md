@@ -1,6 +1,6 @@
-# Schritt 6c · Chroma in einer App einsetzen
+# Chroma in einer App einsetzen
 
-Die Adapter verwenden das Projektformat v1 mit Design-Tokens 1.0.0 aus [Schritt 6b](../tokens/README.md). Die Beispiele betreffen nur Chroma. Änderungen an Renovo und NuAmp erfolgen separat im jeweiligen Projekt.
+Die Adapter verwenden das Projektformat v1 mit Design-Tokens 1.0.0 aus der [Token-Referenz](../tokens/README.md).
 
 | Ziel | Einstieg | Aufgabe der App |
 | --- | --- | --- |
@@ -89,4 +89,4 @@ cargo test --manifest-path preferences/rust/Cargo.toml
 cargo test --manifest-path integrations/egui/Cargo.toml
 ```
 
-Die Node-Tests verwenden ein simuliertes DOM. Zusätzlich im Zielsystem prüfen, ob die Schrift verfügbar ist, der Tastaturfokus erhalten bleibt und ein Wechsel zwischen Hell und Dunkel alle Fenster erfasst. Die Einzel-App-Abnahme gehört zu Schritt 6e.
+Die Node-Tests verwenden ein simuliertes DOM. Zusätzlich im Zielsystem prüfen, ob die Schrift verfügbar ist, der Tastaturfokus erhalten bleibt und ein Wechsel zwischen Hell und Dunkel alle Fenster erfasst. Nutze dafür die [Abnahmecheckliste](../handoff/acceptance.md).
