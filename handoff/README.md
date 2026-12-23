@@ -1,33 +1,27 @@
-# Übergabe an Claude
+# Claude handoff
 
-Das wiederverwendbare Paket enthält drei lokale HTML-Dateien. Entpacke das ZIP vollständig und öffne **START.html** im Browser. Ein GitHub-Zugang ist für die Übergabe nicht erforderlich.
+Extract the entire kit and open **START.html** in a browser. The three pages work offline without a GitHub account.
 
-1. **Design wählen.** Öffne den Konfigurator über START.html oder direkt über Chroma_6e.html. Wähle den App-Namen, das Start-Theme und bei Bedarf weitere Themes. Lade die Vorschau als JSON herunter. Wenn du bereits einen aktuellen JSON-Export hast, verwende ihn direkt.
-2. **Auswahl prüfen.** Optional kannst du den Export in Chroma_6c.html an einer Dateiliste ausprobieren. Diese Demo verändert keine Dateien.
-3. **Auftrag erstellen.** Lade die JSON-Datei in START.html, wähle die Projektart und ergänze deine Anforderungen. Standardmässig zeigt Claude zuerst die wichtigste Ansicht in Hell und Dunkel. Erst nach deiner Entscheidung beginnt die vollständige Umsetzung. Wähle «Entwurf bereits freigegeben» für eine direkte Umsetzung, wenn du die Zielansicht bereits beurteilt hast. Die Option wird beim Wechsel der Datei oder Projektart zurückgesetzt. Unter «Auftrag vorab lesen» siehst du den Auftrag vor dem Download. Das ZIP entsteht im Browser. Eine Internetverbindung wird dafür nicht benötigt.
-4. **Übergeben.** Gib Claude das neu erzeugte Projekt-ZIP. Bei einer bestehenden App braucht Claude ausserdem Zugang zum Quellcode der Ziel-App. Falls dein Werkzeug keine ZIP-Dateien liest, entpacke das Projekt-ZIP in einen eigenen Ordner neben dem App-Projekt und verweise darauf.
+1. **Configure design** opens Configurator.html. Choose an app name, initial theme and optional alternatives. Download the preview as JSON or reuse an existing current project export.
+2. **Test JSON in the sample app** opens Preview.html. Check the profile on a simulated file list. Your files stay untouched.
+3. Load the JSON in START.html. Choose the project type and add requirements. Claude normally previews the key view in light and dark modes before implementation. Use **Design already approved** only after reviewing the design. Changing the file or project type clears approval. Inspect **Preview brief** before creating the ZIP locally.
+4. Give Claude the generated project ZIP and source access for an existing app. If ZIP import is unavailable, extract it beside the target repository and point Claude to that folder. Keep both projects separate.
 
-## Kopiervorlage
+## Suggested prompt
 
-> Lies AUFTRAG.md, chroma-project.json und Chroma/CLAUDE.md aus dem Übergabepaket. Folge dem Abschnitt «Vorgehen» in AUFTRAG.md. Verwende ausschliesslich die für diese App freigegebenen Themes. Prüfe die Umsetzung mit ABNAHME.md und melde mir Änderungen, Tests und offene Punkte.
+> Read BRIEF.md, chroma-project.json and Chroma/CLAUDE.md. Follow the Workflow section of BRIEF.md. Use only approved themes, verify the implementation against ACCEPTANCE.md and report changes, tests and open questions.
 
-## Was Claude erhält
+## Project contents
 
-- AUFTRAG.md mit der gewählten Vorlage und deinen Angaben
-- chroma-project.json mit der vollständigen Auswahl aus dem Konfigurator
-- ABNAHME.md mit den Prüfungen für die Ziel-App
-- Chroma/ mit Anleitung, Komponenten, Schriften, Lizenzen, Design-Tokens, Web- und Rust-Adaptern sowie Tests
+- BRIEF.md contains your selected template and requirements.
+- chroma-project.json defines the app's allowed choices.
+- ACCEPTANCE.md lists checks and the final report format.
+- Chroma/ includes documentation, components, licensed fonts, tokens, adapters and tests.
 
-Die Referenz enthält alle sechs Themes, damit dieselben Beispiele und Tests offline nutzbar bleiben. Nur chroma-project.json bestimmt, was in die Ziel-App darf. Chroma/tokens/example.json ist ein Testprofil. Lege die Übergabe getrennt von der Ziel-App ab, um bestehende Projektdateien und Anweisungen zu schützen.
+The reference catalog includes all six themes for offline examples and tests. Only chroma-project.json defines the target app. Chroma/tokens/example.json is test data.
 
-Der Paketbau benötigt Python 3 und Node.js. Die Übergabeseite selbst läuft im Browser ohne Installation. Für Builds der Ziel-App gelten deren eigene Abhängigkeiten.
+Under App colors, load the Renovo example to try a custom role. The preview shows changedText in the file list. Verify other roles in the configurator.
 
-Im Stammverzeichnis des Chroma-Repos ausführen.
+## Rebuild from source
 
-```sh
-python3 handoff/build.py
-```
-
-Der Build prüft die Token-Synchronisierung, erzeugt die drei HTML-Dateien, testet die Übergabe und schreibt Chroma_Claude_Handoff.zip. Die Vorlagendatei start.html im Quellordner ist erst nach dem Build mit den Referenzen befüllt.
-
-Im Konfigurator kannst du «App-Farben» öffnen und das Renovo-Beispiel laden. Die Übergabe enthält alle definierten Rollen in der Projektdatei. Die Test-App zeigt die Textrolle `changedText` in der Dateiliste. Prüfe weitere Rollen direkt im Konfigurator.
+Run `python3 handoff/build.py` at the Chroma repository root with Python 3.9+ and Node.js 22. The build checks token synchronization, creates the offline pages, tests both project types and writes Chroma_Claude_Handoff.zip. Open the built START.html. The source template requires embedded references added during the build.

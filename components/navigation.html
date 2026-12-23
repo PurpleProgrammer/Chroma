@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Navigation 4c</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Navigation</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -136,20 +136,20 @@ article button:focus-visible{outline-offset:-2px}
 
 </style>
 <main>
-<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04c &nbsp; / &nbsp; Navigation</span></header>
-<h1>Wege durch die Musikbibliothek</h1>
-<p>Öffne einen Titel, springe über den Pfad zur Sammlung oder füge ein Album über «…» zu den Favoriten hinzu. Alle Ansichten folgen deiner Auswahl.</p>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Navigation</span></header>
+<h1>Explore the music library</h1>
+<p>Open a track, follow the breadcrumb back to your library or use “…” to add an album to favorites. All views follow your selection.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
-<label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
-<label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
-<label>Ansicht <select id="device"><option value="auto">Automatisch</option><option value="mobile">Smartphone</option><option value="wide">Desktop · untereinander</option></select></label>
-<button id="reset">Zurücksetzen</button>
+<label>Mode <select id="mode"><option value="0">Dark</option><option value="1">Light</option></select></label>
+<label>Style <select id="layout"><option value="A">A · Clear</option><option value="B">B · Studio</option><option value="C">C · Petal</option><option value="all" selected>Compare all</option></select></label>
+<label id="variants">Petal <select id="effect"><option value="C">Standard</option><option value="D">Fan</option><option value="CD">Compare both</option></select></label>
+<label>View <select id="device"><option value="auto">Automatic</option><option value="mobile">Smartphone</option><option value="wide">Desktop · stacked</option></select></label>
+<button id="reset">Reset</button>
 </div>
-<div id="notice" class="notice" role="status">Auf schmalen Bildschirmen wandert die Navigation nach unten.</div>
+<div id="notice" class="notice" role="status">Navigation moves to the bottom on narrow screens.</div>
 <div id="board"></div>
-<footer><span>Chroma · Purple Design System</span><span>Beispieldaten · Änderungen gelten bis zum Neuladen.</span></footer>
+<footer><span>Chroma · Purple Design System</span><span>Sample data · Changes last until you reload.</span></footer>
 </main>
 <script>
 const themes=[
@@ -340,19 +340,19 @@ const themes=[
 ]
 const $=id=>document.getElementById(id)
 const board=$('board')
-const variants={A:['Klar','Linie'],B:['Studio','Schalterleiste'],C:['Blütenblatt','Versetzte Kante'],D:['Fächer','Nur Chroma Bloom']}
+const variants={A:['Clear','Outline'],B:['Studio','Switch bar'],C:['Petal','Offset edge'],D:['Fan','Chroma Bloom only']}
 const albums=[
- ['Nachtfahrt','Mira West','2026',['Letztes Licht','Über den Pass','Am Zürichsee']],
- ['Morgenrot','Jan Frei','2025',['Tagwache','Bergwind','Ausblick']],
- ['Gezeiten','Nora Blau','2024',['An der Mole','Salzluft','Heimweg']]
+ ['Night Drive','Mira West','2026',['Last Light','Over the Pass','Lake Zurich']],
+ ['Daybreak','Jan Frei','2025',['Reveille','Mountain Wind','Outlook']],
+ ['Tides','Nora Blau','2024',['On the Pier','Salt Air','Way Home']]
 ]
 const times=['4:12','3:48','5:06']
-const roots=['Start','Sammlung','Favoriten','Warteliste']
+const roots=['Start','Library','Favorites','Queue']
 const symbols={
  Start:'M3 10 12 3 21 10V21H15V14H9V21H3Z',
- Sammlung:'M4 4V20M9 4V20M14 5L20 20',
- Favoriten:'M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z',
- Warteliste:'M3 6H21M3 12H12M3 18H12M16 11L22 15.5 16 20Z',
+ Library:'M4 4V20M9 4V20M14 5L20 20',
+ Favorites:'M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z',
+ Queue:'M3 6H21M3 12H12M3 18H12M16 11L22 15.5 16 20Z',
  back:'M15 5 8 12 15 19',next:'M9 5 16 12 9 19',
  more:'M4 12h.1M12 12h.1M20 12h.1',song:'M9 17V6L20 3V15M9 10L20 7M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  disc:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6'
@@ -397,7 +397,7 @@ function move(key){
  if(a==='fav'||a==='queue'){
   const set=a==='fav'?fav:queue,has=set.has(state.album)
   if(has)set.delete(state.album);else set.add(state.album)
-  return albums[state.album][0]+(has?' entfernt aus ':' hinzugefügt zu ')+(a==='fav'?'Favoriten':'Warteliste')
+  return albums[state.album][0]+(has?' removed from ':' added to ')+(a==='fav'?'Favorites':'Queue')
  }
  return title()
 }
@@ -421,10 +421,10 @@ function render(){
  const [name,artist,year,songs]=albums[detail?album:ids()[0]??0]
  const row=(key,ico,label,sub,end='')=>`<button class="rowbtn" data-go="${key}">${icon(ico)}<span><b class="clip">${label}</b><small class="clip">${sub}</small></span><em>${end}</em>${icon('next')}</button>`
  let content=''
- if(!detail)content=ids().map(i=>row('album-'+i,'disc',albums[i][0],albums[i][1],albums[i][2])).join('')||'<p class="empty">Noch keine Alben. Öffne in der Sammlung ein Album und wähle oben rechts das Menü «…».</p>'
- else if(deep)content=`<p class="empty">${name} · Titel ${track+1} von 3<br>${artist} · ${year} · ${times[track]} min</p>`+row('up','disc','Zum Album',name)
+ if(!detail)content=ids().map(i=>row('album-'+i,'disc',albums[i][0],albums[i][1],albums[i][2])).join('')||'<p class="empty">No albums yet. Open an album in your library and use the “…” menu at the top right.</p>'
+ else if(deep)content=`<p class="empty">${name} · Track ${track+1} of 3<br>${artist} · ${year} · ${times[track]} min</p>`+row('up','disc','Open album',name)
  else if(tab===0)content=songs.map((song,i)=>row('track-'+i,'song',song,artist,times[i])).join('')
- else if(tab===1)content=`<p class="empty">${artist} · ${year}<br>3 Titel · 13:06 min<br>${['Aufnahmen entlang der Gotthardstrecke.','Ein Morgen über den Bündner Alpen.','Drei Stücke von der Atlantikküste.'][album]}</p>`
+ else if(tab===1)content=`<p class="empty">${artist} · ${year}<br>3 tracks · 13:06 min<br>${['Recordings from the Gotthard railway.','Morning over the Grisons Alps.','Three tracks from the Atlantic coast.'][album]}</p>`
  else content=albums.map((a,i)=>i===album?'':row('album-'+i,'disc',a[0],a[1],a[2])).join('')
  const fan='<span class="fan" aria-hidden="true">'+palette[0].map((c,i)=>`<i style="--petal:${c};--angle:${i*25-62}deg"></i>`).join('')+'</span>'
  const wave='<svg viewBox="0 0 40 24" aria-hidden="true">'+[6,13,21,10,16,7].map((h,i)=>`<rect x="${i*7}" y="${12-h/2}" width="4" height="${h}" rx="2" fill="${color(i)}"/>`).join('')+'</svg>'
@@ -434,14 +434,14 @@ function render(){
  <nav class="side" aria-label="Hauptnavigation ${id}"><div class="brand">${wave} MiiM</div>
  ${roots.map((r,i)=>`<button class="nav" ${colors(i+1)} data-go="root-${i}" ${i===root?'aria-current="page"':''}>${icon(r)}${r}</button>`).join('')}</nav>
  <div class="pane"><div class="top">
- <button data-go="back" aria-label="Zurück" ${historyStack.length?'':'disabled'}>${icon('back')}</button>
+ <button data-go="back" aria-label="Back" ${historyStack.length?'':'disabled'}>${icon('back')}</button>
  <nav class="crumb" aria-label="Pfad ${id}">${detail?`<button data-go="root-${root}"><span>${roots[root]}</span></button> / `:''}${deep?`<button data-go="up"><span>${name}</span></button> / `:''}<span aria-current="page">${title()}</span></nav>
- ${detail?`<button class="more" aria-expanded="false" aria-controls="menu${id}" aria-label="Albumaktionen für ${name}" data-go="more">${icon('more')}</button>
- <div class="menu" id="menu${id}" hidden><button data-go="fav">${icon('Favoriten')}${fav.has(album)?'Aus Favoriten entfernen':'Zu Favoriten'}</button><button data-go="queue">${icon('Warteliste')}${queue.has(album)?'Aus Warteliste entfernen':'In die Warteliste'}</button></div>`:''}</div>
- <div class="hero">${artwork(detail?album:ids()[0]??0,p,bloom)}<div><div class="eyebrow">${deep?'TITEL':detail?'ALBUM · '+year:'MiiM'}</div><h2 tabindex="-1">${title()}</h2><small>${detail?artist+' · '+(deep?times[track]:'3 Titel'):ids().length+(ids().length===1?' Album':' Alben')}</small></div></div>
- ${detail&&!deep?`<div class="tabs" role="tablist" aria-label="Album ${id}">${['Titel','Info','Ähnlich'].map((v,i)=>`<button role="tab" class="tab" id="t${id}${i}" aria-controls="rows${id}" aria-selected="${tab===i}" tabindex="${tab===i?0:-1}" data-go="tab-${i}" ${colors(i+3)}>${id==='D'&&tab===i?fan:''}${v}</button>`).join('')}</div>`:''}
+ ${detail?`<button class="more" aria-expanded="false" aria-controls="menu${id}" aria-label="Album actions for ${name}" data-go="more">${icon('more')}</button>
+ <div class="menu" id="menu${id}" hidden><button data-go="fav">${icon('Favorites')}${fav.has(album)?'Remove from favorites':'Add to favorites'}</button><button data-go="queue">${icon('Queue')}${queue.has(album)?'Remove from queue':'Add to queue'}</button></div>`:''}</div>
+ <div class="hero">${artwork(detail?album:ids()[0]??0,p,bloom)}<div><div class="eyebrow">${deep?'TITEL':detail?'ALBUM · '+year:'MiiM'}</div><h2 tabindex="-1">${title()}</h2><small>${detail?artist+' · '+(deep?times[track]:'3 tracks'):ids().length+(ids().length===1?' Album':' Albums')}</small></div></div>
+ ${detail&&!deep?`<div class="tabs" role="tablist" aria-label="Album ${id}">${['Tracks','Info','Similar'].map((v,i)=>`<button role="tab" class="tab" id="t${id}${i}" aria-controls="rows${id}" aria-selected="${tab===i}" tabindex="${tab===i?0:-1}" data-go="tab-${i}" ${colors(i+3)}>${id==='D'&&tab===i?fan:''}${v}</button>`).join('')}</div>`:''}
  <div class="rows" id="rows${id}" ${detail&&!deep?`role="tabpanel" tabindex="0" aria-labelledby="t${id}${tab}"`:''}>${content}</div>
- ${detail?`<nav class="pager" aria-label="Blättern ${id}"><button data-go="prev">${icon('back')}Vorher</button><span>${deep?'Titel':'Album'} ${(deep?track:album)+1} / 3</span><button data-go="next">Weiter${icon('next')}</button></nav>`:''}
+ ${detail?`<nav class="pager" aria-label="Browse ${id}"><button data-go="prev">${icon('back')}Previous</button><span>${deep?'Tracks':'Album'} ${(deep?track:album)+1} / 3</span><button data-go="next">Next${icon('next')}</button></nav>`:''}
  </div></article></section>`).join('')
 }
 function closeMenu(focus=false){
@@ -498,7 +498,7 @@ document.addEventListener('keydown',e=>{
 $('theme').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')
 for(const id of ['theme','mode','device','layout','effect'])$(id).onchange=render
 $('reset').onclick=()=>{
- state=first();historyStack=[];fav=new Set([1]);queue=new Set([2]);$('notice').textContent='Musikbibliothek zurückgesetzt.';render()
+ state=first();historyStack=[];fav=new Set([1]);queue=new Set([2]);$('notice').textContent='Music library reset.';render()
 }
 render()
 </script></html>

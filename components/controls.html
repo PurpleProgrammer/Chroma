@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Bedienelemente 4a</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Controls</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -143,18 +143,18 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 section{container-type:inline-size}
 </style>
 <main>
-<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04a &nbsp; / &nbsp; Bedienelemente</span></header>
-<h1>Bedienelemente</h1>
-<p>Vergleiche die Audioqualität und die Aktionen unterhalb der Auswahl. D ist die exklusive Variante von C für Chroma Bloom. «Vormerken» simuliert die Übernahme. Es werden keine Dateien geladen.</p>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Controls</span></header>
+<h1>Controls</h1>
+<p>Compare audio quality options and the actions below. D is a variation of C exclusive to Chroma Bloom. Queue simulates a download request. No files are downloaded.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
-<label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
-<label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
-<button id="reset">Zurücksetzen</button>
+<label>Mode <select id="mode"><option value="0">Dark</option><option value="1">Light</option></select></label>
+<label>Style <select id="layout"><option value="A">A · Clear</option><option value="B">B · Studio</option><option value="C">C · Petal</option><option value="all" selected>Compare all</option></select></label>
+<label id="variants">Petal <select id="effect"><option value="C">Standard</option><option value="D">Fan</option><option value="CD">Compare both</option></select></label>
+<button id="reset">Reset</button>
 </div>
 <div id="board"></div>
-<footer><span>Mit Tab navigieren, mit der Leertaste umschalten und mit den Pfeiltasten die Qualität wählen.</span><span id="profile"></span></footer>
+<footer><span>Use Tab to navigate, Space to toggle and the arrow keys to select audio quality.</span><span id="profile"></span></footer>
 <div role="status" id="feedback" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
 </main>
 <script>
@@ -345,7 +345,7 @@ const themes=[
   }
 ]
 const $=id=>document.getElementById(id)
-const options=[['A','Klar','Flache Flächen und feine Konturen lassen der Beschriftung Platz.'],['B','Studio','Vertiefte Schalter und fühlbare Kanten erinnern an ein Mischpult.'],['C','Blütenblatt','MP3 und FLAC teilen sich eine Leiste. Der Text auf der Hauptaktion steht mittig.'],['D','Fächer','Zwei separate Felder für MP3 und FLAC, dazu eine versetzte Farbkante an der Hauptaktion.']]
+const options=[['A','Clear','Flat surfaces and fine outlines leave room for labels.'],['B','Studio','Recessed switches and raised edges recall a mixing desk.'],['C','Petal','MP3 and FLAC share a segmented control. The primary action has a centered label.'],['D','Fan','Separate MP3 and FLAC options and an offset color edge on the primary action.']]
 const initial={wifi:true,cover:true,lyrics:false,quality:'flac'}
 let state={...initial,quality:'mp3'},saved=null
 const flower='<span class="fan" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--petal:var(--p${1+Math.floor(i/2)});--angle:${30*i}deg"></i>`).join('')+'</span>'
@@ -353,29 +353,29 @@ const board=$('board')
 $('theme').innerHTML=themes.map((t,i)=>'<option value="'+i+'">'+t.name+'</option>').join('')
 board.innerHTML=options.map(([id,name,description])=>`
 <section class="${id}" data-id="${id}" aria-label="${name}">
-<div class="caption">${id+' · '+name}<span>${id==='D'?'Variante von C':id==='C'?'Standard':''}</span></div>
+<div class="caption">${id+' · '+name}<span>${id==='D'?'Variation of C':id==='C'?'Standard':''}</span></div>
 <p>${description}</p>
 <article>
 <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9H4V15H1ZM6 4H9V20H6ZM11 1H14V23H11ZM16 6H19V18H16ZM21 9H24V15H21Z"/></svg>MiiM &nbsp; / &nbsp; OFFLINE${id==='D'?flower:''}</div>
-<h2>Nachtzug</h2><div class="subtitle">Elin Roth · 3 Titel · 12:06</div>
-<div class="row rule"><label><span>Nur im WLAN laden</span><span class="lever"><input type="checkbox" role="switch" data-key="wifi">${id==='D'?flower:''}</span></label></div>
-<fieldset><legend>Zusätzlich speichern</legend>
-<label><input type="checkbox" data-key="cover">${id==='D'?flower:''}Albumcover</label>
-<label><input type="checkbox" data-key="lyrics">${id==='D'?flower:''}Songtexte</label>
-<label><input type="checkbox" disabled>Booklet · nicht verfügbar</label></fieldset>
-<fieldset><legend>Audioqualität</legend><div class="radio">
+<h2>Night Train</h2><div class="subtitle">Elin Roth · 3 tracks · 12:06</div>
+<div class="row rule"><label><span>Wi-Fi only</span><span class="lever"><input type="checkbox" role="switch" data-key="wifi">${id==='D'?flower:''}</span></label></div>
+<fieldset><legend>Also save</legend>
+<label><input type="checkbox" data-key="cover">${id==='D'?flower:''}Album art</label>
+<label><input type="checkbox" data-key="lyrics">${id==='D'?flower:''}Lyrics</label>
+<label><input type="checkbox" disabled>Booklet · unavailable</label></fieldset>
+<fieldset><legend>Audio quality</legend><div class="radio">
 <label><input type="radio" name="quality-${id}" value="mp3" data-key="quality">MP3</label>
 <label><input type="radio" name="quality-${id}" value="flac" data-key="quality">FLAC</label>
 </div></fieldset>
-<div class="actions rule"><button type="button" data-action="undo">Verwerfen</button><button type="button" class="primary" data-action="save">Vormerken</button></div>
+<div class="actions rule"><button type="button" data-action="undo">Discard</button><button type="button" class="primary" data-action="save">Queue</button></div>
 <output aria-live="off"></output>
 </article></section>`).join('')
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 function sync(){
  const applied=equal(state,saved)
- const msg=(applied?'Vorgemerkt':'Auswahl')+' · '+state.quality.toUpperCase()+' · '+(state.wifi?'nur WLAN':'alle Netze')+' · '+(+state.cover + +state.lyrics)+' Extras'
+ const msg=(applied?'Queued':'Selection')+' · '+state.quality.toUpperCase()+' · '+(state.wifi?'Wi-Fi only':'any network')+' · '+(+state.cover + +state.lyrics)+' Extras'
  board.querySelectorAll('[data-key]').forEach(i=>{i.checked=i.type==='radio'?i.value===state.quality:state[i.dataset.key]})
- board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.textContent=(applied?'Vorgemerkt':'Vormerken')})
+ board.querySelectorAll('[data-action="save"]').forEach(b=>{b.disabled=applied;b.textContent=(applied?'Queued':'Queue')})
  board.querySelectorAll('[data-action="undo"]').forEach(b=>b.disabled=equal(state,saved||initial))
  board.querySelectorAll('output').forEach(o=>o.textContent=msg)
  $('feedback').textContent=msg

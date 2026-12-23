@@ -1,14 +1,14 @@
 {
   "styles": [
-    {"id":"clear","label":"Klar"},
+    {"id":"clear","label":"Clear"},
     {"id":"studio","label":"Studio"},
     {
       "id":"petal",
-      "label":"Blütenblatt",
+      "label":"Petal",
       "defaultVariant":"standard",
       "variants":[
         {"id":"standard","label":"Standard"},
-        {"id":"fan","label":"Fächer","onlyThemes":["chroma-bloom"],"optIn":true,"fallback":"standard","reducedMotion":"instant"}
+        {"id":"fan","label":"Fan","onlyThemes":["chroma-bloom"],"optIn":true,"fallback":"standard","reducedMotion":"instant"}
       ]
     }
   ],

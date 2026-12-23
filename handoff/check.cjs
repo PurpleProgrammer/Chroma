@@ -16,41 +16,44 @@ const page=(name,extra={})=>{
  return code=>vm.runInContext(code,context)
 }
 async function run(){
- const config=page('Chroma_6e.html')
+ const config=page('Configurator.html')
  const start=page('START.html')
+ for (const file of ['START.html','Preview.html','Configurator.html']) assert(read(file).includes('<html lang="en"'))
+ for (const file of ['Preview.html','Configurator.html']) assert(read('START.html').includes('href="'+file+'"'))
+ assert(read('Configurator.html').includes('Download preview as JSON'))
  assert(nodes.download.disabled)
  for(const kind of ['existing','new']){
   const sample=config(kind==='existing'?
     "($('exampleX').onclick(),(()=>{const p=project();bundleX(p);return p})())":
-    "buildProject({...defaults,variant:'fan'},['jade'],'Neue App')")
+    "buildProject({...defaults,variant:'fan'},['jade'],'New app')")
   kindInput.value=kind
   nodes.approved.checked=true
   const data=JSON.stringify(sample)
   await nodes.profile.onchange({target:{files:[{size:data.length,text:async()=>data}]}})
   assert(!nodes.download.disabled)
   assert.equal(nodes.approved.checked,false)
-  nodes.brief.value='Prüfung · über den Pass'
+  nodes.brief.value='Review · Zürich to Milan'
   nodes.brief.oninput()
-  assert.match(nodes.text.textContent,/warte vor der vollständigen Umsetzung/)
+  assert.match(nodes.text.textContent,/wait for my decision before implementation/)
   nodes.approved.checked=true
   nodes.approved.onchange()
   const direct=start("prepare(current,kind(),el('brief').value,true)")
   assert.equal(nodes.text.textContent,direct.text)
-  assert.match(direct.text,/Setze den Auftrag direkt um/)
-  assert(!direct.text.includes('warte vor der vollständigen Umsetzung'))
-  assert.match(direct.files['ABNAHME.md'],/## Abschlussbericht/)
-  assert.match(direct.files['ABNAHME.md'],/Drag-and-drop/)
+  assert.match(direct.text,/Proceed with implementation/)
+  assert(!direct.text.includes('wait for my decision before implementation'))
+  assert.match(direct.files['ACCEPTANCE.md'],/## Final report/)
+  assert.match(direct.files['ACCEPTANCE.md'],/Drag-and-drop/)
   assert.deepEqual(JSON.parse(direct.files['chroma-project.json']),JSON.parse(data))
   kindInput.onchange()
   assert.equal(nodes.approved.checked,false)
-  const pack=start("prepare(current,'"+kind+"','Prüfung · über den Pass')")
+  const pack=start("prepare(current,'"+kind+"','Review · Zürich to Milan')")
   assert.equal(nodes.text.textContent,pack.text)
-  assert.match(pack.text,/## Vorgehen/)
-  if(kind==='existing')assert.match(pack.text,/App-Farben · changedText/)
+  assert.match(pack.text,/## Workflow/)
+  if(kind==='existing')assert.match(pack.text,/App colors · changedText/)
   assert.match(pack.filename,/^Chroma_[A-Za-z0-9_-]+\.zip$/)
-  assert(pack.text.includes('Prüfung · über den Pass'))
-  assert(pack.text.includes(kind==='existing'?'Bestehende App':'Neue App'))
-  const bytes=await start("archive(prepare(current,'"+kind+"','Prüfung · über den Pass').files)").arrayBuffer()
+  assert(pack.text.includes('Review · Zürich to Milan'))
+  assert(pack.text.includes(kind==='existing'?'Existing app':'New app'))
+  const bytes=await start("archive(prepare(current,'"+kind+"','Review · Zürich to Milan').files)").arrayBuffer()
   fs.writeFileSync(path.join(dest,kind+'.zip'),Buffer.from(bytes))
   fs.writeFileSync(path.join(dest,kind+'.json'),data)
  }

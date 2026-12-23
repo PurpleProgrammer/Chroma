@@ -1,4 +1,4 @@
-//! Chroma 6b project -> egui 0.31 and custom Painter colours.
+//! Chroma v1 project -> egui 0.31 and custom Painter colours.
 pub use chroma_appearance_example::{Mode, Style, Theme, Variant};
 use chroma_appearance_example::Project;
 use egui::{Color32, Context, CornerRadius, Stroke, Visuals};
@@ -63,7 +63,7 @@ impl Adapter {
     pub fn load(json: &str) -> Result<Self, &'static str> {
         let raw: Value = serde_json::from_str(json).map_err(|_| "invalid JSON")?;
         let project = Project::load(json)?;
-        if raw["designTokens"]["version"] != "1.0.0" { return Err("expected 6b tokens"); }
+        if raw["designTokens"]["version"] != "1.0.0" { return Err("expected design tokens 1.0.0"); }
         if raw["variant"] == "fan" && project.default.variant != Variant::Fan {
             return Err("fan requires Bloom and petal");
         }
@@ -207,7 +207,7 @@ fn app_color_modes_and_states() {
         "light":{"normal":"#913800","selected":"#913800"}
     });
     raw["appColors"] = serde_json::json!({"changedText":{
-        "label":"Datei","base":"#FF903D","usage":"text","adjustment":"manual",
+        "label":"File","base":"#FF903D","usage":"text","adjustment":"manual",
         "values":{"jade":pair.clone(),"chroma-bloom":pair}
     }});
     let adapter = Adapter::load(&raw.to_string()).unwrap();

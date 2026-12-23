@@ -5,7 +5,7 @@ const roles = 'canvas panel raised text muted border controlBorder primary onPri
 const groups = ['controls','fields','navigation','feedback','collections']
 const color = /^#[a-f0-9]{6}([a-f0-9]{2})?$/i
 function requireField(valid, path) {
-  if (!valid) throw new Error('Ungültiger Chroma-Export · '+path)
+  if (!valid) throw new Error('Invalid Chroma export · '+path)
 }
 function size(value, path) {
   requireField(Number.isFinite(value) && value >= 0 && value <= 10000, path)
@@ -115,7 +115,7 @@ export function mount(root,project,{choice={},onChange=()=>{},tv=false,media=q=>
   for(const m of [dark,reduce,touch])m.addEventListener('change',sync)
   return {
     get current(){return state},
-    choices:p.allowedThemes.map(id=>({id,name:p.themeTokens[id].name})).sort((a,b)=>a.name.localeCompare(b.name,'de-CH')),
+    choices:p.allowedThemes.map(id=>({id,name:p.themeTokens[id].name})).sort((a,b)=>a.name.localeCompare(b.name,'en-US')),
     showThemePicker:p.showThemePicker,
     select(patch){return paint({theme:state.theme,mode:state.mode,...patch})},
     dispose(){

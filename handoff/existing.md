@@ -1,15 +1,15 @@
-# Bestehende App mit Chroma gestalten
+# Existing app redesign with Chroma
 
-Lies den gesamten Auftrag einschliesslich «Vorgehen», die Projektanweisungen der Ziel-App, `Chroma/CLAUDE.md`, `chroma-project.json` und `ABNAHME.md`. Die Projektdatei bestimmt die erlaubte Gestaltung. Andere JSON-Dateien dienen als Beispiele.
+Read the entire brief including Workflow, the target project instructions, `Chroma/CLAUDE.md`, `chroma-project.json` and `ACCEPTANCE.md`. The project profile defines the permitted design. Other JSON files are examples.
 
-## Vergleich mit dem bisherigen Design · bei offener Designentscheidung
+## Comparison when approval is pending
 
-1. Ermittle die betroffenen Ansichten, die Theme-Verwaltung und den wichtigsten Arbeitsablauf. Halte fest, was die bisherige Oberfläche gut löst. Dokumentiere vorhandene Fehler getrennt.
-2. Zeige dieselbe typische Ansicht im bisherigen Design und im Chroma-Entwurf. Halte Fenstergrösse, Sprache, Inhalt, Auswahl und Scrollposition gleich. Zeige Chroma in Hell und Dunkel. Fehlt ein Modus im Original, kennzeichne das.
-3. Vergleiche Lesbarkeit, Auffindbarkeit der Hauptaktion und Wiedererkennung. Zeige mindestens einen möglichen Nachteil oder benenne, was noch ungeprüft ist. Das bisherige Design kann die bessere Wahl sein. Bei Ablehnung bleibt die App unverändert.
+1. Identify affected views, theme management and the core workflow. Record existing strengths and list pre-existing issues separately.
+2. Show the original and proposed view with the same viewport, language, content, selection and scroll position. Include both light and dark previews and identify any mode the original lacks.
+3. Compare readability, primary action visibility and familiarity. Include a potential drawback or outstanding check. The original may suit the app better. Leave it untouched if the proposal is declined.
 
-## Umsetzung nach Freigabe
+## After approval
 
-Verwende das bestehende Framework und den passenden Adapter aus `Chroma/integrations/`. Erhalte Logo, Icon, vertraute Navigation, Statussignale, Tastenkürzel und Übersetzungen. Ändere nur die beauftragte Oberfläche. Schütze Fachlogik, Datenformate, Nutzerinhalte und vorhandene Einstellungen. Migriere nur eindeutig zuordenbare Designwerte. Ersetze keine vorhandene CLAUDE.md.
+Use the existing framework and appropriate adapter in `Chroma/integrations/`. Preserve branding, logo, icons, familiar navigation, status signals, shortcuts and translations. Limit changes to the requested UI. Protect business logic, data formats, user content and settings. Migrate only unambiguous design preferences. Keep the existing CLAUDE.md intact.
 
-Prüfe den Kernablauf erneut und arbeite `ABNAHME.md` durch. Liefere den dort beschriebenen Abschlussbericht. Führe keine Veröffentlichung oder Änderungen an anderen Repositories durch.
+Repeat the core flow and complete `ACCEPTANCE.md`. Provide the final report. Do not publish or change other repositories.

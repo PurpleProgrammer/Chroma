@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Übergabe an Claude</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Claude handoff</title>
 <style>
 /* FONTS */
 *{box-sizing:border-box}
@@ -46,38 +46,38 @@ footer{border-top:1px solid #cfc6c1;border-bottom:0}
 @media(max-width:720px){.wrap{grid-template-columns:1fr}.card{padding:18px}}
 </style>
 <main>
-<header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>07c &nbsp; / &nbsp; Purple Design System</small></header>
-<h1>Übergabe an Claude</h1>
-<p>Wähle dein Design, ergänze den Auftrag und erstelle ein ZIP für genau diese App.</p>
+<header><div class="brand"><img src="LOGO" alt="">Chroma</div><small>Purple Design System</small></header>
+<h1>Claude handoff</h1>
+<p>Choose a design, add project instructions and build a ZIP for this app.</p>
 <div class="wrap">
 <section>
-<label for="profile">1 · JSON-Datei auswählen</label>
+<label for="profile">1 · Select a JSON file</label>
 <input id="profile" type="file" accept=".json,application/json">
-<small>Noch kein Export? <a href="Chroma_6e.html" target="_blank" rel="noopener">Design konfigurieren ↗</a></small>
-<fieldset><legend>2 · Projektart</legend>
-<div class="row"><label><input type="radio" name="kind" value="existing" checked>Bestehende App</label><label><input type="radio" name="kind" value="new">Neue App</label></div></fieldset>
-<fieldset><legend>3 · Vorgehen</legend>
-<label class="approved"><input type="checkbox" id="approved" aria-describedby="plan">Entwurf bereits freigegeben</label>
+<small>Need a profile? <a href="Configurator.html" target="_blank" rel="noopener">Configure design ↗</a></small>
+<fieldset><legend>2 · Project type</legend>
+<div class="row"><label><input type="radio" name="kind" value="existing" checked>Existing app</label><label><input type="radio" name="kind" value="new">New app</label></div></fieldset>
+<fieldset><legend>3 · Workflow</legend>
+<label class="approved"><input type="checkbox" id="approved" aria-describedby="plan">Design already approved</label>
 <small id="plan" role="status"></small></fieldset>
-<label for="brief">4 · Dein Auftrag <small>(optional)</small></label>
+<label for="brief">4 · Your brief <small>(optional)</small></label>
 <textarea rows="5" id="brief" maxlength="12000"></textarea>
 <small id="hint"></small>
 </section>
 <aside>
 <div class="card" id="card">
-<h2 id="app">Dein Projekt</h2>
+<h2 id="app">Your project</h2>
 <div id="swatches"></div>
-<p id="description">Lade einen Export aus dem Konfigurator. Hier siehst du, welche Themes und Einstellungen Claude erhält.</p>
+<p id="description">Load a configurator export to review the themes and settings Claude will receive.</p>
 </div>
-<button id="download" disabled>ZIP für Claude erstellen</button>
+<button id="download" disabled>Build ZIP for Claude</button>
 <p id="status" role="status" aria-live="polite"></p>
-<details id="review" hidden><summary>Auftrag vorab lesen</summary><pre id="text"></pre></details>
-<p>Gib Claude das erzeugte ZIP und bei einer bestehenden App Zugriff auf deren Quellcode.</p>
-<small>Die Dateien bleiben lokal. Ein Upload oder Versand findet hier nicht statt.</small>
+<details id="review" hidden><summary>Preview brief</summary><pre id="text"></pre></details>
+<p>Give Claude the project ZIP. For an existing app, also provide access to its source code.</p>
+<small>Files stay on your device. Nothing is uploaded or sent.</small>
 </aside>
 </div>
-<footer><a href="Chroma_6c.html" target="_blank" rel="noopener">JSON in der Beispiel-App testen ↗</a><span>Chroma · Projektformat 1 · Tokens 1.0.0</span></footer>
-<details><summary>Schriftlizenzen</summary><pre>LICENSES</pre></details>
+<footer><a href="Preview.html" target="_blank" rel="noopener">Test JSON in the sample app ↗</a><span>Chroma · Project format 1 · Tokens 1.0.0</span></footer>
+<details><summary>Font licenses</summary><pre>LICENSES</pre></details>
 </main>
 <script>
 // PAYLOAD
@@ -88,10 +88,10 @@ let current=null,seq=0
 function display(){
  const modernize=kind()==='existing'
  el('plan').textContent=el('approved').checked
-  ? 'Claude beginnt direkt mit der Umsetzung und dokumentiert anschliessend das Ergebnis.'
-  : modernize?'Claude zeigt zuerst das bisherige Design und den Entwurf in Hell und Dunkel. Du entscheidest vor dem Umbau.':'Claude zeigt zuerst die Hauptansicht in Hell und Dunkel und wartet auf deine Entscheidung.'
- el('brief').placeholder=modernize?'Welche Ansichten sollen sich ändern? Was muss erhalten bleiben?':'Was soll die App können? Für wen und auf welcher Plattform?'
- el('hint').textContent=modernize?'Zum Beispiel nur die Medienbibliothek und alle bisherigen Tastenkürzel beibehalten.':'Ergänze die wichtigsten Funktionen hier oder im Chat mit Claude.'
+  ? 'Claude will implement the design and document the result.'
+  : modernize?'Claude will show the existing design and the proposed light and dark views for your approval before changing the app.':'Claude will show the main view in light and dark modes and wait for your decision.'
+ el('brief').placeholder=modernize?'Which views should change? What must stay the same?':'What should the app do? Who will use it and on which platform?'
+ el('hint').textContent=modernize?'For example, update only the media library and keep all existing keyboard shortcuts.':'List key features here or in your chat with Claude.'
  el('status').textContent=''
  el('status').className=''
  el('download').disabled=!current
@@ -101,22 +101,22 @@ function display(){
  const colors=t?.colors[current.mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):current.mode]
  el('card').style.backgroundColor=colors?.bg||''
  el('card').style.color=colors?.fg||''
- el('app').textContent=current?.app||'Dein Projekt'
+ el('app').textContent=current?.app||'Your project'
  const sw=colors?[colors.accent,colors.alt,colors.muted,colors.sel,colors.fg]:['#ffb820','#ff622b','#ed267d','#9747f5','#327ad8','#11ac8c']
  el('swatches').replaceChildren(...sw.map(c=>{const dot=document.createElement('i');dot.style.backgroundColor=c;return dot}))
  el('description').textContent=current?[
- 'Start mit '+t.name+' · '+({dark:'Dunkel',light:'Hell',system:'System'})[current.mode],
- ({petal:'Blütenblatt',clear:'Klar',studio:'Studio'})[current.style]+(current.variant==='fan'?' · Fächer':'')+' · '+t.typography.heading,
- current.showThemePicker?'Theme-Auswahl · '+current.allowedThemes.map(id=>current.themeTokens[id].name).join(', '):'Ein Theme · ohne Theme-Wechsler',
- 'App-Farben · '+(Object.keys(current.appColors||{}).join(', ')||'keine')
- ].join('\n'):'Lade einen Export aus dem Konfigurator. Hier siehst du, welche Themes und Einstellungen Claude erhält.'
+ 'Start with '+t.name+' · '+({dark:'Dark',light:'Light',system:'System'})[current.mode],
+ ({petal:'Petal',clear:'Clear',studio:'Studio'})[current.style]+(current.variant==='fan'?' · Fan':'')+' · '+t.typography.heading,
+ current.showThemePicker?'Theme selection · '+current.allowedThemes.map(id=>current.themeTokens[id].name).join(', '):'One theme · no theme picker',
+ 'App colors · '+(Object.keys(current.appColors||{}).join(', ')||'none')
+ ].join('\n'):'Load a configurator export to review the themes and settings Claude will receive.'
 }
 el('profile').onchange=async e=>{
  const file=e.target.files[0],request=++seq
  current=null;el('approved').checked=false;display()
  if(!file)return
  try{
-  if(file.size>2000000)throw Error('Datei zu gross.')
+  if(file.size>2000000)throw Error('File too large.')
   const raw=await file.text()
   if(request!==seq)return
   current=checkProfile(JSON.parse(raw));display()
@@ -124,7 +124,7 @@ el('profile').onchange=async e=>{
   if(request!==seq)return
   current=null;el('approved').checked=false;display()
   el('status').className='error'
-  el('status').textContent=(err instanceof SyntaxError?'Ungültige JSON-Datei.':err.message)+' Bitte wähle einen aktuellen Projektexport.'
+  el('status').textContent=(err instanceof SyntaxError?'Invalid JSON file.':err.message)+' Select a current project export.'
  }
 }
 document.querySelectorAll('[name=kind]').forEach(r=>r.onchange=()=>{el('approved').checked=false;display()})
@@ -137,7 +137,7 @@ el('download').onclick=()=>{
  const url=URL.createObjectURL(archive(result.files))
  a.href=url;a.download=result.filename;document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(url),30000)
- el('status').textContent='Download gestartet · '+result.filename
+ el('status').textContent='Download started · '+result.filename
 }
 display()
 </script></html>

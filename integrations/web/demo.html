@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · App-Export prüfen</title>
+<title>Chroma · Check project export</title>
 <link rel="stylesheet" href="./chroma.css">
 <style>
 /* CHROMA_CSS */
@@ -46,24 +46,24 @@ summary{cursor:pointer}
 @media(max-width:540px){.file{font-size:12px;gap:6px;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}#scope .ch-select{font-size:14px}}
 </style>
 <main>
-<header><div class="brand"><img src="../../assets/brand/chroma-logo.png" alt="">Chroma</div><small>06c &nbsp; / &nbsp; App-Integration</small></header>
-<h1>Dein Design im Einsatz</h1>
-<p>Lade einen Chroma-Export aus Schritt 6b. Die Dateiliste ist ein Beispiel. Deine Dateien bleiben unverändert.</p>
-<div class="tabs"><input type="file" id="file" accept=".json,application/json" aria-label="Chroma-Export laden"><button id="example">Beispiel laden</button></div>
+<header><div class="brand"><img src="../../assets/brand/chroma-logo.png" alt="">Chroma</div><small>App integration</small></header>
+<h1>Your design in use</h1>
+<p>Load a Chroma project export. This example uses sample files and leaves your files unchanged.</p>
+<div class="tabs"><input type="file" id="file" accept=".json,application/json" aria-label="Load Chroma export"><button id="example">Load example</button></div>
 <p id="error" role="alert"></p>
 <div id="scope">
-<div class="split"><div><small id="app"></small><h2 class="ch-title">Umbenennen</h2></div>
+<div class="split"><div><small id="app"></small><h2 class="ch-title">Rename</h2></div>
 <div class="row"><label id="picker">Theme<select class="ch-select" id="theme"></select></label>
-<label>Modus<select class="ch-select" id="mode"><option value="system">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div></div>
+<label>Mode<select class="ch-select" id="mode"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div>
 <div class="ch-panel">
-<div class="file head"><span>Aktuell</span><span></span><span id="after">Vorschau</span></div>
+<div class="file head"><span>Current</span><span></span><span id="after">Preview</span></div>
 <div id="files"></div>
 </div>
-<div class="foot"><div><b id="count">3 Fotos</b><div class="meter"></div><small class="ch-muted" id="detail"></small></div>
-<div class="row"><button class="ch-button" id="undo">Zurücksetzen</button><button class="ch-button primary" id="apply">Simulieren</button></div></div>
+<div class="foot"><div><b id="count">3 photos</b><div class="meter"></div><small class="ch-muted" id="detail"></small></div>
+<div class="row"><button class="ch-button" id="undo">Reset</button><button class="ch-button primary" id="apply">Simulate</button></div></div>
 </div>
 <p id="status" role="status"></p>
-<small>Lokale Vorschau · Keine Übertragung oder dauerhafte Speicherung</small>
+<small>Local preview · No upload or persistent storage</small>
 <!-- LICENSES -->
 </main>
 <script type="module">
@@ -73,8 +73,8 @@ const el=id=>document.getElementById(id)
 let runtime,simulation=false,generation=0
 function rows(){
  el('files').innerHTML=[1,2,3].map(i=>`<div class="file"><span>DSC_0${483+i}.jpg</span><span>${simulation?'✓':'→'}</span><strong class="changed">Engadin_0${i}.jpg</strong></div>`).join('')
- el('after').textContent=simulation?'Simuliert':'Vorschau'
- el('count').textContent=simulation?'3 Änderungen simuliert':'3 Fotos'
+ el('after').textContent=simulation?'Simulated':'Preview'
+ el('count').textContent=simulation?'3 simulated changes':'3 photos'
  el('apply').disabled=simulation
  el('undo').disabled=!simulation
 }
@@ -84,13 +84,13 @@ function loadProject(data){
  runtime=mount(el('scope'),data,{onChange:s=>{
    el('files').className=data.appColors?.changedText?.usage==='text'?'with-change':''
    el('theme').value=s.theme;el('mode').value=s.mode
-   el('detail').textContent=data.themeTokens[s.theme].name+' · '+(s.scheme==='dark'?'Dunkel':'Hell')+' · '+(s.variant==='fan'?'Fächer':{clear:'Klar',studio:'Studio',petal:'Blütenblatt'}[s.style])
+   el('detail').textContent=data.themeTokens[s.theme].name+' · '+(s.scheme==='dark'?'Dark':'Light')+' · '+(s.variant==='fan'?'Fan':{clear:'Clear',studio:'Studio',petal:'Petal'}[s.style])
  }})
  el('theme').replaceChildren(...runtime.choices.map(t=>new Option(t.name,t.id)))
  el('theme').value=runtime.current.theme
  el('picker').hidden=!runtime.showThemePicker
- el('app').textContent=typeof data.app==='string'&&data.app?'Testprofil · '+data.app:'Testprofil'
- el('status').textContent=runtime.showThemePicker?runtime.choices.length+' freigegebene Themes · Auswahl aktiv.':'Ein Theme freigegeben · Auswahl ausgeblendet.'
+ el('app').textContent=typeof data.app==='string'&&data.app?'Test profile · '+data.app:'Test profile'
+ el('status').textContent=runtime.showThemePicker?runtime.choices.length+' approved themes · picker enabled.':'One approved theme · picker hidden.'
  el('error').textContent=''
  simulation=false;rows()
 }
@@ -105,11 +105,11 @@ el('file').onchange=async e=>{
  const token=++generation
  e.target.value=''
  try{
-  if(file.size>2000000)throw new Error('Datei zu gross.')
+  if(file.size>2000000)throw new Error('File too large.')
   const text=await file.text()
   if(token===generation)loadProject(JSON.parse(text))
  }catch(err){
-  if(token===generation)el('error').textContent=(err instanceof SyntaxError?'Ungültige JSON-Datei.':err.message)+' Bitte einen aktuellen 6b-Export wählen. Die bisherige Vorschau bleibt erhalten.'
+  if(token===generation)el('error').textContent=(err instanceof SyntaxError?'Invalid JSON file.':err.message)+' Select a current project export. Your previous preview is still active.'
  }
 }
 loadProject(example)

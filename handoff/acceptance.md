@@ -1,54 +1,53 @@
-# Abnahme für die Ziel-App
+# Target app acceptance
 
-Dokumentiere pro zutreffendem Punkt das Ergebnis und die verwendete Testmethode. Kennzeichne offene Prüfungen und nenne den Grund.
+Record each applicable result and method. Explain any checks left open.
 
-## Visuelle Entscheidung vor der Umsetzung
+## Design decision before implementation
 
-- [ ] Kernaufgabe, wichtigste Information und Hauptaktion im Entwurf erkennbar. Den Test mit abgedecktem Logo aus `Chroma/foundations/gestaltungsprinzipien.md` durchführen.
-- [ ] Bei einem Redesign bisherige und vorgeschlagene Ansicht mit denselben Beispieldaten vergleichen. Festhalten, was besser, gleich oder schlechter wird.
-- [ ] Entscheidung aus dem Auftrag oder der Rückmeldung dokumentieren. Ein erfolgreicher Build ersetzt keine gestalterische Freigabe.
+- [ ] Identify the task, key information and primary action. Run the covered-logo test from `Chroma/foundations/principles.md`.
+- [ ] For redesigns, compare both views with identical data. Record improvements, unchanged behavior and regressions.
+- [ ] Record approval from the brief or feedback separately from build success.
 
-## Technische Abnahme nach der Umsetzung
+## Technical checks after implementation
 
-- [ ] Projektdatei gelesen und Start-Theme sowie erlaubte Kennungen mit der App verglichen.
-- [ ] Bei einem Theme fehlt der Theme-Wechsler. Bei mehreren erscheinen ausschliesslich die freigegebenen Themes in alphabetischer Reihenfolge.
-- [ ] Hell, Dunkel und System unabhängig von der Anzahl Themes geprüft. Systemwechsel funktioniert bei laufender App.
-- [ ] Nach einem Neustart bleibt die gültige Wahl erhalten. Eine veraltete Theme-ID führt zum Start-Theme der App.
-- [ ] Fächer erscheint nur bei explizit gewählter Bloom-Variante und Blütenblatt. Bei Jade Hell hat nur die goldene Füllung der Reglerspur eine grüne Innenkontur von 1 px. Minimum, Mittelwert und Maximum prüfen.
-- [ ] Bei Tastaturfokus ist die aktive Seitenzahl in beiden Modi und auch bei Hover mit einem inneren Rahmen in Textfarbe erkennbar.
-- [ ] Schrift, Form, Dichte, Auswahl und Eingaben bleiben bei Darstellungswechseln erhalten. App-Zustand und persönliche Wahl sind getrennt vom Projektexport.
-- [ ] Kleine und grosse Fenster, lange Texte, vergrösserte Schrift, Fokus, Tastatur, Kontrast und reduzierte Bewegung geprüft. Relevante Eingabegeräte einbeziehen.
-- [ ] Hauptablauf, Fehler-, Lade- und Leerzustände geprüft. Für bestehende Apps die Ergebnisse vor und nach der Änderung vergleichen.
-- [ ] Nur benötigte Fonts, Lizenzen und Implementierungsdateien ausgeliefert. Keine Konfiguratorseiten, Demos, Beispielprofile oder nicht freigegebenen Themes im App-Paket.
-- [ ] Builds und Tests der Ziel-App ausgeführt. Visuelle Prüfungen mit Plattform und Ansicht aufführen. Simulierte Tests separat nennen.
+- [ ] Compare the initial theme and allowed IDs with the project profile.
+- [ ] A single theme hides the picker. Multiple themes expose only approved options in alphabetical order.
+- [ ] Test Light, Dark and System even with a single theme. Change system appearance while running.
+- [ ] Restart and verify persistence. An obsolete ID falls back to the app default.
+- [ ] Fan requires explicit opt-in, Chroma Bloom and Petal. In light Jade only the gold filled slider segment gets a 1 px green inner border. Check minimum, midpoint and maximum.
+- [ ] The active page number has an inner text-colored keyboard focus outline in both modes, including hover.
+- [ ] Appearance changes preserve font, shape, density, selection and edits. Persist personal preferences and app state separately from the project export.
+- [ ] Exercise small and large windows, long labels, enlarged text, focus, keyboard, contrast and reduced motion with relevant devices.
+- [ ] Check the primary workflow, error, loading and empty states. Compare before and after for existing apps.
+- [ ] Ship only required fonts, licenses and implementation files. Exclude demos, configurator, example profiles and unapproved themes.
+- [ ] Run target app builds and tests. Identify platforms and views tested visually. List simulations separately.
+- [ ] Check every app color for its actual role across all allowed themes, modes, live system changes and selection states. Check behavior without overrides.
 
-- [ ] Alle definierten App-Farben passen zu ihrer Funktion und bleiben in jedem freigegebenen Theme bei Hell, Dunkel, Systemwechsel und Auswahl lesbar. Ohne App-Farben bleibt das Verhalten erhalten.
+## Input and states
 
-## Zustände und Eingabe
+- [ ] For each theme in both modes inspect actual surfaces in normal, hover, pressed, focused, focused and hovered, selected, disabled and error states, including open menus and dialogs.
+- [ ] Drag-and-drop over a populated list. Check rows away from the pointer. Verify colors after cancellation, exit and drop.
+- [ ] Measure at least 4.5:1 for normal text and 3:1 for large text, essential outlines and focus. Resolve app colors against the actual background. Report the weakest measured pair, state and ratio.
+- [ ] Test narrow, wide and short windows. Check logo and icon proportions on both sides of breakpoints. Hit targets may exceed image bounds.
+- [ ] Measure navigation, compact rows, pickers and dialog targets against `designTokens.input.touch.target` (48 logical units). Check scrolling on small screens.
+- [ ] Check tab order and focus return on dialog dismissal. Essential content and actions must remain reachable at larger type sizes.
 
-- [ ] Für jedes freigegebene Theme in Hell und Dunkel die tatsächlichen Flächen prüfen. Normal, Hover, gedrückt, Fokus, Fokus mit Hover, ausgewählt, deaktiviert, Fehler, geöffnete Menüs und Dialoge einschliessen, soweit vorhanden.
-- [ ] Bei Drag-and-drop über einer gefüllten Liste auch die Zeilen abseits des Zeigers prüfen. Nach Abbruch, Verlassen und Ablegen müssen die richtigen Farben wieder gelten.
-- [ ] Normalen Text mit mindestens 4,5:1, grosse Schrift, relevante Konturen und Fokus mit mindestens 3:1 prüfen. Bei App-Farben den zum tatsächlichen Hintergrund passenden Wert verwenden. Das schwächste geprüfte Paar mit Zustand und Messwert nennen.
-- [ ] Fenster schmal, breit und niedrig testen. Direkt unter und über den Umbruchpunkten das Seitenverhältnis von Logo und Icons prüfen. Die Trefferfläche darf grösser als die Grafik sein.
-- [ ] Bei Touch die tatsächlichen Trefferflächen in Navigation, kompakten Listen, Auswahlfeldern und Dialogen mit `designTokens.input.touch.target` vergleichen (aktuell 48 logische Einheiten). Bei kleinen Fenstern Erreichbarkeit durch Scrollen prüfen.
-- [ ] Tastaturreihenfolge und Rückkehr des Fokus nach Schliessen eines Dialogs prüfen. Mit grösserer Schrift müssen wichtige Inhalte und Aktionen erreichbar bleiben.
+## Visual evidence
 
-## Bildnachweise
+Capture the implemented main view in every approved theme in light and dark, holding content, viewport and state constant. Use neutral data without personal information. Include the original for redesigns and a narrow example for layout changes. Use descriptive filenames such as `jade-light-list.png`. Record platform, viewport and scale.
 
-Zeige die umgesetzte Hauptansicht je freigegebenem Theme in Hell und Dunkel mit identischen Inhalten, gleicher Fenstergrösse und gleichem Zustand. Verwende neutrale Testdaten ohne persönliche Informationen. Ergänze bei einem Redesign die bisherige Ansicht und bei einem Layoutwechsel ein schmales Beispiel. Benenne die Dateien eindeutig, etwa `jade-hell-liste.png`. Gib Plattform, Fenstergrösse und Skalierung an.
+Label each image as a draft, browser preview or running app capture. Explain missing captures and provide exact remaining steps. Identify simulations explicitly.
 
-Kennzeichne Bilder als Entwurf, Browser-Vorschau oder Aufnahme der laufenden App. Falls Aufnahmen fehlen, dokumentiere den Grund und die genauen Schritte für die offene Prüfung. Eine Simulation zählt als Simulation.
+## Final report
 
-## Abschlussbericht
+Mark each area passed, failed, pending or not applicable. Explain omissions.
 
-Fülle nach der Umsetzung diese Vorlage mit tatsächlichen Ergebnissen aus. Markiere jeden Prüfbereich als bestanden, fehlgeschlagen, offen oder nicht zutreffend. Begründe ausgelassene Prüfungen.
-
-| Bereich | Ergebnis und Nachweis |
+| Area | Evidence |
 | --- | --- |
-| Gestaltung | Entscheidung, Hauptansicht, erhaltene Besonderheit, begründete Abweichungen |
-| Umsetzung | Geänderte Dateien, Startbefehl, Theme, Modus, Form, Dichte, Schriften und App-Farben |
-| Automatisierte Tests | Befehle, Plattform, Ergebnisse und getrennt ausgewiesene Simulationen |
-| Visuelle Prüfung | Bilddateien, Testgrössen, Eingabemethoden, Kontrastwerte und beobachtete Unterschiede |
-| Offene Punkte | Auswirkung, Reproduktionsschritte und empfohlene Korrektur |
+| Design | Decision, main view, preserved traits and justified deviations |
+| Implementation | Files changed, launch command, theme, mode, shape, density, fonts and app colors |
+| Automated tests | Commands, platforms, outcomes and separate simulations |
+| Visual checks | Images, sizes, input methods, contrast ratios and observed differences |
+| Open items | Impact, reproduction steps and recommended fix |
 
-Schliesse mit zwei getrennten Aussagen zur technischen Einsatzbereitschaft und zur gestalterischen Entscheidung des Auftraggebers. Wenn die Entscheidung fehlt, bleibt sie offen.
+Conclude separately on technical readiness and the owner's design decision. Leave missing approval open.

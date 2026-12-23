@@ -1,104 +1,75 @@
-# Komponenten
+# Components
 
-## Bedienelemente
+Open the HTML references in a downloaded copy with the adjacent assets folder intact. The SVGs summarize layouts. Use the live pages for fonts, input and focus behavior.
 
-Klar (A), Studio (B) und Blütenblatt (C) sind wählbar. Fächer ist die optionale Untervariante von C für Chroma Bloom. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Die sechs Themes bleiben unverändert.
+## Controls
 
-![Vereinfachte Gegenüberstellung mit Chroma Bloom im Dunkelmodus](vergleich.svg)
+[Compare controls](controls.html) in the same MiiM offline album task. Start with an unsaved MP3 choice in Chroma Bloom. The [style IDs](control-styles.json) stay stable across themes.
 
-[bedienelemente.html](bedienelemente.html) im heruntergeladenen Repository öffnen. Schriftdateien und Logo liegen unter `assets/`. Die Startansicht zeigt alle vier Varianten in Chroma Bloom mit MP3 als ungespeicherter Auswahl. Andere Themes zeigen A, B und C. Unter «Stil» stehen Klar, Studio, Blütenblatt und der Vergleich aller drei bereit. Bei Chroma Bloom und Stil C enthält das zweite Menü Standard, Fächer und den direkten Vergleich. Das Beispiel arbeitet lokal und speichert keine Auswahl über das Neuladen hinaus.
+| Style | What to compare |
+| --- | --- |
+| A · Clear | Flat surfaces, light outlines and direct labels |
+| B · Studio | Recessed switches and raised edges |
+| C · Petal | Asymmetric corners, segmented audio quality control and centered primary label |
+| D · Fan | Separate MP3 and FLAC fields, offset primary edge and a flower switch |
 
-| Entwurf | Merkmal | Worauf beim Vergleich achten? |
-| --- | --- | --- |
-| A · Klar | Flache Konturen | Lassen sich ausgewählte und inaktive Elemente schnell unterscheiden? |
-| B · Studio | Schieberegler mit Griff, eingelassene Gruppen und Druckkante | Hilft die Tiefe bei der Bedienung oder lenkt sie ab? |
-| C · Blütenblatt | Gemeinsame Auswahlleiste, runde Nebenaktion und zentrierter Text auf der Hauptaktion | Bleibt der Fokus neben der Farbkante gut erkennbar? |
+![Controls in dark Chroma Bloom](comparison.svg)
 
-## Ausprobieren
+Toggle Wi-Fi and lyrics. The booklet stays disabled. Queue an MP3 or FLAC choice, change it and use Discard to return to the queued settings. Reset restores the demo. No download occurs. All visible styles share state across modes. Check Tab, Space and arrows.
 
-1. WLAN umschalten und Songtexte auswählen. Die Ansichten teilen sich den Zustand. Das Booklet bleibt als Beispiel deaktiviert.
-2. MP3 oder FLAC wählen und «Vormerken» drücken. Es erfolgt kein Download.
-3. Eine weitere Änderung vornehmen. «Verwerfen» stellt die letzte vorgemerkte Auswahl wieder her. «Zurücksetzen» setzt die Albumoptionen auf die Ausgangswerte.
-4. Zwischen Themes und Modi wechseln. Die Auswahl bleibt bestehen. Mit Tab, Leertaste und Pfeiltasten die Tastaturbedienung prüfen.
+### Fan
 
-Die Übersicht ist eine vereinfachte Zeichnung. Die HTML-Datei enthält die vollständigen Zustände und Schriftprofile. Die Farbwerte stammen aus dem freigegebenen Theme-Vergleich. Für die Prüfung wurden Auswahl, Rücknahme und Zurücksetzen mit simulierten Eingaben getestet. Die visuelle Prüfung im Browser steht aus.
+![Fan switch off and on](fan.svg)
 
-## C · Blütenblatt – Variante Fächer
+Save Fan as an explicit variant of Petal for Chroma Bloom only. Resolve to Standard elsewhere. The control comparison remembers Bloom's choice until reload. The flower moves with the Wi-Fi switch and the header fan opens. Checked boxes combine a petal ring with a contrasting check. Keep labels, position and check marks readable with motion disabled. Switch instantly for reduced motion.
 
-![Vereinfachte Darstellung von zwei Zuständen in Chroma Bloom](faecher.svg)
+## Input fields
 
-Der Schalter bewegt eine Blüte zwischen zwei Positionen. Der Fächer im Kopf öffnet sich mit dem WLAN-Schalter. Ausgewählte Checkboxen erhalten einen Blütenkranz und ein kontrastierendes Häkchen. D zeigt MP3 und FLAC als getrennte Felder. Die Hauptaktion hat eine versetzte Farbkante. In C liegen beide Formate auf einer Leiste und die Hauptaktion zeigt ausschliesslich den zentrierten Text.
+[Edit a playlist](fields.html) with seven field types. Shared edits update all styles. Password visibility is local to each example. Use test data only.
 
-Fächer ist ausschliesslich bei Chroma Bloom und nur nach bewusster Auswahl verfügbar. Bei reduzierter Bewegung wechseln die Zustände unmittelbar. Die Bedienelemente bleiben über Position, Häkchen und Beschriftung verständlich.
+![Four input styles](fields.svg)
 
-### Umsetzung für Claude
+- Edit the name and multiline description. Search for “Zurich”, select a match and change the order.
+- Keep dropdown option foreground, background and color scheme paired with the active field. Avoid inheriting toolbar hover colors.
+- Crossfade accepts whole seconds from 0 to 12. Keep the last valid slider value during invalid input. Show an error beside the field.
+- Reveal the password and switch themes to hide it again.
 
-Die Regeln stehen in [control-styles.json](control-styles.json). Fächer als Variante von Blütenblatt speichern. Beim Verlassen von Chroma Bloom gilt für C wieder Standard. Die Vorschau merkt sich die explizite Wahl für Bloom bis zum Neuladen. Die Ansicht «Beide vergleichen» ist nur für die Vorschau bestimmt. Ein Wechsel verändert weder Formulardaten noch die übernommene Auswahl.
+Bloom links each field group's label, border and focus through six accents. Use deeper accents in light mode. Compare the multicolor MiiM waveform and original Chroma flower under Logo D. The Fan thumb keeps the Petal silhouette. Sample the same six gradient stops at the thumb center throughout its travel.
 
-## Eingabefelder
-
-Die [interaktive Vorschau](eingabefelder.html) zeigt sieben Feldtypen beim Bearbeiten einer MiiM-Playlist. Die Eingaben gelten für alle sichtbaren Varianten. Das Passwort lässt sich in jeder Ansicht einzeln einblenden. Bitte nur Testdaten verwenden.
-
-![Vereinfachter Vergleich der vier Varianten in Chroma Bloom](eingabefelder.svg)
-
-- Namen und mehrzeilige Beschreibung bearbeiten.
-- Unter «Titel suchen» mit «zurich» nach Zürich suchen, einen Treffer auswählen und die Reihenfolge im Auswahlmenü ändern.
-- Die Überblendung per Regler oder Zahlenfeld auf 0 bis 12 Sekunden einstellen. Bei einer ungültigen Zahl bleibt der Regler auf dem letzten gültigen Wert.
-- Das Freigabepasswort einblenden und das Theme wechseln. Der Wechsel verdeckt das Passwort wieder.
-
-D bleibt eine optionale Variante von C für Chroma Bloom. Alle Varianten behalten ihre Feldtypen. Für das Auswahlmenü und seine Optionen gelten immer die Text- und Feldfarben des aktiven Themes. Der helle Hover-Hintergrund der Werkzeugleiste bleibt auf diese Leiste beschränkt.
-
-### Chroma Bloom · Farben der Eingabefelder
-
-Sechs Farben verbinden Beschriftung, Kontur und Fokus der jeweiligen Feldgruppe. Im hellen Modus sind die Akzente dunkler. Die MiiM-Wellenform trägt alle sechs Farben. In D lässt sich in der Vorschau unter «Logo D» auch die originale Chroma-Blüte auswählen. Die Auswahl dient dem Vergleich. Die übrigen Themes und die zentralen Farbwerte bleiben unverändert.
-
-Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf teilen sich sechs Farbstopps. Die Mitte des Blatts bestimmt den Farbwert über die gesamte nutzbare Strecke, auch bei Tastatur- und Zahleneingabe.
-
-### Jade Hell · Variante B
-
-[Vergleich in Blütenblatt](jade-hell.svg). In Jade Hell übernimmt nur der gefüllte Teil der Reglerspur das bestehende Gold (#C2A15A). Die 6 px hohe Füllung erhält innen eine 1 px breite Kontur in Jadegrün (#0F3B2E). Der Griff bleibt dunkelgrün. Jade Dunkel und alle übrigen Farben bleiben unverändert.
+[Light Jade comparison](jade-light.svg) shows the gold fill (#C2A15A) on the 6 px track. A 1 px inset green outline (#0F3B2E) belongs to the filled segment only. Keep the green thumb and preserve dark Jade.
 
 ## Navigation
 
-[Interaktive Musikbibliothek](navigation.html) · Nach dem Herunterladen des Repos lokal im Browser öffnen. Alle Ansichten verwenden denselben Navigationsverlauf und dieselben Beispieldaten.
+[Explore the library](navigation.html). Wide layouts use a sidebar. At 530 px per example or narrower, or in Smartphone mode, four destinations move to the bottom.
 
-![Chroma Bloom mit Blütenblatt und Fächer im direkten Vergleich sowie vier Tab-Stilen](navigation.svg)
+![Petal and Fan navigation](navigation.svg)
 
-- Auf breiten Flächen steht die Hauptnavigation links. Bis 530 px Breite pro Beispiel oder bei der Auswahl «Smartphone» stehen die vier Ziele unten.
-- In «Sammlung» ein Album auswählen. Die Tabs «Titel», «Info» und «Ähnlich» lassen sich auch mit den Pfeiltasten sowie Home und End bedienen.
-- Einen Titel öffnen. Der Pfad führt zum Album oder zur Sammlung. Der Zurück-Pfeil öffnet die zuletzt besuchte Seite. «Vorher» und «Weiter» wechseln zwischen Titeln oder Alben.
-- Im Album oder in der Titelansicht über «…» oder Rechtsklick das Kontextmenü öffnen. Ein Album zu Favoriten oder Warteliste hinzufügen oder daraus entfernen. Escape schliesst das Menü.
-- «Zurücksetzen» stellt die Beispieldaten und den ersten Albumaufruf wieder her. Theme, Modus und Ansicht bleiben erhalten.
+- Open an album in Library. Navigate Tracks, Info and Similar with arrow keys, Home and End.
+- Open a track. Use breadcrumbs for the album or library, Back for history and Previous or Next to browse neighboring items.
+- Use the ellipsis or right-click for album actions, including favorites and the queue. Escape closes the menu and restores focus.
+- Reset returns to the initial album and data while retaining the theme, mode and layout.
 
-A markiert den aktiven Tab mit einer Linie. B nutzt eine vertiefte Schalterleiste. C nutzt die Blattform mit versetzter Farbkante. D ergänzt den aktiven Tab um einen kleinen Fächer. D bleibt eine optionale Variante von C für Chroma Bloom. Bei reduzierter Bewegung erscheint der Fächer unmittelbar. Die Wahl «Alle vergleichen» ist eine Vorschaufunktion.
+Petal uses colored navigation icons in Bloom. Fan adds colored labels. Preserve route, history, selected tab, input, focus and scroll across layout changes.
 
-In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und der unteren Navigation. Bei D trägt auch die Beschriftung jedes Ziels dessen Farbe. Albumtitel, Tabs, Songtitel, Menü und Blättern nutzen die Bloom-Palette. Die Zeilen behalten neutrale Zusatzangaben. Die aktive Auswahl bleibt durch Form und Schriftstärke erkennbar.
+## Dialogs and feedback
 
-## Dialoge und Rückmeldungen
+[Simulate an offline download](feedback.html) or jump to a specific state. No files or network access are required.
 
-[Download von «Nachtfahrt» ausprobieren](rueckmeldungen.html). Die Simulation verwendet keine Netzwerkverbindung. Alle sichtbaren Varianten teilen sich Fortschritt und Zustand. Beim Wechsel von Theme oder Stil bleibt der Download erhalten.
+![Download states and progress indicators](feedback.svg)
 
-![Bestätigung, laufender Download und die vier Ladeanzeigen bei 60 Prozent](rueckmeldungen.svg)
+- Start empty. The confirmation dialog focuses Cancel. Escape cancels and returns focus. The information tip reveals storage requirements on hover, focus or tap.
+- Loading starts at 32%. Pause, disconnect and retry to check that progress survives interruptions. Confirm mobile data use explicitly when Wi-Fi is unavailable.
+- Keep success visible until the offline copy is removed or another state is selected. Allow toast dismissal and pause its timer on hover or focus.
+- Pair each status with text and a distinct icon. In Fan, the petal follows the progress gradient. Keep the percentage visible with reduced motion and stop looping indicators.
 
-- «Leer» zeigt den Offline-Bereich ohne gespeicherte Musik. «Album herunterladen» öffnet einen modalen Bestätigungsdialog mit Fokus auf Abbrechen. Escape schliesst den Dialog. «Bestätigung» zeigt denselben Inhalt direkt in allen Karten zum Vergleich.
-- «Laden» startet bei 32 Prozent. «Pause» hält den Fortschritt an. «Netz trennen» zeigt einen Fehler und «Erneut versuchen» setzt beim letzten Wert fort.
-- «Warnung» simuliert fehlendes WLAN. Die Entscheidung zum Laden über Mobilfunk ist explizit.
-- «Erfolg» bleibt sichtbar, bis die Offline-Kopie entfernt oder ein anderer Zustand ausgewählt wird. «Toast» zeigt eine zusätzliche Kurzmeldung. Beim Überfahren oder Fokussieren bleibt diese stehen. Die Infotaste zeigt den Speicherbedarf per Maus, Tastatur oder Berührung.
+## Lists, cards and tables
 
-A nutzt einen Ring, B eine Pegelanzeige und C eine pulsierende Blüte. D bleibt eine optionale Untervariante von C für Chroma Bloom. Das Blatt auf der Fortschrittsleiste übernimmt dort den Farbton an seiner Position. Bei reduzierter Bewegung entfallen die wiederholten Animationen. Balken und Prozentwert bleiben sichtbar.
+[Browse twelve albums](library.html), four per page. The views share filters, search, sorting, expanded album and page until reload.
 
-## Listen, Karten und Tabellen
+![Petal list and Fan grid](library.svg)
 
-Bei Tastaturfokus erhält die aktive Seitenzahl einen inneren 2-px-Rahmen in der aktuellen Textfarbe. Auf der Primärfläche gilt dafür `onPrimary`. Bei Hover folgt der Rahmen der geänderten Beschriftungsfarbe.
+Toggle thumbnails in List. Grid always shows covers. Open an album for tracks or toggle its heart independently. Show Offline and Stream as text.
 
-[Interaktive Medienbibliothek](medienbibliothek.html) mit zwölf Beispielalben und vier Alben pro Seite. Alle sichtbaren Varianten teilen sich Ansicht, Suche, Filter, Sortierung, Seite und aufgeklapptes Album. Die Grafik stellt zwei Ansichten nebeneinander.
+Search album, artist, track, year or format. Combine Favorites and Offline. Try “Zurich”. Sort in any view or click a table heading twice to reverse the order. New searches, filters and sorting start at page one. Removing favorites keeps the current page when it still contains results.
 
-![Blütenblatt als Liste und Fächer als Kachelansicht](medienbibliothek.svg)
-
-- Mit dem Bildsymbol rechts neben der Suche lässt sich die Liste mit oder ohne Cover anzeigen. Die Kacheln behalten ihre Cover.
-- Ein Klick auf ein Album öffnet die Titelliste. Das Herz ändert den Favoritenstatus unabhängig davon. Offline und Stream sind als Text und farbige Markierung erkennbar.
-- Die Suche berücksichtigt Album, Interpret, Titel, Jahr und Format. «Zurich» findet «Am Zürichsee». Die Filter «Favoriten» und «Offline» schränken die Treffer gemeinsam ein. Bei Wahl beider Dateiformate sind MP3 und FLAC zugelassen.
-- Die Sortierung ist in allen Ansichten verfügbar. In der Tabelle sortiert auch der jeweilige Spaltenkopf. Ein zweiter Klick kehrt die Reihenfolge um. Auf schmalen Bildschirmen scrollt die Tabelle horizontal.
-- Neue Suchbegriffe, Filter und Sortierungen beginnen auf Seite 1. Beim Entfernen von Favoriten bleibt die Seite erhalten, solange sie Treffer enthält. «Zurücksetzen» stellt die Beispieldaten wieder her.
-
-D bleibt eine optionale Variante von C für Chroma Bloom. Die Animation des Fächers entfällt bei reduzierter Bewegung. Alle Änderungen bleiben lokal und gelten bis zum Neuladen.
+Use a 2 px inset focus ring on the active page number in its current text color. Check onPrimary over primary and the changed text color on hover. Allow horizontal scrolling in narrow tables.

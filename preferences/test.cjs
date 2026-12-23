@@ -44,7 +44,7 @@ assert.equal(JSON.parse(stored).theme,'jade')
 run=launch()
 run("assert.equal(active.theme,'jade');assert.equal(active.density,'compact');change('theme','ember')")
 block=true
-run("assert(apply().includes('nicht möglich'));assert.equal(active.theme,'jade');assert(dirty())")
+run("assert(apply().includes('Unable to save'));assert.equal(active.theme,'jade');assert(dirty())")
 block=false
 run("reset();apply()")
 assert.equal(JSON.parse(stored).mode,'system')
@@ -155,9 +155,9 @@ assert(ratioX(pair.selected,'#484848')>=4.5)
 
 // Check the two component references delivered in the offline kit as well as the tokens.
 const component=name=>fs.readFileSync(__dirname+'/../components/'+name+'.html','utf8')
-const library=component('medienbibliothek')
+const library=component('library')
 assert(library.includes('.pager button[aria-current="page"]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}'))
-const fields=component('eingabefelder')
+const fields=component('fields')
 const track=fields.split('[data-theme="1"][data-mode="1"] .range input[type=range]{')[1].split('}')[0]
 assert.equal(track.match(/var\(--pct\) 100% no-repeat/g)?.length,2)
 assert(track.includes('var(--alt) 1px calc(100% - 1px)'))

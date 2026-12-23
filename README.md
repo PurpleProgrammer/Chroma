@@ -1,67 +1,68 @@
 ![Chroma – Purple Design System (PDS)](assets/brand/chroma-banner.png)
 
-[![Chroma-Tests auf main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Version 1.0 in Vorbereitung](https://img.shields.io/badge/Version_1.0-in_Vorbereitung-7041a5)](CHANGELOG.md)
+[![Chroma tests on main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Release candidate 1](https://img.shields.io/badge/Chroma-1.0.0--rc.1-7041a5)](CHANGELOG.md)
 
-**Chroma gibt deinen Apps eine gemeinsame Designsprache.**  
-Du bestimmst pro App, welche Themes zur Auswahl stehen. Hell, Dunkel und System bleiben unabhängig davon wählbar.
+**Chroma gives your apps a shared design language.**  
+Choose which themes each app offers. Light, Dark and System are always available, even with a single theme.
 
-[Themes](#eine-ansicht-sechs-themes) · [Schnelleinstieg](#schnelleinstieg) · [Mit Claude arbeiten](#mit-claude-arbeiten) · [Web und Rust](#web-und-rust) · [Änderungen](#änderungen)
+[Themes](#one-view-six-themes) · [Quick start](#quick-start) · [Working with Claude](#working-with-claude) · [Web and Rust](#web-and-rust) · [Changes](#changes)
 
-## Eine Ansicht, sechs Themes
+## One view, six themes
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/themes-dunkel.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/themes-hell.png">
-  <img alt="Musikplayer Nachtzug in Chroma Bloom, Ember, Jade, Monochrome, Nebula und Parchment" src="assets/readme/themes-hell.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/themes-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/themes-light.png">
+  <img alt="Night Train in Chroma Bloom, Ember, Jade, Monochrome, Nebula and Parchment" src="assets/readme/themes-light.png" width="100%">
 </picture>
 
-[Hell vergrössern](assets/readme/themes-hell.png) · [Dunkel vergrössern](assets/readme/themes-dunkel.png) · [Themes vergleichen](themes/)
+[Light preview](assets/readme/themes-light.png) · [Dark preview](assets/readme/themes-dark.png) · [Compare themes](themes/)
 
-Wählst du nur Jade, entfällt der Theme-Wechsel in der App. Gibst du zusätzlich Ember frei, erscheinen genau diese beiden Themes zur Auswahl.
+Choose Jade alone and the app hides the theme picker. Add Ember and the picker offers exactly two themes, Ember and Jade.
 
-[Komponenten](components/) · [Gestaltungsgrundlagen](foundations/) · [Logo und Banner](assets/brand/)
+[Components](components/) · [Foundations](foundations/) · [Logo and banner](assets/brand/)
 
-## Schnelleinstieg
+## Quick start
 
-[Chroma als ZIP herunterladen](https://github.com/PurpleProgrammer/Chroma/archive/refs/heads/main.zip) und entpacken. Öffne `preferences/index.html` lokal im Browser.
+[Download the source ZIP](https://github.com/PurpleProgrammer/Chroma/archive/refs/heads/main.zip), extract it and open `preferences/index.html` in your browser.
 
-1. Gib den App-Namen ein und wähle das Start-Theme.
-2. Wähle den Stil der Bedienelemente. Ergänze bei Bedarf weitere Themes und eigene App-Farben.
-3. Klicke auf **Vorschau als JSON herunterladen**. Die Datei enthält deine [Designauswahl](preferences/) für dieses Projekt.
+1. Enter your app name and choose its initial theme.
+2. Pick a control style. Add optional themes and custom app colors.
+3. Select **Download preview as JSON** to save this project's [design settings](preferences/).
 
-## Mit Claude arbeiten
+## Working with Claude
 
-Erstelle das Übergabepaket einmal im entpackten Chroma-Ordner. Dafür brauchst du Python 3 und Node.js.
+If you already have the offline kit, start with START.html. To build it from source, use Python 3.9+ and Node.js 22 at the repository root.
 
 ```sh
 python3 handoff/build.py
 ```
 
-1. Entpacke `Chroma_Claude_Handoff.zip` und öffne `START.html`.
-2. Lade deine JSON-Datei, wähle eine neue oder bestehende App und beschreibe kurz dein Vorhaben.
-3. Lade das Projekt-ZIP herunter und gib es Claude zusammen mit dem folgenden Auftrag. Bei einer bestehenden App braucht Claude auch Zugriff auf den Quellcode.
+1. Extract `Chroma_Claude_Handoff.zip` and open `START.html`.
+2. Load your JSON, choose a new or existing app and describe the task.
+3. Download the project ZIP and give it to Claude with the prompt below. For an existing app, provide source access too.
 
-> Lies AUFTRAG.md, chroma-project.json und Chroma/CLAUDE.md. Folge dem vereinbarten Vorgehen und verwende nur die freigegebenen Themes. Prüfe die Umsetzung mit ABNAHME.md und melde mir Änderungen, Tests und offene Punkte.
+> Read BRIEF.md, chroma-project.json and Chroma/CLAUDE.md. Follow the Workflow section of BRIEF.md. Use only approved themes. Check the result against ACCEPTANCE.md and report changes, tests and open questions.
 
-Standardmässig zeigt Claude dir zuerst die wichtigste Ansicht in Hell und Dunkel und wartet auf deine Freigabe. Wenn du diese Ansicht schon geprüft hast, wähle beim Erstellen des Auftrags «Entwurf bereits freigegeben».
+By default, Claude shows the main view in light and dark modes and waits for a decision. If you have reviewed the design, choose **Design already approved** when creating the brief.
 
-[Anleitung zur Übergabe](handoff/) · [Regeln für Claude](CLAUDE.md) · [Abnahme](handoff/acceptance.md)
+[Handoff guide](handoff/) · [Claude instructions](CLAUDE.md) · [Acceptance checklist](handoff/acceptance.md)
 
-## Web und Rust
+## Web and Rust
 
-Die [Design-Tokens](tokens/) liefern die gemeinsamen Werte für beide Plattformen. Wähle den Adapter passend zur Oberfläche deiner App.
+Both platforms use the same [design tokens](tokens/). Choose the adapter that matches your app.
 
-- [Web und Tauri](integrations/web/) für HTML-Oberflächen
-- [Rust mit egui](integrations/egui/) für native Oberflächen
+- [Web and Tauri](integrations/web/) for HTML interfaces
+- [Rust with egui](integrations/egui/) for native interfaces
 
-[Einbindung und Tests](integrations/) · [Beispielprofil](tokens/example.json)
+[Integration and tests](integrations/) · [Sample profile](tokens/example.json)
 
-## Änderungen
+## Changes
 
-### 1.0 · In Vorbereitung
+### 1.0.0-rc.1
 
-- Claude zeigt vor der Umsetzung eine Vorschau in beiden Modi.
-- Jade hat überarbeitete Kontraste für Bedienelemente.
-- GitHub Actions prüft die Übergabe an Claude sowie die Web- und Rust-Adapter.
+- English is the default for the documentation, interactive previews and Claude handoff.
+- Claude previews both modes before implementation unless the design is already approved.
+- Light Jade keeps its gold slider fill with a higher-contrast edge.
+- GitHub Actions checks the configurator, handoff and web and Rust adapters.
 
-[Changelog](CHANGELOG.md) · [Entwicklungsversion](VERSION) · [Testläufe](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml)
+[Changelog](CHANGELOG.md) · [Version](VERSION) · [Test runs](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml)

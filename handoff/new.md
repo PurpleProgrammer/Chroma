@@ -1,15 +1,15 @@
-# Neue App mit Chroma gestalten
+# New app with Chroma
 
-Lies den gesamten Auftrag einschliesslich «Vorgehen», dann `Chroma/CLAUDE.md`, `chroma-project.json` und `ABNAHME.md`. Die Projektdatei legt die erlaubte Gestaltung fest. Andere JSON-Dateien dienen als Beispiele.
+Read this entire brief, including Workflow, then `Chroma/CLAUDE.md`, `chroma-project.json` and `ACCEPTANCE.md`. The project profile defines the permitted design. Other JSON files are examples.
 
-## Entwurf für die Kernaufgabe · bei offener Designentscheidung
+## Preview when approval is pending
 
-1. Bestimme Zielplattform, wichtigste Handlung und die Information, die man dafür zuerst braucht. Fehlt eine entscheidende Angabe, frage gezielt danach.
-2. Zeige die Hauptansicht mit repräsentativen Beispieldaten in Hell und Dunkel. Zeige auch einen für die App typischen Grenzfall, etwa einen langen Titel, einen leeren Bestand oder einen Eingabefehler.
-3. Benenne eine konkrete Gestaltungsentscheidung, die diese Aufgabe erleichtert. Prüfe anhand der Gestaltungsprinzipien, was entfallen kann.
+1. Identify the platform, primary action and information users need first. Ask about any essential missing detail.
+2. Show the main view in light and dark modes with realistic sample data and a relevant edge case such as a long title, empty library or invalid entry.
+3. Explain one design choice that helps the task. Use the design principles to identify what can be removed.
 
-## Umsetzung nach Freigabe
+## After approval
 
-Verwende das vereinbarte Framework und die passenden Referenzen in `Chroma/integrations/`. Binde die Gestaltung zentral ein. Setze nur beauftragte Funktionen um. Lass Chroma-Branding und Beispieldaten aus der ausgelieferten App weg.
+Use the agreed framework and relevant references in `Chroma/integrations/`. Centralize styling. Implement only requested features. Keep Chroma branding and example content out of the shipped app.
 
-Prüfe den Kernablauf und alle zutreffenden Punkte in `ABNAHME.md`. Liefere den dort beschriebenen Abschlussbericht mit Startbefehlen. Veröffentliche die App nur auf ausdrücklichen Auftrag.
+Test the core flow and complete all applicable checks in `ACCEPTANCE.md`. Provide the final report including launch commands. Publish only on explicit request.

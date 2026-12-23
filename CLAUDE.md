@@ -1,90 +1,75 @@
 # Chroma · Purple Design System
 
-Diese Anleitung gilt für die Umsetzung von Chroma in einer App. Die Pfade beziehen sich auf das [Chroma-Repository](https://github.com/PurpleProgrammer/Chroma). Bei Änderungen an Chroma selbst bleiben die freigegebenen Beispiele erhalten, sofern der Auftrag sie nicht ausdrücklich betrifft.
+Use this guide when applying Chroma to an app. Paths are relative to the [Chroma repository](https://github.com/PurpleProgrammer/Chroma) or the extracted Chroma folder. When editing Chroma itself, preserve approved examples unless explicitly asked to change them.
 
-## Übergabe als ZIP
+## Project handoff
 
-Wenn diese Datei unter `Chroma/CLAUDE.md` in einem Übergabepaket liegt, lies im übergeordneten Ordner `AUFTRAG.md`, `chroma-project.json` und `ABNAHME.md`. Die Projektdatei im übergeordneten Ordner bestimmt die Auswahl. `tokens/example.json` und `preferences/defaults.json` sind nur Beispiele. Alle relativen Referenzpfade dieser Anleitung funktionieren ab dem Ordner Chroma. Halte das Referenzpaket vom Quellcode der App getrennt und übernimm nur die jeweils benötigten Dateien mit ihren Lizenzen.
+In a project ZIP, read `../BRIEF.md`, `../chroma-project.json` and `../ACCEPTANCE.md`. The parent project profile controls the selection. Treat `tokens/example.json` and `preferences/defaults.json` as examples only. Keep references separate from the target code and copy only required assets with their licenses.
 
-## 1. Auftrag und Projekt klären
+## 1. Establish the scope
 
-1. Lies die Anweisungen der Ziel-App. Prüfe Framework, bestehende Komponenten, Theme-Verwaltung und Tests. Benenne den wichtigsten Arbeitsablauf der betroffenen Ansicht.
-2. Suche den JSON-Projektexport im Auftrag oder im Zielprojekt. Verwende bei mehreren Dateien die ausdrücklich zugeordnete. `app` ist optional. Fehlt eine eindeutige Zuordnung, frage gezielt nach der Datei, bevor du Designentscheidungen festschreibst.
-3. Behalte bei einem Redesign Funktionen, Daten, Navigation, Tastenkürzel, Markenname und App-Icon bei. Nutze die vorhandene Architektur. Übernimm aus den MiiM-Beispielen nur die benötigten Bedienmuster. Die Regenbogenblüte gehört zur Chroma-Dokumentation.
+1. Read the target project's instructions. Identify the framework, components, theme manager, tests and primary workflow.
+2. Find the assigned JSON export in the brief or project. The app name is optional. Ask for the correct file if several profiles exist without an explicit choice.
+3. Preserve features, data, navigation, shortcuts, brand, icon, localization and architecture. Borrow relevant interaction patterns from MiiM. The rainbow flower belongs to Chroma documentation.
 
-## 2. Projektexport prüfen
+## 2. Validate the project
 
-Die [Designauswahl](preferences/index.html) erzeugt mit «Vorschau als JSON herunterladen» die Konfiguration der Ziel-App. [Profil und Exportformat](preferences/README.md) erklären die Felder. `preferences/defaults.json` ist nur ein Beispiel für ein lokales Profil.
+Use **Download preview as JSON** in the [configurator](preferences/index.html). See the [profile guide](preferences/README.md).
 
-- Prüfe `version: 1`, die bekannten Kennungen und Feldtypen. `allowedThemes` muss mindestens eine eindeutige Kennung enthalten, ohne Duplikate. `theme` ist das Start-Theme und muss darin vorkommen.
-- Die Schlüssel von `themeTokens` müssen genau dieser Auswahl entsprechen. Prüfe pro Theme beide Farbmodi, Typografie, Radien und Variante sowie die gemeinsamen Werte für `spacing` und `motion`.
-- `showThemePicker` muss genau dann wahr sein, wenn mehr als ein Theme erlaubt ist. Melde bei widersprüchlichen Projektdaten das konkrete Feld und bitte um einen korrigierten Export. Erfinde keine fehlenden Werte und schalte keine zusätzlichen Themes frei.
+- Validate version 1, known IDs and field types. Require at least one unique entry in `allowedThemes`, no duplicates and a `theme` in that list.
+- Require exactly those keys in `themeTokens`. Check both color modes, typography, radii and variant per theme plus shared spacing and motion.
+- Require `showThemePicker` to equal `allowedThemes.length > 1`. Report inconsistent fields and request a corrected export. Never guess values or enable extra themes.
 
-| Projektauswahl | Verhalten der App |
+| Project selection | App behavior |
 | --- | --- |
-| Nur Jade | Starte mit Jade. Blende die Theme-Auswahl aus. Hell, Dunkel und System bleiben davon unabhängig. |
-| Jade und Ember, Start mit Jade | Zeige Ember und Jade alphabetisch. Starte ohne gespeicherte Wahl mit Jade. |
-| Früher gespeichertes Theme entfällt | Verwende das Start-Theme der neuen Konfiguration. Behalte weiterhin gültige persönliche Einstellungen. |
+| Jade alone | Start in Jade and hide the picker. Keep Light, Dark and System. |
+| Jade and Ember, starting in Jade | List Ember then Jade. Use Jade without a saved choice. |
+| Saved theme removed | Use the new project default and retain other valid settings. |
 
-Implementiere und bündle nur freigegebene Themes. Die sechs [Theme-Definitionen](themes/README.md) bilden den Katalog des Konfigurators. In der App genügt die zur Aufgabe passende Darstellungsauswahl. Exportfunktion und Vergleichsansicht bleiben im Konfigurator.
+Bundle only approved themes. The [catalog](themes/README.md), comparison and export tools belong in the configurator.
 
-## Vor der Umsetzung · Designentscheidung
+## Design decision
 
-Beachte das Vorgehen in `AUFTRAG.md` oder im direkten Auftrag. Wenn die Gestaltung der Zielansicht noch offen ist, erstelle zuerst eine separate Vorschau der wichtigsten Ansicht in Hell und Dunkel, mit realistischen, anonymen Beispieldaten. Bei bestehenden Apps zeige die Ausgangslage im gleichen Massstab und mit demselben Inhalt. Lass die produktive Oberfläche bis zur Entscheidung unverändert. Bei bereits erteilter Freigabe oder ausdrücklich gewünschter Direktumsetzung entfällt die erneute Rückfrage.
+Follow the Workflow section of the brief. When approval is pending, prepare a separate preview of the main view in light and dark modes with realistic anonymous data. For existing apps include the original at the same scale with matching content. Leave the production UI unchanged until the decision. Proceed directly when explicitly authorized.
 
-Zeige, welche Information sofort sichtbar sein muss, und begründe eine app-spezifische Entscheidung anhand der [Gestaltungsprinzipien](foundations/gestaltungsprinzipien.md). Prüfe insbesondere, ob die Aufgabe ohne Logo erkennbar bleibt. Benenne eine Stärke des bisherigen Designs, die erhalten bleiben soll. Wenn die Vorschau technisch nicht möglich ist, nenne die Einschränkung und zeige den Entwurf in einer verfügbaren Form mit klarer Kennzeichnung.
+Identify the information users need first. Explain one app-specific choice using the [design principles](foundations/principles.md). Cover the logo and check that the task remains recognizable. Name an existing strength to retain. If a live preview is unavailable, explain why and label any alternative clearly.
 
-## 3. Darstellung zentral auflösen
+## 3. Resolve appearance centrally
 
-Halte unveränderliche Projektvorgaben, gespeicherte Nutzerwahl und einen allfälligen Vorschauentwurf getrennt. Speichere stabile Kennungen pro App, keine Listenpositionen. Prüfe eine gespeicherte Wahl auch beim Start und nach Updates gegen `allowedThemes`.
+Separate immutable project settings, saved preferences and draft. Persist stable IDs per app. Validate saved choices against the allowlist at startup and after updates.
 
-Bei Exporten mit `designTokens` gelten die [aufgelösten Regeln](tokens/README.md) im Projekt. Nutze `themeTokens[id].roles[mode]` für Farben und `themeTokens[id].components` für die fünf Komponentengruppen. Lies Typografie, Mindestgrössen, Bewegung und Kontrast aus der exportierten Auswahl und den gemeinsamen Skalen. Bei älteren v1-Dateien ohne diese Felder gelten die folgenden Zuordnungen.
+Use the project's [resolved tokens](tokens/README.md) when present. Read `themeTokens[id].roles[mode]`, the five groups in `themeTokens[id].components`, typography, minimum sizes, motion and contrast. For legacy v1 exports without resolved roles, map raw colors centrally.
 
-1. Bestimme das gültige Theme. Verwende seine Werte aus `themeTokens[id]`. Speichere bei `mode = system` die Systemwahl und reagiere auf Änderungen der Betriebssystemdarstellung. Bei explizitem Hell oder Dunkel bleibt der Modus konstant.
-2. Ordne `colors.light` oder `colors.dark` zentral den Farbrollen des Frameworks zu. Nutze `bg` für die Grundfläche, `panelbg` für Felder, `fg` und `muted` für Text, `accent` mit `ink` für Hauptaktionen und `sel` mit `selText` oder geprüftem `fg` für Auswahl. `alt` ist ein zweiter Akzent. Prüfe die Lesbarkeit auch bei Hover, Fokus, Fehler und geöffneten Menüs.
-3. Nutze die aufgelösten Werte aus `typography.heading`, `typography.ui`, `radius.control`, `radius.panel` und `spacing`. Binde die benötigten Schriften mit den zugehörigen Lizenzen aus `assets/fonts/` ein. Erhalte explizite Schrift-, Form- und Dichtevorgaben beim Theme-Wechsel. Beachte die [Grundlagen](foundations/README.md) und [gemeinsamen Werte](foundations/tokens.json) für skalierbare Einheiten, Mindestgrössen und Bewegung.
-4. Aktualisiere die Oberfläche ohne Verlust von Eingaben, Auswahl, Fokus, Scrollposition oder laufenden Aufgaben. Bei einer Vorschau speichert erst «Übernehmen» die Wahl. «Verwerfen» stellt den aktiven Zustand wieder her. «Standard» verwendet die Vorgaben dieser App. Melde Speicherfehler und erhalte die bisherige gültige Wahl.
+1. Resolve the theme and load its tokens. Persist System as a preference and subscribe to OS appearance changes. Explicit Light or Dark stays fixed.
+2. Map light or dark colors to framework roles. Use `bg` for canvas, `panelbg` for fields, `fg` and `muted` for text, `accent` with `ink` for primary actions, `sel` with `selText` or verified `fg` for selection and `alt` for secondary accents. Check hover, focus, errors and open menus.
+3. Read `typography.heading`, `typography.ui`, `radius.control`, `radius.panel` and `spacing`. Ship required fonts with licenses from `assets/fonts/`. Preserve explicit font, shape and density choices across theme switches. Use [foundations](foundations/README.md) and [shared scales](foundations/tokens.json).
+4. Preserve edits, selection, focus, scroll and running tasks. Apply commits the preview. Discard restores the active state. Defaults use the app's project values. Report storage errors and retain the last valid choice.
 
-## 4. Stil und Komponenten anwenden
+## 4. Apply style and components
 
-Verwende die [Stilkennungen](components/control-styles.json) und die Variante des aktuell aktiven Themes. Die Buchstaben dienen nur dem Vergleich.
+Use [stable IDs](components/control-styles.json) and the active theme's variant. Letters are comparison labels.
 
-| Stil | Merkmale |
+| Style | Appearance |
 | --- | --- |
-| A · `clear` | Flache Konturen, klare Markierung der Auswahl |
-| B · `studio` | Eingelassene Gruppen, präzise Skalen und sichtbare Druckkanten |
-| C · `petal` | Asymmetrische Ecken, versetzte Farbkante, zentrierter Text der Hauptaktion |
-| D · `petal` mit `fan` | Nur bei `chroma-bloom` und expliziter Freigabe für dieses Theme. Bei anderen Themes gilt `standard`. |
+| A · Clear · `clear` | Flat contours and distinct selection |
+| B · Studio · `studio` | Recessed groups, calibrated scales and raised edges |
+| C · Petal · `petal` | Asymmetric corners, offset color edge and centered primary label |
+| D · Petal with `fan` | Explicit opt-in for `chroma-bloom` only. Resolve other themes to `standard`. |
 
-Vermeide eine globale Regenbogenfärbung. Bei Bloom C tragen die Navigationssymbole Farbe. Bei D kommen farbige Beschriftungen und ein Blattgriff hinzu, dessen Farbe der Position auf dem Verlauf folgt. Bei Jade Hell bleibt die Füllung der Reglerspur goldfarben (#C2A15A). Zeichne die Kontur aus `components.fields.slider.fillOutline.light` innen auf der Füllung in 1 px Jadegrün (primary, #0F3B2E). Die ungefüllte Spur bleibt frei. Der Webadapter liefert dafür `--ch-slider-outline` als box-shadow. Jade Dunkel behält seine eigene Palette.
+Limit rainbow accents to their designated roles. Bloom C colors navigation icons. D adds colored labels and a petal thumb that samples the gradient beneath it. In light Jade keep the gold slider fill (#C2A15A). Draw a 1 px green inset (#0F3B2E) from `components.fields.slider.fillOutline.light` only on the filled segment. The web adapter supplies the shadow in `--ch-slider-outline`. Preserve dark Jade.
 
-Wähle je nach Aufgabe die passende [Komponentenreferenz](components/README.md). Die HTML-Dateien zeigen interaktive Zustände, die Grafiken sind vereinfachte Übersichten.
+Use [interactive component references](components/README.md) for states. Graphics simplify the examples. For active pagination use `components.collections.pagination.currentFocus`, a 2 px inset in the current label color (onPrimary over primary), including hover.
 
-- [4a · Bedienelemente](components/bedienelemente.html) für Aktionen, Schalter und Auswahl.
-- [4b · Eingabefelder](components/eingabefelder.html) für Suche, Validierung, Dropdowns und Regler.
-- [4c · Navigation](components/navigation.html) für Seitenleiste, mobile Leiste, Tabs und Kontextmenüs.
-- [4d · Rückmeldungen](components/rueckmeldungen.html) für Dialoge, Fortschritt, Fehler und leere Ansichten.
-- [4e · Medienbibliothek](components/medienbibliothek.html) für Listen, Karten, Tabellen und Filter.
+Keep filename changes prominent in Renovo and chapter structure visible in Eolas. Give every extra card, gradient or symbol a specific job.
 
-Richte die Gestaltung an der [Kernaufgabe der App](foundations/gestaltungsprinzipien.md) aus. Bei Renovo müssen Änderungen am Dateinamen sofort sichtbar sein, bei Eolas die Kapitelstruktur. Verwende zusätzliche Karten, Verläufe und dekorative Symbole nur mit einer konkreten Funktion.
+## 5. Integrate and verify
 
-## 5. Integration und Abnahme
+Read the [integration guide](integrations/README.md). Use the web module for static web and Tauri, or the Rust adapter for egui 0.31. Retain the host toolkit, map its roles and inspect custom drawing calls.
 
-Bei Rust liest [Project::load](preferences/rust/src/lib.rs) den Projektexport. Nutze `choices()` für die erlaubten Themes, `resolve(saved_theme)` für die gültige Auswahl und `theme_tokens(theme)` für die Werte. Prüfe zusätzlich die Inhalte der Farb- und Typografieobjekte. `Appearance::load` allein prüft keine Projektfreigaben. Binde das Ergebnis an das vorhandene UI-Toolkit und den Speicher der Ziel-App an.
+In Rust use [Project::load](preferences/rust/src/lib.rs), `choices()`, `resolve(saved_theme)` and `theme_tokens(theme)`. Validate nested color and typography values too. Appearance::load alone cannot enforce project permissions. Connect to host storage and rendering.
 
-Prüfe vor der Übergabe die betroffenen Ansichten mit repräsentativen Testdaten. Verwende im Projekt-ZIP `ABNAHME.md`, bei direktem Repository-Zugriff `handoff/acceptance.md`. Dokumentiere die Hauptansicht in Hell und Dunkel. Nenne die tatsächlich geprüften Zustände, Geräte, Fenstergrössen, Testergebnisse und offenen Punkte im Abschlussbericht. Bewerte die technische Umsetzung und die gestalterische Freigabe getrennt.
+For optional `appColors`, map each label and usage to its function. Read `values[theme][scheme][state]` for the resolved light or dark scheme and normal or selected state. Use the base color only for authoring. Test actual backgrounds. Leave absent roles absent.
 
-- Erststart, Neustart, ungültige gespeicherte Wahl, Hell, Dunkel und laufender Systemwechsel. Bei mehreren Themes auch den Wechsel mit offenen Eingaben testen.
-- Schmale und breite Fenster, lange Texte, Schriftvergrösserung, Tastatur und die Eingabegeräte der App prüfen. Fokus, Auswahl und Fehler müssen ohne Farbe erkennbar sein.
-- Kontrast von mindestens 4,5:1 für normalen Text und 3:1 für grosse Schrift, relevante Konturen und Fokus prüfen. Bei reduzierter Bewegung die strengere Vorgabe von System und App anwenden. Wiederholte Ladeanimationen aussetzen und Fortschritt weiterhin anzeigen.
-- Führe die relevanten Builds und Tests der Ziel-App aus. Berichte knapp über umgesetzte Themes, Startwerte, geänderte Dateien, geprüfte Zustände und offene Prüfungen. Unterscheide Logiktests von einer visuellen Prüfung.
+Complete ACCEPTANCE.md in the project ZIP or handoff/acceptance.md in the repository. Verify first launch, restart, invalid preferences, live system changes and switches during edits. Test narrow and wide screens, long labels, type scaling and relevant input devices. Communicate focus, selection and errors independently of color. Require 4.5:1 for regular text and 3:1 for large type, essential outlines and focus. Honor the stricter motion preference, pause looping animation and retain progress information.
 
-Für die aktive Seitenzahl gilt `components.collections.pagination.currentFocus`. Verwende einen 2 px breiten Fokusrahmen nach innen in der aktuellen Beschriftungsfarbe (onPrimary auf primary). Prüfe auch den gleichzeitigen Hover-Zustand.
-
-## 6. Adapter für Zielprojekte
-
-Für Exporte ab Schritt 6b zuerst die [Framework-Integration](integrations/README.md) prüfen. Verwende für statische Web- und Tauri-Oberflächen das Modul in integrations/web und für egui 0.31 den Rust-Adapter in integrations/egui. Prüfe bei selbst gezeichneten Oberflächen auch die direkten Zeichenaufrufe. Behalte das vorhandene Toolkit bei und übertrage die Farbrollen auf dessen Komponenten. Liefere keine Beispieldaten oder ungewählten Themes mit der Ziel-App aus.
-
-## App-Farben · 6e
-
-Lies das optionale Feld `appColors` im Projekt. Ordne jede Rolle gemäss `label` und `usage` der jeweiligen Funktion zu. Nutze `values[theme][scheme][state]` mit dem aktiven Theme, dem aufgelösten Modus light oder dark und normal oder selected. Die Grundfarbe dient der Konfiguration. Verwende die exportierten Zustandswerte und prüfe den Kontrast auf den tatsächlichen Flächen. Bei fehlendem Feld keine Beispielrollen ergänzen. Siehe [App-Farben](preferences/README.md).
+Run the target builds and tests. Report changed files, themes, defaults, actual platforms, sizes, states, light and dark captures and pending checks. Separate simulated tests from visual checks, and technical readiness from design approval.

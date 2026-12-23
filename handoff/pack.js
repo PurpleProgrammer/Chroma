@@ -37,32 +37,32 @@ function archive(files){
 const safeText=value=>String(value||'').replace(/[\r\n\x00-\x1f]/g,' ').trim()
 function checkProfile(p){
   validate(p)
-  if(p.app!=null&&typeof p.app!=='string')throw Error('App-Name prüfen.')
-  if(!['theme','inter','editorial','plex'].includes(p.fontProfile)||!['theme','precise','balanced','soft'].includes(p.shape)||!['compact','standard','roomy'].includes(p.density))throw Error('Bitte Schrift, Form und Dichte im Konfigurator prüfen.')
+  if(p.app!=null&&typeof p.app!=='string')throw Error('Check the app name.')
+  if(!['theme','inter','editorial','plex'].includes(p.fontProfile)||!['theme','precise','balanced','soft'].includes(p.shape)||!['compact','standard','roomy'].includes(p.density))throw Error('Check the font, shape and density in the configurator.')
   for(const id of p.allowedThemes){
     const item=p.themeTokens[id]
-    if(!['light','dark'].every(mode=>['bg','fg','panelbg','accent','ink','alt','muted','sel'].every(k=>typeof item.colors?.[mode]?.[k]==='string'&&color.test(item.colors[mode][k]))))throw Error('Fehlende Farbwerte für '+id)
+    if(!['light','dark'].every(mode=>['bg','fg','panelbg','accent','ink','alt','muted','sel'].every(k=>typeof item.colors?.[mode]?.[k]==='string'&&color.test(item.colors[mode][k]))))throw Error('Missing colors for '+id)
   }
   return p
 }
 function prepare(p,kind,brief,approved=false){
   checkProfile(p)
-  if(!['new','existing'].includes(kind))throw Error('Projektart fehlt.')
-  const app=safeText(p.app)||'Ziel-App'
+  if(!['new','existing'].includes(kind))throw Error('Select a project type.')
+  const app=safeText(p.app)||'Target app'
   const themeSummary=p.allowedThemes.map(k=>p.themeTokens[k].name).join(', ')
   const name=app.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'App'
   const plan=approved===true
-    ? 'Die Zielansicht ist bereits freigegeben. Setze den Auftrag direkt um. Die technische und visuelle Abnahme bleibt erforderlich.'
-    : 'Zeige zuerst die Vorschau in Hell und Dunkel. Lass die Ziel-App unverändert und warte vor der vollständigen Umsetzung auf meine Entscheidung. Frage, ob ich den Entwurf übernehmen, anpassen oder verwerfen möchte.'
-  const text=templates[kind].replace('\n\n','\n\n## Vorgehen\n\n'+plan+'\n\n')+'\n## Projekt\n\n'+[
-    'App · '+app,'Start · '+p.theme,'Freigegeben · '+themeSummary,
-    'Theme-Wechsler · '+(p.showThemePicker?'Ja':'Nein'),
-    'Modus · '+p.mode,'Stil · '+p.style+' / '+p.variant,
-    'App-Farben · '+(Object.keys(p.appColors||{}).join(', ')||'keine'),
-    'Schrift · '+p.fontProfile,'Form · '+p.shape,'Dichte · '+p.density
-  ].map(line=>'- '+line).join('\n')+'\n\n## Mein Auftrag\n\n'+(brief.trim()||'Verwende meinen begleitenden Auftrag im Chat.')+'\n'
+    ? 'The target view is approved. Proceed with implementation. Complete the technical and visual checks.'
+    : 'Show light and dark previews first. Leave the target app unchanged and wait for my decision before implementation. Ask whether to accept, revise or discard the design.'
+  const text=templates[kind].replace('\n\n','\n\n## Workflow\n\n'+plan+'\n\n')+'\n## Project\n\n'+[
+    'App · '+app,'Start · '+p.theme,'Approved · '+themeSummary,
+    'Theme picker · '+(p.showThemePicker?'Yes':'No'),
+    'Mode · '+p.mode,'Style · '+p.style+' / '+p.variant,
+    'App colors · '+(Object.keys(p.appColors||{}).join(', ')||'none'),
+    'Font · '+p.fontProfile,'Shape · '+p.shape,'Density · '+p.density
+  ].map(line=>'- '+line).join('\n')+'\n\n## My brief\n\n'+(brief.trim()||'Use the instructions I provided in chat.')+'\n'
   return {
-    filename:'Chroma_'+name+'_'+(kind==='new'?'Neu':'Redesign')+'.zip',
-    text, files:{'AUFTRAG.md':text,'chroma-project.json':JSON.stringify(p,null,2)+'\n','ABNAHME.md':templates.acceptance,...references}
+    filename:'Chroma_'+name+'_'+(kind==='new'?'New':'Redesign')+'.zip',
+    text, files:{'BRIEF.md':text,'chroma-project.json':JSON.stringify(p,null,2)+'\n','ACCEPTANCE.md':templates.acceptance,...references}
   }
 }

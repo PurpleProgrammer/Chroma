@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Dialoge und Rückmeldungen 4d</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Dialogs and feedback</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -116,23 +116,23 @@ dialog.D .primary{box-shadow:2px 2px var(--bg),4px 4px var(--edge)}
 
 </style>
 <main>
-<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04d &nbsp; / &nbsp; Dialoge und Rückmeldungen</span></header>
-<h1>Musik für unterwegs</h1>
-<p>Starte den Album-Download oder springe direkt zu einer Meldung. Unter «Laden» kannst du die Verbindung trennen und den Download danach fortsetzen. Das ⓘ zeigt den Speicherbedarf.</p>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Dialogs and feedback</span></header>
+<h1>Music on the go</h1>
+<p>Start the album download or jump to a message. In the loading state, disconnect and resume the download. Select ⓘ to check the space required.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
-<label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
-<label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
-<button id="reset">Zurücksetzen</button>
+<label>Mode <select id="mode"><option value="0">Dark</option><option value="1">Light</option></select></label>
+<label>Style <select id="layout"><option value="A">A · Clear</option><option value="B">B · Studio</option><option value="C">C · Petal</option><option value="all" selected>Compare all</option></select></label>
+<label id="variants">Petal <select id="effect"><option value="C">Standard</option><option value="D">Fan</option><option value="CD">Compare both</option></select></label>
+<button id="reset">Reset</button>
 </div>
-<nav aria-label="Zustand anzeigen" id="scenes"></nav>
+<nav aria-label="Show state" id="scenes"></nav>
 <div id="demo">
 <div class="sr" id="live" role="status" aria-atomic="true"></div>
 <div id="board"></div>
 <dialog id="modal" aria-labelledby="headingModal" aria-describedby="bodyModal"></dialog>
 </div>
-<footer><span>Chroma · Purple Design System</span><span>Simulation · Kein Netzwerkzugriff, keine Speicherung.</span></footer>
+<footer><span>Chroma · Purple Design System</span><span>Simulation · No network access or storage.</span></footer>
 
 </main>
 <script>
@@ -341,8 +341,8 @@ function artwork(i,p,bloom){
  <path stroke="${light}" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
  <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="${light}">MiiM — 0${i+1}</text></svg>`
 }
-const scenes={empty:'Leer',confirm:'Bestätigung',loading:'Laden',warning:'Warnung',error:'Fehler',success:'Erfolg',toast:'Toast'}
-const variants={A:['Klar','Ring'],B:['Studio','Pegel'],C:['Blütenblatt','Blüte'],D:['Fächer','Bloom exklusiv']}
+const scenes={empty:'Empty',confirm:'Confirm',loading:'Loading',warning:'Warning',error:'Error',success:'Success',toast:'Toast'}
+const variants={A:['Clear','Ring'],B:['Studio','Levels'],C:['Petal','Bloom'],D:['Fan','Bloom only']}
 const icons={
  empty:'M3 6H9L11 8H21V20H3Z M9 14H15',
  confirm:'M12 3V15M7 10L12 15 17 10M4 16V20H20V16',
@@ -383,13 +383,13 @@ function loader(id,color){
 const button=(action,label,primary=false)=>`<button data-act="${action}" class="${primary?'primary':''}">${label}</button>`
 function message(k){
  const content={
-  empty:['Noch keine Offline-Alben','Nimm «Nachtfahrt» mit auf die Reise.',button('ask','Album herunterladen',true)],
-  confirm:['Album herunterladen?','Alle 3 Titel benötigen 24 MB auf diesem Gerät.',button('cancel','Abbrechen')+button('start','Herunterladen',true)],
-  remove:['Offline-Kopie entfernen?','Das Album bleibt in deiner Sammlung.',button('cancel','Behalten')+button('remove','Entfernen',true)],
-  loading:[paused?'Download pausiert':'Album wird geladen','',button('stop','Abbrechen')+button('fail','Netz trennen')+button('pause',paused?'Fortsetzen':'Pause',true)],
-  warning:['Kein WLAN verfügbar','Über das Mobilfunknetz werden 24 MB übertragen. Je nach Tarif können Kosten anfallen.',button('stop','Abbrechen')+button('start','Trotzdem laden',true)],
-  error:['Verbindung unterbrochen',pct?'Dein Fortschritt bleibt erhalten. Lade ab '+pct+' % weiter.':'Prüfe die Verbindung und versuche es erneut.',button('stop','Abbrechen')+button('resume','Erneut versuchen',true)],
-  success:['Offline verfügbar','Alle 3 Titel sind auf diesem Gerät verfügbar.',button('askRemove','Offline-Kopie entfernen')+button('save',saved?'Vormerkung aufheben':'Vormerken',true)]
+  empty:['No offline albums yet','Take “Night Drive” on your trip.',button('ask','Download album',true)],
+  confirm:['Download album?','All 3 tracks need 24 MB on this device.',button('cancel','Cancel')+button('start','Download',true)],
+  remove:['Remove offline copy?','The album stays in your library.',button('cancel','Keep')+button('remove','Remove',true)],
+  loading:[paused?'Download paused':'Downloading album','',button('stop','Cancel')+button('fail','Disconnect')+button('pause',paused?'Resume':'Pause',true)],
+  warning:['No Wi-Fi available','This will use 24 MB of mobile data. Your carrier may charge you.',button('stop','Cancel')+button('start','Download anyway',true)],
+  error:['Connection lost',pct?'Progress saved. Resume from '+pct+'%.':'Check your connection and try again.',button('stop','Cancel')+button('resume','Retry',true)],
+  success:['Available offline','All 3 tracks are on this device.',button('askRemove','Remove offline copy')+button('save',saved?'Unqueue':'Queue',true)]
  }
  return content[k]
 }
@@ -398,7 +398,7 @@ function surface(id,k,color){
  return `<div class="surface"><div class="status">
  ${busy?loader(id,color):'<div class="stamp">'+glyph(k)+'</div>'}
  <div><h3 id="heading${id}" tabindex="-1">${head}</h3><p id="body${id}" ${busy?'data-bytes':''}>${text}</p></div></div>
- ${busy?'<div class="meter"><div class="track" role="progressbar" aria-label="Album herunterladen" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span></div><span data-value></span></div>':''}
+ ${busy?'<div class="meter"><div class="track" role="progressbar" aria-label="Download album" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span></div><span data-value></span></div>':''}
  <div class="actions">${acts}</div></div>`
 }
 function draw(origin,focusAction){
@@ -413,10 +413,10 @@ function draw(origin,focusAction){
  <div class="caption">${id} · ${variants[id][0]} <span>${variants[id][1]}</span></div>
  <article aria-label="${variants[id][0]} · Offline">
  <div class="kicker">MiiM &nbsp; / &nbsp; OFFLINE ${wave}</div>
- <div class="album">${artwork(0,p,bloom)}<div><h2>Nachtfahrt</h2><div class="sub">Mira West · 3 Titel</div></div>
- <div class="tipwrap"><button class="help" data-act="tip" aria-label="Speicherbedarf" aria-describedby="tip${id}">${glyph('info')}</button><div class="tip" role="tooltip" id="tip${id}">24 MB · MP3 · 256 kbit/s<br>Nach dem Download kannst du alle Titel ohne Internet hören.</div></div></div>
+ <div class="album">${artwork(0,p,bloom)}<div><h2>Night Drive</h2><div class="sub">Mira West · 3 tracks</div></div>
+ <div class="tipwrap"><button class="help" data-act="tip" aria-label="Storage required" aria-describedby="tip${id}">${glyph('info')}</button><div class="tip" role="tooltip" id="tip${id}">24 MB · MP3 · 256 kbit/s<br>Once downloaded, all tracks play offline.</div></div></div>
  ${surface(id,k,color)}
- <div class="toast" ${notice?'':'hidden'}>${glyph('success')}<span>${notice}</span><button class="close" data-act="dismiss" aria-label="Meldung schliessen">${glyph('close')}</button></div>
+ <div class="toast" ${notice?'':'hidden'}>${glyph('success')}<span>${notice}</span><button class="close" data-act="dismiss" aria-label="Close message">${glyph('close')}</button></div>
  </article></section>`).join('')
  for(const b of $('scenes').children)b.setAttribute('aria-pressed',String(b.dataset.scene===scene))
  update()
@@ -433,7 +433,7 @@ function update(){
   s.style.setProperty('--leaf',s.dataset.id==='D'?leaf(pct):'var(--accent)')
   s.querySelector('.track').setAttribute('aria-valuenow',pct)
   s.querySelector('[data-value]').textContent=pct+' %'
-  s.querySelector('[data-bytes]').textContent=(pct*.24).toFixed(1).replace('.',',')+' von 24 MB'
+  s.querySelector('[data-bytes]').textContent=(pct*.24).toFixed(1)+' of 24 MB'
  })
 }
 function dismiss(){
@@ -455,13 +455,13 @@ function enter(next,id,value=0,toast=''){
  if(next==='loading')clock=setInterval(()=>{
   if(paused)return
   pct++
-  if(pct>=100)enter('success',board.contains(document.activeElement)?document.activeElement.closest('section')?.dataset.id:null,100,'Download abgeschlossen.')
+  if(pct>=100)enter('success',board.contains(document.activeElement)?document.activeElement.closest('section')?.dataset.id:null,100,'Download complete.')
   else update()
  },150)
 }
 function choose(k){
  saved=k==='toast'
- enter(k,null,({loading:32,error:46,success:100,toast:100})[k]||0,k==='toast'?'Album vorgemerkt.':'')
+ enter(k,null,({loading:32,error:46,success:100,toast:100})[k]||0,k==='toast'?'Album queued.':'')
 }
 function ask(k,id){
  source=id
@@ -475,13 +475,13 @@ function act(a,id){
  case 'ask':ask('confirm',id);break
  case 'askRemove':ask('remove',id);break
  case 'start':enter('loading',id);break
- case 'remove':saved=false;enter('empty',id,0,'Offline-Kopie entfernt.');break
- case 'stop':enter('empty',id,0,'Download abgebrochen.');break
+ case 'remove':saved=false;enter('empty',id,0,'Offline copy removed.');break
+ case 'stop':enter('empty',id,0,'Download canceled.');break
  case 'cancel':enter('empty',id);break
  case 'fail':enter('error',id,pct);break
  case 'resume':enter('loading',id,pct);break
  case 'pause':paused=!paused;draw(id,'pause');$('live').textContent=message('loading')[0];break
- case 'save':saved=!saved;enter('toast',id,100,saved?'Album vorgemerkt.':'Vormerkung aufgehoben.');break
+ case 'save':saved=!saved;enter('toast',id,100,saved?'Album queued.':'Removed from queue.');break
  case 'dismiss':dismiss();break
  }
 }

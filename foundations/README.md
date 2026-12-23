@@ -1,75 +1,49 @@
-# Chroma · Design-Grundlagen
+# Design foundations
 
-[tokens.json](tokens.json) enthält die gemeinsamen Werte. [preview.html](preview.html) zeigt die Auswirkungen auf eine Dateiliste. Für die lokale Vorschau im Projektordner `python -m http.server 8000 --bind 127.0.0.1` starten und [Vorschau öffnen](http://127.0.0.1:8000/foundations/preview.html).
+[Shared values](tokens.json) define the scales. See [design principles](principles.md) for review questions. Run `python3 -m http.server 8000 --bind 127.0.0.1` at the project root and [preview the same file list](http://127.0.0.1:8000/foundations/preview.html) at different sizes.
 
-## Was eine App übernimmt
+## Layout and input
 
-| Vorbild | Übernahme in Chroma |
-| --- | --- |
-| Eolas | Kleine Radien und optionale Serifentitel, Bedienung in Sans |
-| Renovo | 8/12 für Felder und Gruppen, 40 für Aktionen, Monospace für Pfade |
-| MiiM | Weiche Konturen mit 14/18/24 für Felder, Karten und Dialoge |
-| Orbis | 96 als Mindesthöhe einer TV-Zeile und gut sichtbarer Fokus |
-| NuAmp | Dichte Werkzeugleisten, gut unterscheidbare Ziffern und Symbole |
+Use logical units, a four-unit grid and a main step of eight. Reduce outer margins first on narrow screens.
 
-Die Profile sind Vorschläge für neue Oberflächen. Bestehende Werte wie MiiMs Hi-Fi-Radien 10/12/18 dürfen als benannte App-Ausnahme erhalten bleiben. Die Regenbogenblüte gehört zur Dokumentation. Jede App behält ihre Marke.
-
-## Layout und Bedienung
-
-Einheiten sind logische Grössen. Web verwendet CSS-Pixel und skalierbare Schrift in rem, Android dp und sp, Desktop die logischen Einheiten des Toolkits. In Rust die Werte einmal in die Koordinaten des Renderers übertragen. Bei bereits skalierten logischen Punkten entfällt ein weiterer DPI-Faktor.
-
-Abstände folgen einem 4er-Raster mit 8 als Hauptschritt. Die Dichte regelt Zwischenraum, Innenabstand und Aussenrand. Auf schmalen Ansichten den Rand bis auf 12 reduzieren, Werkzeugleisten umbrechen und sekundäre Informationen unter den Titel setzen. Lesereihenfolge und erreichbare Aktionen erhalten.
-
-| Dichte | Abstand | Innen | Rand | Aktion | Zeile |
+| Density | Gap | Padding | Margin | Control | Row |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Kompakt | 8 | 12 | 16 | 36 | 40 |
+| Compact | 8 | 12 | 16 | 36 | 40 |
 | Standard | 12 | 16 | 24 | 40 | 48 |
-| Grosszügig | 16 | 24 | 32 | 48 | 56 |
+| Roomy | 16 | 24 | 32 | 48 | 56 |
 
-Bedienhöhe = Maximum aus Aktion, Eingabeziel und tatsächlichem Platzbedarf. Zeilenhöhe = Maximum aus Dichtezeile, Eingabezeile, Bedienhöhe und Inhalt. Dieselbe Zielgrösse gilt für die Breite. Touch mindestens 48, TV mindestens 64 mit Zeilen ab 96. Auf Hybridgeräten bei möglicher Touchbedienung die grössere Zielfläche beibehalten. Keine überlappenden Trefferflächen.
+| Input | Target | Row | Body | Icon | Focus ring / gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pointer | 32 | 36 | 14 | 20 | 2 / 2 |
+| Touch | 48 | 48 | 16 | 24 | 2 / 2 |
+| TV | 64 | 96 | 22 | 32 | 3 / 4 |
 
-## Schrift und Form
+Use the largest of density, input minimum and actual content requirements. Allow text to wrap. Expand hit areas independently of artwork.
 
-Das bevorzugte Profil E kombiniert Fraunces für Titel und Abschnittsüberschriften mit DM Sans für Fliesstext, Navigation und Bedienelemente. Pfade, Zeitcodes und technische Werte erhalten Monospace. Zahlen in Spalten mit gleich breiten Ziffern setzen. Schriften mit der App ausliefern. Die [lokalen Originaldateien und Lizenzen](../assets/fonts/) entsprechen dem Schriftvergleich. Bei fehlendem Gewicht 600 verwendet die Vorschau den verfügbaren fetten Schnitt 700.
+## Type and shape
 
-Die Skala reicht von 12/18 für Zusatzinfos über 14/22 für Bedienoberflächen und 16/24 für Lesetext bis 20/28 und 28/36 für Überschriften. Erste Zahl = Schriftgrösse, zweite = Zeilenhöhe. Alle Rollen samt Zeilenhöhe mit dem Faktor input.body / 14 und der persönlichen Schriftvergrösserung skalieren. Für Texteingaben mindestens 16 bei Touch. Bei 200 % Textgrösse bleiben Aktionen und Inhalt erreichbar.
+Choose per project. Profile E pairs Fraunces headings with DM Sans for navigation, labels and body. Profile A uses Inter for precise interfaces. Profile B uses IBM Plex Sans for technical or data-heavy views. Keep the hierarchy in both modes. Ship required fonts and their licenses. Use monospace for paths and code.
 
-| Form | Feld | Gruppe | Dialog |
+Use scalable type with size and line height pairs of 12/18 for captions, 14/20 for labels, 14/22 for UI text, 16/24 for reading, 20/28 for sections and 28/36 for titles.
+
+| Shape | Control | Panel | Dialog |
 | --- | ---: | ---: | ---: |
-| Präzise | 6 | 10 | 14 |
-| Ausgewogen | 8 | 12 | 18 |
-| Weich | 14 | 18 | 24 |
+| Precise | 6 | 10 | 14 |
+| Balanced | 8 | 12 | 18 |
+| Soft | 14 | 18 | 24 |
 
-Ein Profil je Theme, identisch in Hell und Dunkel. Kreise bleiben für runde Motive und Schaltergriffe reserviert. Icons im 24er-Raster mit Strich 2, runden Enden und Verbindungen zeichnen. Symbolgrösse je Eingabeart anpassen. Reine Symbolaktionen benötigen einen zugänglichen Namen, bei Bedarf auch einen Hinweis bei Fokus.
+Use a consistent shape profile across modes. Reserve circles for round artwork and switch thumbs. Draw icons on a 24-unit grid with 2-unit round strokes. A filename tool such as Renovo can use balanced shapes and 40-unit actions. MiiM suits soft shapes. Retain documented exceptions such as Hi-Fi radii 10/12/18. In Orbis prioritize the 96-unit TV row and visible focus.
 
-## Flächen, Bewegung und Zugänglichkeit
+## Surfaces, motion and accessibility
 
-- Arbeitsfläche und Gruppen durch Tonwert oder Linie trennen. Schwebende Menüs und Dialoge dürfen Schatten verwenden. In elevation bezeichnet y die vertikale Verschiebung, blur den Weichzeichner und alpha die Deckkraft von Schwarz. Ohne Schatten oder Transparenz müssen Grenzen sichtbar bleiben.
-- Alle colorRoles pro Modus belegen. Text auf jeder verwendeten Fläche prüfen, einschliesslich onPrimary auf primary, hover und pressed sowie onSelection auf selection. Projektziele für normalen Text 4,5 zu 1, für grosse Titel ab 24 oder fett ab 19 sowie erforderliche Konturen und Fokus 3 zu 1, bei erhöhtem Kontrast für normalen Text 7 zu 1. Fehler, Auswahl und Erfolg mit Text oder Symbol kennzeichnen. Eigene Akzentfarben nur nach erneuter Prüfung anwenden.
-- Fokus aussen mit Ring und Abstand 2/2, am TV 3/4. Bei Bedarf zweite kontrastierende Kontur. Tab-Reihenfolge folgt dem Layout. Am TV Richtungstasten, Bestätigen und Zurück unterstützen. Beim Schliessen eines Dialogs Fokus zurückgeben. Fokus bleibt unabhängig von Auswahl erkennbar.
-- Rückmeldung, Flächenwechsel und Dialoge dauern 120/180/240 ms. Reduziert erlaubt nur kurze Farbwechsel bis 80 ms. Aus setzt alle Zeiten auf null. Die strengere Vorgabe aus System und App hat Vorrang. Fokus und Eingabe reagieren unmittelbar.
+Assign every color role in both modes. Check text on actual surfaces, including primary actions, selection, hover and open menus. Require 4.5:1 for regular text, 3:1 for large text, focus and essential outlines, and aim for 7:1 for enhanced text. Pair color with a symbol or wording.
 
-## Umsetzung für Claude und Rust
+Keep base surfaces flat. Use elevation for floating content and dialogs. Follow visual order with Tab and provide predictable directional focus on TV. Add a second contrasting outline if needed.
 
-1. JSON als versionierte Quelle verwenden. In Rust etwa mit typisierten Strukturen und serde einlesen oder beim Build generieren. Unbekannte Profilnamen auf defaults zurückführen. Unvollständige Werte beim Build melden.
-2. Geräteprofil bestimmen. App-Vorgaben und Theme laden, dann persönliche Dichte, Modus und Bedienhilfen anwenden. Mindestgrössen zuletzt prüfen. Farben, Form und Titelstil dürfen sich mit dem Theme ändern. Dichte, Eingabeart und Schriftvergrösserung bleiben unabhängig.
-3. Theme und Modus getrennt speichern. Bei Systemmodus auf Änderungen reagieren. Beim Wechsel alle Werte gemeinsam aktualisieren und Fokus, Scrollposition, Eingaben und Auswahl bewahren.
-4. Vor Freigabe mit langen deutschen Beschriftungen, 200 % Schrift, Tastatur, Touch, TV, reduzierter Bewegung und beiden Helligkeitsmodi testen. Die Vorschau nutzt eine neutrale Beispielpalette. Die verbindlichen Farbwerte stehen in den [Theme-Definitionen](../tokens/themes.json).
+Feedback, panels and dialogs take 120, 180 and 240 ms. Reduced motion permits up to 80 ms of color feedback and instant layout transitions. Off disables transitions. Honor the stricter system or app preference.
 
-## Persönliche Darstellung
+## Applying preferences
 
-Themes dürfen eigene Formen und Schriftvorgaben mitbringen. Nutzer können Schriftprofil, Form und Dichte unabhängig wählen. Jede Option bietet „Vom Theme übernehmen“. Nur explizite Abweichungen speichern und beim Themewechsel behalten. Beim Zurücksetzen einer einzelnen Option bleibt die übrige Auswahl erhalten. Priorität von niedrig nach hoch ist Systemstandard, App-Vorgabe, Theme, persönliche Auswahl, Anforderungen an die Bedienbarkeit.
+Read versioned JSON with typed structures such as Rust serde or generate values at build time. Resolve device profile, app defaults, theme and user overrides together. Explicit font, shape and density survive theme changes. Store mode separately and listen for system changes. Preserve edits, focus and navigation. See [appearance settings](../preferences/) and [integration](../integrations/).
 
-### Schriftwahl pro Projekt
-
-| Profil | ID | Titel und Abschnitt | Bedienung und Text |
-| --- | --- | --- | --- |
-| E · bevorzugt | `editorial` | Fraunces | DM Sans |
-| A | `inter` | Inter | Inter |
-| B | `plex` | IBM Plex Sans | IBM Plex Sans |
-
-Wenn ein Projekt keine eigene Wahl trifft, gilt E. Für eine neue App die drei Profile mit ihren realen Inhalten vergleichen. Eine bestehende App behält ihre bewusste Schriftwahl. Die Chroma-Wortmarke bleibt unverändert.
-
-Für Claude und Rust gilt der Schlüssel `fontProfile` aus `tokens.json`. Zuerst die Profil-ID nach obiger Priorität bestimmen. Bei `theme` die nächsttiefere Ebene verwenden. Unbekannte IDs auf `defaults.fontProfile` zurückführen. In `fontProfiles` bezeichnet `heading` die Schrift für `title` und `section`, `ui` alle übrigen Rollen ausser `code`. Für Titel die Fallback-Liste aus `fonts[profile.fallback]` anhängen, für Bedienung `fonts.sans`, für Code ausschliesslich `fonts.mono` verwenden.
-
-[Gestaltungsprinzipien und Prüffragen für Claude](gestaltungsprinzipien.md)
+Test long translated labels, 200% text, keyboard, touch, TV, reduced motion and both schemes. The preview uses neutral colors. Production values come from [theme definitions](../tokens/themes.json).

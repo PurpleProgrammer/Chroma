@@ -23,6 +23,6 @@ if(target>=0){
  const notices=licenses.map(f=>read('assets/fonts/'+f)).join('\n\n').replaceAll('&','&amp;').replaceAll('<','&lt;')
  const offline=html.replace(/\.\.\/(assets\/[\w./-]+\.(ttf|png))/g,(_,asset,ext)=>
   'data:'+(ext==='png'?'image/png':'font/ttf')+';base64,'+fs.readFileSync(path.join(root,asset)).toString('base64'))
-  .replace('</main>',()=>'<details><summary>Schriftlizenzen</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+notices+'</pre></details>\n</main>')
+  .replace('</main>',()=>'<details><summary>Font licenses</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+notices+'</pre></details>\n</main>')
  fs.writeFileSync(process.argv[target+1],offline)
 }

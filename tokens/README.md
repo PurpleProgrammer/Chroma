@@ -1,45 +1,44 @@
-# Design-Tokens und Komponentenregeln
+# Design tokens and component rules
 
-Der [Konfigurator](../preferences/index.html) erzeugt mit «Vorschau als JSON herunterladen» eine Projektdatei. Übergebe sie zusammen mit dem Zugang zu Chroma an Claude. [Das Beispiel](example.json) zeigt Bloom mit Fächer und Jade als ausdrücklich ausgewählte Alternative. Diese Kombination ist nur ein Testfall.
+Use **Download preview as JSON** in the [configurator](../preferences/index.html). Give Claude the export and access to Chroma. The [sample](example.json) demonstrates Bloom with Fan plus Jade as an explicit alternative.
 
-## Welche Quelle gilt?
+## Sources
 
-| Datei | Inhalt |
+| File | Contents |
 | --- | --- |
-| [Grundwerte](../foundations/tokens.json) | Einheiten, Abstände, Schriftrollen, Formen, Dichte, Eingabeprofile, Bewegung und Kontrast |
-| [Themes](themes.json) | Sechs stabile IDs, Farben je Modus, Titel- und UI-Schrift, Radien und Ausnahmen |
-| [Stilwahl](../components/control-styles.json) | Stile, Varianten und zulässige Kombinationen |
-| [Komponenten](components.json) | Gemeinsame Regeln für alle Komponenten, Abweichungen pro Stil und Fächer |
-| [App-Standard der Demo](../preferences/defaults.json) | Startwerte des Konfigurators |
+| [Foundations](../foundations/tokens.json) | Units, spacing, type, shapes, density, input, motion and contrast |
+| [Themes](themes.json) | Six stable IDs, colors by mode, fonts, radii and exceptions |
+| [Styles](../components/control-styles.json) | Allowed styles and variants |
+| [Components](components.json) | Shared rules and overrides by style and Fan |
+| [Demo defaults](../preferences/defaults.json) | Initial configurator settings |
 
-Die HTML-Referenzen unter components dokumentieren die freigegebenen Ansichten. Die SVG-Grafiken sind vereinfachte Vergleiche. Bei Änderungen zuerst die Quellen bearbeiten und den Konfigurator neu erzeugen. Die fünf bestehenden HTML-Referenzen sind eigenständige Momentaufnahmen.
+Edit sources first, then rebuild the embedded catalog. The five HTML component references are independent snapshots. SVG comparisons are simplified.
 
-## Export lesen
+## Reading a project
 
-Das Projektformat bleibt bei `version: 1`. `designTokens.version` versioniert die ergänzenden Regeln unabhängig. Die bisherigen Felder bleiben verfügbar. Für ältere Exporte ohne diese Ergänzung den aktuellen Konfigurator erneut verwenden, wenn vollständig aufgelöste Werte benötigt werden.
+Project format v1 and `designTokens.version` evolve separately. Re-export older profiles to include resolved rules.
 
-1. Ermittle die erlaubte Theme-ID und den effektiven Modus gemäss [Projektauswahl](../preferences/README.md). Verwende ausschliesslich den Eintrag aus `themeTokens[id]`.
-2. Nutze `roles[mode]` für die bereits zugeordneten Farben. Hexadezimale Werte haben das Format #RRGGBB oder #RRGGBBAA. `border` kann transparent sein. Für interaktive Konturen gilt `controlBorder`. Die unveränderten Rohfarben stehen unter `colors[mode]`.
-3. Verwende `typography`, `radius` und das gemeinsame `spacing` für die getroffene Auswahl. `designTokens` liefert die übrigen Skalen. Geometrie in logischen Einheiten, Text skalierbar und Zeiten in Millisekunden anwenden. Mindestgrössen pro Eingabegerät haben Vorrang vor der Dichte. Die strengere Bewegungspräferenz gilt.
-4. Lies `components` des aktiven Themes. Die fünf Gruppen heissen `controls`, `fields`, `navigation`, `feedback` und `collections`. Farbrollen wie `primary` verweisen auf den gleichnamigen Wert unter `roles[mode]`. Eckradien beginnen links oben und folgen dem Uhrzeigersinn. Paare für Grössen sind Breite und Höhe, Versätze sind x und y.
-5. Der Export führt gemeinsame Werte, Stil und optional Fächer rekursiv zusammen. Einzelwerte und Arrays werden ersetzt. Eine Auswahl mit nur einem Theme enthält keine Definitionen der anderen Themes. Fächer wird ausschliesslich bei ausdrücklicher Wahl für Bloom mit Blütenblatt ausgegeben.
+1. Resolve an [allowed theme and mode](../preferences/README.md) and read its `themeTokens[id]`.
+2. Use `roles[mode]` for #RRGGBB or #RRGGBBAA colors. Decorative border may be transparent. Use controlBorder for interactive outlines. Raw values remain in `colors[mode]`.
+3. Apply typography, radius, shared spacing and the remaining designTokens scales. Use logical dimensions, scalable type and milliseconds. Input minimums override density. Follow the stricter motion preference.
+4. Read controls, fields, navigation, feedback and collections under components. Resolve color references through roles. Corners run clockwise from top left. Size pairs are width and height. Offsets are x and y.
+5. The exporter merges shared rules, style and optional Fan recursively, replacing scalars and arrays. It includes only selected themes. Fan requires explicit Bloom and Petal opt-in.
 
-### Beispiele für die Umsetzung
+## Examples
 
-- Bei Jade Hell kommt `roles.light.sliderFill` vom Goldton. Bei Jade Dunkel bleibt die bisherige Akzentfarbe. Der Griff in Jade Hell bleibt dunkelgrün.
-- In Bloom folgt `components.fields.accents[mode]` der Reihenfolge Name, Suche, Reihenfolge, Überblendung, Beschreibung, Passwort der Eingabefeld-Vorschau. `spectrum` gilt für die übrigen Bloom-Akzente. Bei Blütenblatt enthalten die Navigationsfarben die vier Symbole in ihrer Anzeigereihenfolge.
-- Für Fächer bezeichnet `fill: spectrum` den Verlauf in `components.gradient`. Den Anteil zwischen Minimum und Maximum auf 0 bis 1 begrenzen und die beiden benachbarten Stopps in sRGB linear interpolieren. Die Griffmitte ist der Bezugspunkt. Bei Fortschrittsbalken gilt derselbe Verlauf.
-- Ausserhalb von Bloom können Erfolg, Warnung und Fehler dieselbe Akzentfarbe haben. Erhalte ein unterscheidbares Symbol und klaren Text. Nutze für eigene Aufgaben ein inhaltlich passendes Fehlersymbol.
+- Jade uses gold for light sliderFill and a dark green thumb. Preserve the dark accent.
+- Bloom field accents follow name, search, order, crossfade, description and password. Use spectrum for remaining accents. Petal navigation colors follow icon order.
+- For spectrum fills, clamp the normalized fraction to 0–1 and interpolate adjacent gradient stops linearly in sRGB. Sample the thumb center. Use the same gradient for progress.
+- Success, warning and error may share a color outside Bloom. Use distinct icons and clear text.
 
-## Reproduzieren und prüfen
+## Build and verify
 
-Im Projektstamm mit Node.js und ohne weitere Pakete ausführen.
+Run Node.js from the repository root without additional packages.
 
 ```sh
-node tokens/build.cjs --offline Chroma_6b.html
+node tokens/build.cjs
+node tokens/build.cjs --offline Configurator.html
 node tokens/build.cjs --check
 node preferences/test.cjs
-node preferences/test.cjs Chroma_6b.html
+node preferences/test.cjs Configurator.html
 ```
-
-Der erste Befehl synchronisiert den eingebetteten Katalog und erzeugt die eigenständige Datei mit Schriften, Lizenzen und Logo. Ohne --offline wird nur preferences/index.html synchronisiert. --check meldet Abweichungen. Die Tests verwenden ein simuliertes DOM. Sie prüfen Logik und Farbpaare, keine Darstellung im Browser.

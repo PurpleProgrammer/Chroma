@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   handoff:
-    name: Konfigurator, Web und Claude-Paket
+    name: Configurator, web and Claude handoff
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,21 +20,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Offline-Paket bauen, entpacken und prüfen
+      - name: Build, unpack and verify offline kit
         run: python3 handoff/build.py
 
   rust:
-    name: Rust und egui
+    name: Rust and egui
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Stabiles Rust einrichten
+      - name: Install stable Rust
         run: rustup toolchain install stable --profile minimal
-      - name: Designprofile testen
+      - name: Test design profiles
         run: cargo +stable test --manifest-path preferences/rust/Cargo.toml
-      - name: egui-Adapter testen
+      - name: Test egui adapter
         if: success() || failure()
         run: cargo +stable test --manifest-path integrations/egui/Cargo.toml

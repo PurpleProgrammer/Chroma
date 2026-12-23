@@ -1,23 +1,19 @@
-# Chroma 1.0 · Theme-Auswahl
+# Six themes
 
-Die sechs Gestaltungsrichtungen und ihre beiden Modi sind festgelegt. Die Vorschau dient als visuelle Referenz. Siehe auch [Komponenten](../components/) und [Integration in Apps](../integrations/).
+Compare the same album in both modes. See also [components](../components/) and [integration](../integrations/).
 
-[![Chroma Bloom, Ember, Jade, Monochrome, Nebula und Parchment in Hell](../assets/readme/themes-hell.png)](../assets/readme/themes-hell.png)
-[![Dieselben sechs Themes in Dunkel](../assets/readme/themes-dunkel.png)](../assets/readme/themes-dunkel.png)
+![Light themes](../assets/readme/themes-light.png)
+![Dark themes](../assets/readme/themes-dark.png)
 
-| Theme | Kennung | Schriftprofil | Form |
+| Theme | Stable ID | Font profile | Shape |
 | --- | --- | --- | --- |
-| Chroma Bloom | chroma-bloom | E | Ausgewogen |
-| Ember | ember | A | Weich |
-| Jade | jade | A | Weich |
-| Monochrome | monochrome | B | Präzise |
-| Nebula | nebula | A | Weich |
-| Parchment | parchment | E | Präzise |
+| Chroma Bloom | chroma-bloom | E | Balanced |
+| Ember | ember | A | Soft |
+| Jade | jade | A | Soft |
+| Monochrome | monochrome | B | Precise |
+| Nebula | nebula | A | Soft |
+| Parchment | parchment | E | Precise |
 
-Für die Speicherung der Auswahl die Kennung und den Modus getrennt verwenden. Persönliche Einstellungen für Schrift, Form und Dichte bleiben beim Wechsel erhalten. Apps können ihre eigenen Themes ergänzen.
+Store IDs independently from mode. Preserve explicit font, shape and density preferences across theme changes.
 
-## Vorschau
-
-[vergleich.html](vergleich.html) nach dem Herunterladen des Repositorys im Browser öffnen. Die Datei verwendet die Schriften aus `assets/fonts`. Die [Farbpaletten](paletten.svg) zeigen vereinfachte Schriftproben. Mit «Hell und Dunkel» stehen beide Modi eines Themes nebeneinander. «Einheitliches Cover» zeigt ein festes Albumcover für alle Entwürfe. Die Musiktasten dienen der Ansicht.
-
-[Frühere Studien im Archiv](https://github.com/PurpleProgrammer/Chroma/tree/b48a630ca3ea284c0349030b8dfa2c7fcfa60272/themes)
+Open [compare.html](compare.html) in a downloaded copy with the fonts in assets/fonts. **Light and dark** places two modes side by side. **Same cover** holds artwork constant. Playback controls are illustrative. See the [palette overview](palettes.svg) for simplified type samples.

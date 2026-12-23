@@ -1,24 +1,21 @@
-# Chroma in einer App einsetzen
+# Integrating Chroma
 
-Die Adapter verwenden das Projektformat v1 mit Design-Tokens 1.0.0 aus der [Token-Referenz](../tokens/README.md).
+Both adapters consume project format v1 with [design tokens 1.0.0](../tokens/README.md).
 
-| Ziel | Einstieg | Aufgabe der App |
+| Target | Start here | Host responsibilities |
 | --- | --- | --- |
-| Web, Tauri 2 mit HTML, CSS und JavaScript | [Modul](web/chroma.mjs), [Basisstile](web/chroma.css), [Renovo-Zuordnung](web/renovo.css) | Export laden, Bedienelemente anbinden, Auswahl speichern |
-| Rust mit eframe/egui 0.31 | [Adapter](egui/src/lib.rs), [Cargo.toml](egui/Cargo.toml) | Schriftdateien registrieren, Systemmodus melden, Standard-Widgets und eigene Zeichnungen verbinden |
+| Web or Tauri 2 | [Module](web/chroma.mjs), [styles](web/chroma.css), [Renovo mapping](web/renovo.css) | Load the export, wire controls and persist settings |
+| Rust with eframe/egui 0.31 | [Adapter](egui/src/lib.rs), [manifest](egui/Cargo.toml) | Register fonts, supply system appearance, connect widgets and custom painting |
 
-## Gemeinsamer Ablauf
+Keep the export immutable. Bundle only approved themes and necessary fonts with licenses. Reserve the [sample](../tokens/example.json) for testing. Adapters check the fields they consume. Validate any additional component rules before use.
 
-1. Verwende die exportierte Projektdatei als unveränderliche Vorgabe. Bündle nur die darin genannten Themes und die benötigten Schriften samt Lizenz. Das [Beispielprofil](../tokens/example.json) gehört zur Testseite.
-2. Prüfe den Export, bevor die App ihn übernimmt. Die Adapter prüfen die für sie relevanten Felder. Fehler bei weiteren verwendeten Feldern der Komponentenregeln muss die jeweilige App behandeln.
-3. Speichere pro App nur die persönliche Wahl von Theme und Modus. Zeige den Theme-Wechsel nur für mehrere erlaubte Themes. Hell, Dunkel und System gelten unabhängig davon. Bleibt eine alte ID nach einem Update übrig, verwende das Start-Theme.
-4. Bei Änderungen den vorhandenen UI-Zustand behalten. Eine neue Auswahl erst nach erfolgreicher Speicherung als übernommen kennzeichnen. Benutzerdefinierte Komponenten lesen die aufgelösten Regeln aus demselben Profil. Die Adapter liefern Grundstile und Werte. Die Anwendung implementiert ihre konkreten Ansichten.
+Persist personal theme and mode per app. Hide the picker for one theme. Always allow Light, Dark and System. Fall back to the project default for obsolete IDs. Preserve running UI state and confirm changes only after successful storage. Custom components read the same resolved rules.
 
-## Web und Tauri
+## Web and Tauri
 
-Das Modul läuft ohne npm-Abhängigkeiten. Die [Testseite](web/demo.html) lässt sich vom Stamm des Chroma-Repos aus mit `python -m http.server 8000 --bind 127.0.0.1` unter [localhost](http://127.0.0.1:8000/integrations/web/demo.html) öffnen. Für eine eigenständige Testdatei mit eingebetteten Schriften nutze `node integrations/web/build.cjs Chroma_6c.html`. Die Demo liest nur eine ausgewählte JSON-Datei und simuliert eine Dateivorschau.
+No npm dependencies are required. Run `python3 -m http.server 8000 --bind 127.0.0.1` at the repository root and open the [demo](http://127.0.0.1:8000/integrations/web/demo.html). For an offline file with embedded fonts run `node integrations/web/build.cjs Preview.html`. The file list is simulated.
 
-Für eine App die beiden Dateien chroma.mjs und chroma.css einbinden. Im Tauri-Frontend die Datei aus dem lokalen App-Paket oder durch den bestehenden Rust-Konfigurationsdienst bereitstellen. Das folgende Beispiel setzt einen bereits geladenen Export, ein optionales lokales Profil und die beiden Auswahlfelder voraus.
+Include chroma.mjs and chroma.css. In Tauri supply JSON from bundled assets or the existing Rust configuration service. This example expects a loaded project, optional saved choice and two select elements.
 
 ```js
 import { mount } from './chroma.mjs'
@@ -35,21 +32,20 @@ export function bindDesign(project, saved, picker, mode) {
 }
 ```
 
-Das Label des Theme-Felds zusammen mit dem Feld ausblenden. Die Werte des Modusfelds sind `system`, `light` und `dark`. Für die Speicherung `app.current.theme` und `app.current.mode` lesen. `scheme` ist die effektive Darstellung. Über `onChange` können Canvas-Elemente auf Wechsel reagieren. Beim Entfernen oder Ersetzen der Einbindung `app.dispose()` ausführen. Der Adapter entfernt seine Listener und stellt die vorherigen Variablen wieder her.
+Hide the theme label with its field. Mode options are `system`, `light` and `dark`. Save `app.current.theme` and `app.current.mode`. The resolved appearance is `scheme`. Use `onChange` for canvas rendering. Call `app.dispose()` before unmounting or replacing a scope to remove listeners and restore variables.
 
-CSS-Variablen beginnen mit `--ch-`. Aus `onPrimary` wird `--ch-on-primary`. Nutze die Paare `primary/onPrimary` und `selection/onSelection` zusammen. Die CSS-Klassen sind bewusst lokal einsetzbar. Die Demo zeigt eine kleine Auswahl. Für weitere Komponenten gilt `app.current.components`.
+CSS variables use the prefix `--ch-`. For example, onPrimary becomes `--ch-on-primary`. Pair primary with onPrimary and selection with onSelection. Use `app.current.components` for components beyond the demo.
 
-**Renovo** nutzt Tauri 2 und ein statisches Frontend. Die optionale Datei renovo.css nach ui/style.css und chroma.css laden. Sie ordnet die vorhandenen `--rv-*`-Variablen zu. Das Hervorheben der geänderten Zeichen und die Monospace-Schrift separat beibehalten und in beiden Modi prüfen. Die bestehende Einstellungsablage inklusive portablem Betrieb weiterverwenden. CLI und Umbenennungslogik bleiben unabhängig.
+For a Renovo-style integration, load renovo.css after ui/style.css and chroma.css to map existing `--rv-*` variables. Retain monospace and changed-character highlighting in both modes. Reuse portable settings storage and keep CLI and rename logic independent.
 
-## Rust und egui
+## Rust and egui
 
-Im Projekt die Ordner integrations/egui und preferences/rust sowie preferences/defaults.json in derselben relativen Struktur bereitstellen. In Cargo.toml den Pfad zur lokalen Crate anpassen und in der Anwendung egui 0.31 verwenden.
+Keep integrations/egui, preferences/rust and preferences/defaults.json in their relative locations. Adjust the local crate path in Cargo.toml and use egui 0.31.
 
 ```toml
 [dependencies]
 chroma-egui = { path = "Chroma/integrations/egui" }
 ```
-
 ```rust
 use chroma_egui::{Adapter, Options, Skin};
 
@@ -62,24 +58,24 @@ fn apply_design(ctx: &egui::Context, app: &Adapter, opts: Options)
 }
 ```
 
-Lade den Export einmal mit `Adapter::load(json)?`. Nutze `choices()` und `show_picker()` für die Einstellungen. Setze in `Options` die gespeicherten Werte, `system_dark`, `reduced_motion` und `touch`. Bei einer Änderung neu auflösen und vor dem Zeichnen anwenden. Einen zentralen Adapter für alle Fenster verwenden. Die Werte liegen in logischen Punkten vor. Das vorhandene DPI-Scaling berücksichtigen.
+Load once with `Adapter::load(json)?`. Call `choices()` and `show_picker()`. Supply saved preferences, `system_dark`, `reduced_motion` and `touch` in Options. Resolve again on change and apply before painting. Share one adapter across windows. Respect logical points and existing DPI scaling.
 
-`Skin::apply` setzt Grundfarben, Radien, Abstand, Mindesthöhe und Feedbackdauer. Die Schriftbezeichnungen stehen unter `heading` und `ui_font`. Die App registriert die Fontdaten und berücksichtigt die jeweiligen Textrollen. Bei reduzierter Bewegung auch eigene Animationen anhalten. Für asymmetrische Blätter, Fächer und Verläufe stehen die Regeln unter `skin.components` zur Verfügung.
+`Skin::apply` sets base colors, radii, spacing, minimum height and feedback duration. Register font data for `heading` and `ui_font` and apply text roles. Pause custom animations for reduced motion. Read asymmetric corners, Fan and gradients from `skin.components`.
 
-**NuAmp** zeichnet eigene Oberflächen. In rust/src/draw.rs am Übergang zur bestehenden Palette die folgenden Rollen pro Darstellungswechsel anwenden.
+For a custom NuAmp palette in rust/src/draw.rs, map these fields on appearance changes.
 
-| Bestehende Felder | Chroma-Rollen |
+| Existing fields | Chroma roles |
 | --- | --- |
 | lcd_top, lcd_bot, lcd_text | panel, canvas, text |
 | accent, list_cur | primary |
 | list_top, list_bot, list_text | raised, panel, text |
-| list_sel und dazugehöriger Text | selection, onSelection |
+| list_sel and its label | selection, onSelection |
 
-Die Helligkeitsstufen des bestehenden Materials für accent_lt und accent_dk aus der neuen Akzentfarbe ableiten. Auch direkte Farbkonstanten und Nebenfenster prüfen. Die eigens gezeichneten Bedienelemente verwenden `skin.colors["primary"]` und die weiteren Rollen direkt. Den Modus als Kennung speichern und eine vorhandene NuAmp-Palette nur bei expliziter Zuordnung migrieren. Audio, Fensterkopplung und Tastenkürzel bleiben erhalten.
+Derive accent_lt and accent_dk from the new accent. Inspect direct color constants and secondary windows. Use `skin.colors["primary"]` and other roles when painting. Store mode by ID and migrate palettes only with explicit mappings. Preserve audio, window docking and shortcuts.
 
-## Prüfungen
+## Tests
 
-Vom Chroma-Stamm aus ausführen.
+Run from the repository root.
 
 ```sh
 node tokens/build.cjs --check
@@ -89,4 +85,4 @@ cargo test --manifest-path preferences/rust/Cargo.toml
 cargo test --manifest-path integrations/egui/Cargo.toml
 ```
 
-Die Node-Tests verwenden ein simuliertes DOM. Zusätzlich im Zielsystem prüfen, ob die Schrift verfügbar ist, der Tastaturfokus erhalten bleibt und ein Wechsel zwischen Hell und Dunkel alle Fenster erfasst. Nutze dafür die [Abnahmecheckliste](../handoff/acceptance.md).
+Node tests simulate the DOM. Check actual fonts, retained focus and live switching in every target window. Follow the [acceptance checklist](../handoff/acceptance.md).

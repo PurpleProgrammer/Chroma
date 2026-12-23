@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Medienbibliothek 4e</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Media library</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -141,19 +141,19 @@ article table .heart{width:38px}
 details{margin-bottom:24px}
 </style>
 <main>
-<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04e &nbsp; / &nbsp; Listen, Karten und Tabellen</span></header>
-<h1>Zwölf Alben, drei Ansichten</h1>
-<p>Wechsle zwischen Liste, Kacheln und Tabelle. Öffne ein Album für die Titelliste oder markiere es mit dem Herz. Alle Varianten zeigen dieselbe Auswahl.</p>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Lists, cards and tables</span></header>
+<h1>Twelve albums, three views</h1>
+<p>Switch between list, grid and table views. Open an album for its tracks or tap the heart to save it. All views share your selection.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
-<label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
-<label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
-<button id="reset">Zurücksetzen</button>
+<label>Mode <select id="mode"><option value="0">Dark</option><option value="1">Light</option></select></label>
+<label>Style <select id="layout"><option value="A">A · Clear</option><option value="B">B · Studio</option><option value="C">C · Petal</option><option value="all" selected>Compare all</option></select></label>
+<label id="variants">Petal <select id="effect"><option value="C">Standard</option><option value="D">Fan</option><option value="CD">Compare both</option></select></label>
+<button id="reset">Reset</button>
 </div>
 <div id="live" role="status" class="sr"></div>
 <div id="board"></div>
-<footer><span>Chroma · Purple Design System</span><span>Beispieldaten · Änderungen gelten bis zum Neuladen.</span></footer>
+<footer><span>Chroma · Purple Design System</span><span>Sample data · Changes last until you reload.</span></footer>
 
 </main>
 <script>
@@ -362,20 +362,20 @@ function artwork(i,p,bloom){
  <path stroke="${light}" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
  <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="${light}">MiiM — 0${i+1}</text></svg>`
 }
-const variants={A:['Klar','Linie'],B:['Studio','Vertiefte Flächen'],C:['Blütenblatt','Versetzte Kanten'],D:['Fächer','Bloom exklusiv']}
+const variants={A:['Clear','Outline'],B:['Studio','Recessed surfaces'],C:['Petal','Offset edges'],D:['Fan','Bloom only']}
 const albums=[
- ['Nachtfahrt','Mira West',2026,'MP3',1,'Letztes Licht|Über den Pass|Am Zürichsee'],
- ['Morgenrot','Jan Frei',2025,'FLAC',0,'Tagwache|Bergwind|Ausblick'],
- ['Gezeiten','Nora Blau',2024,'FLAC',1,'An der Mole|Salzluft|Heimweg'],
- ['Zwischen den Zeilen','Ada Lind',2026,'MP3',0,'Seite eins|Leselicht|Nachwort'],
- ['Horizont','Mira West',2023,'MP3',1,'Westwärts|Unterwegs|Fernlicht'],
+ ['Night Drive','Mira West',2026,'MP3',1,'Last Light|Over the Pass|Lake Zurich'],
+ ['Daybreak','Jan Frei',2025,'FLAC',0,'Reveille|Mountain Wind|Outlook'],
+ ['Tides','Nora Blau',2024,'FLAC',1,'On the Pier|Salt Air|Way Home'],
+ ['Between the Lines','Ada Lind',2026,'MP3',0,'Page One|Reading Light|Afterword'],
+ ['Horizon','Mira West',2023,'MP3',1,'Westbound|On the Road|High Beams'],
  ['Lausanne','Émile Rey',2022,'FLAC',1,'Rivage|Lumière|Le lac'],
- ['Stadt aus Glas','Karo Rot',2025,'MP3',0,'Fensterplatz|Spiegelbild|Über den Dächern'],
- ['Polarlicht','Lio Berg',2021,'FLAC',1,'Eiszeit|Norden|Grüner Himmel'],
- ['Arvenwald','Jan Frei',2024,'FLAC',0,'Harz|Kronen|Moos'],
- ['Nach dem Regen','Nora Blau',2022,'MP3',1,'Pfützen|Aufklaren|Spätsommer'],
- ['Für einen Augenblick','Ada Lind',2020,'MP3',1,'Lichtspiel|Schwarzweiss|Zeitlupe'],
- ['Sonnenwende','Karo Rot',2026,'FLAC',0,'Mittsommer|Tanz im Hof|Glut']
+ ['City of Glass','Karo Rot',2025,'MP3',0,'Window Seat|Reflection|Above the Rooftops'],
+ ['Aurora','Lio Berg',2021,'FLAC',1,'Ice Age|North|Green Sky'],
+ ['Pine Forest','Jan Frei',2024,'FLAC',0,'Resin|Canopy|Moss'],
+ ['After the Rain','Nora Blau',2022,'MP3',1,'Puddles|Clearing Skies|Late Summer'],
+ ['For a Moment','Ada Lind',2020,'MP3',1,'Play of Light|Black and White|Slow Motion'],
+ ['Solstice','Karo Rot',2026,'FLAC',0,'Midsummer|Courtyard Dance|Embers']
 ].map(([name,artist,year,format,local,songs],id)=>({id,name,artist,year,format,local,songs:songs.split('|')}))
 const icons={
  list:'M8 5H21M8 12H21M8 19H21M3 5H4M3 12H4M3 19H4',
@@ -407,12 +407,12 @@ function cover(i,p,bloom){
 const initial=()=>({q:'',view:'list',filters:new Set(),fav:new Set([0,2,4,5,8,10]),sort:'id',dir:1,page:1,open:null,covers:true})
 let s=initial()
 const fold=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('ß','ss')
-const cols={id:'Sammlung',name:'Album',artist:'Interpret',year:'Jahr',format:'Format',local:'Offline'}
+const cols={id:'Library',name:'Album',artist:'Artist',year:'Year',format:'Format',local:'Offline'}
 function result(){
  const words=fold(s.q).trim().split(/\s+/)
  const f=k=>s.filters.has(k)
  const items=albums.filter(a=>(!f('fav')||s.fav.has(a.id))&&(!f('local')||a.local)&&(!(f('MP3')||f('FLAC'))||f(a.format))&&words.every(w=>fold([a.name,a.artist,...a.songs,a.year,a.format].join(' ')).includes(w)))
- items.sort((a,b)=>s.dir*String(a[s.sort]).localeCompare(String(b[s.sort]),'de-CH',{numeric:true})||a.id-b.id)
+ items.sort((a,b)=>s.dir*String(a[s.sort]).localeCompare(String(b[s.sort]),'en-US',{numeric:true})||a.id-b.id)
  const pages=Math.max(1,Math.ceil(items.length/4))
  s.page=Math.min(pages,Math.max(1,s.page))
  return {pages,total:items.length,items:items.slice(4*(s.page-1),4*s.page)}
@@ -452,11 +452,11 @@ function render(focusId='',focusKey='',cursor=null){
  const fan='<span class="fan" aria-hidden="true">'+palette[0].map((c,i)=>`<i style="--petal:${c};--angle:${i*25-62}deg"></i>`).join('')+'</span>'
  const btn=(cmd,txt,attrs='',cls='')=>`<button class="${cls}" data-cmd="${cmd}" ${attrs}>${txt}</button>`
  const badge=a=>`<span class="badge ${a.local?'local':''}">${a.local?'Offline':'Stream'}</span>`
- const heart=a=>btn('heart:'+a.id,icon('heart'),`aria-label="Favorit · ${a.name}" aria-pressed="${s.fav.has(a.id)}"`,'heart square')
+ const heart=a=>btn('heart:'+a.id,icon('heart'),`aria-label="Favorite · ${a.name}" aria-pressed="${s.fav.has(a.id)}"`,'heart square')
  const rows=items.map(a=>({...a,art:cover(a.id,p,bloom)}))
  const arrow=s.dir===1?'↑':'↓'
  const sorts=Object.entries(cols).map(([k,v])=>`<option value="${k}" ${s.sort===k?'selected':''}>${v}</option>`).join('')
- const pagesHTML=pages>1?`<nav class="pager" aria-label="Seiten">${btn('page:'+(s.page-1),icon('prev'),'aria-label="Vorherige Seite" '+(s.page===1?'disabled':''))}<div class="links">${Array.from({length:pages},(_,i)=>btn('page:'+(i+1),i+1,'aria-label="Seite '+(i+1)+'" '+(s.page===i+1?'aria-current="page"':''))).join('')}</div>${btn('page:'+(s.page+1),icon('next'),'aria-label="Nächste Seite" '+(s.page===pages?'disabled':''))}</nav>`:''
+ const pagesHTML=pages>1?`<nav class="pager" aria-label="Pages">${btn('page:'+(s.page-1),icon('prev'),'aria-label="Previous page" '+(s.page===1?'disabled':''))}<div class="links">${Array.from({length:pages},(_,i)=>btn('page:'+(i+1),i+1,'aria-label="Page '+(i+1)+'" '+(s.page===i+1?'aria-current="page"':''))).join('')}</div>${btn('page:'+(s.page+1),icon('next'),'aria-label="Next page" '+(s.page===pages?'disabled':''))}</nav>`:''
  const markup=[...ids].map(id=>{
   const table=s.view==='table',grid=s.view==='grid'
   const list=rows.map((a,i)=>{
@@ -469,15 +469,15 @@ function render(focusId='',focusKey='',cursor=null){
    return grid?`<div class="tile" ${tone}>${trigger}<div class="foot">${badge(a)}${heart(a)}</div>${details}</div>`:`<div ${tone}><div class="entry">${trigger}${badge(a)}${heart(a)}</div>${details}</div>`
   }).join('')
   const headers=Object.entries(cols).slice(1).map(([k,v])=>`<th scope="col" ${s.sort===k?'aria-sort="'+(s.dir===1?'ascending':'descending')+'"':''}>${btn('sort:'+k,v+(s.sort===k?' '+arrow:''))}</th>`).join('')
-  const content=!total?`<div class="empty"><p>Kein Album passt zu dieser Auswahl.</p>${btn('all','Suche und Filter löschen')}</div>`:table?`<div class="tablebox" tabindex="0" role="region" aria-label="Albumtabelle, seitlich scrollbar"><table><thead><tr>${headers}<th scope="col"><span class="sr">Favorit</span></th></tr></thead><tbody>${list}</tbody></table></div>`:`<div class="${grid?'grid':'list'}">${list}</div>`
+  const content=!total?`<div class="empty"><p>No albums match your filters.</p>${btn('all','Clear search and filters')}</div>`:table?`<div class="tablebox" tabindex="0" role="region" aria-label="Album table, scroll horizontally"><table><thead><tr>${headers}<th scope="col"><span class="sr">Favorite</span></th></tr></thead><tbody>${list}</tbody></table></div>`:`<div class="${grid?'grid':'list'}">${list}</div>`
   return `<section class="${id}" data-id="${id}"><div class="caption">${id} · ${variants[id][0]} <span>${variants[id][1]}</span></div>
   <article aria-label="Musikbibliothek · ${variants[id][0]}">
-  <div class="head"><div><div class="stamp">${wave} MiiM</div><h2>Alben</h2></div>
-  <div class="views" role="group" aria-label="Ansicht">${Object.entries({list:'Liste',grid:'Kacheln',table:'Tabelle'}).map(([v,label],i)=>btn('view:'+v,(v===s.view&&id==='D'?fan:icon(v))+label,`aria-pressed="${v===s.view}" ${colors(i+1)}`)).join('')}</div></div>
-  <div class="finder"><div class="search">${icon('search')}<input data-cmd="query" aria-label="Alben, Interpreten und Titel durchsuchen" placeholder="Album, Interpret oder Titel" value="${safe(s.q)}" autocomplete="off">${btn('clear',icon('clear'),'aria-label="Suche löschen" '+(!s.q?'disabled':''))}</div>
-  ${s.view==='list'?btn('covers',icon('cover'),`aria-pressed="${s.covers}" aria-label="Cover anzeigen" title="Cover ein- oder ausblenden"`,'square'):''}</div>
-  <div class="filters" role="group" aria-label="Filter">${[['fav','Favoriten',1],['local','Offline',4],['MP3','MP3',0],['FLAC','FLAC',3]].map(([k,label,i])=>btn('filter:'+k,(s.filters.has(k)?icon('check'):k==='fav'?icon('heart'):k==='local'?icon('offline'):'')+label,`aria-pressed="${s.filters.has(k)}" ${colors(i)}`)).join('')}</div>
-  <div class="meta"><strong>${total===1?'1 Album':total+' Alben'}</strong><div class="links"><select aria-label="Sortieren nach" data-cmd="select">${sorts}</select>${btn('reverse',arrow,'aria-label="Sortierung umkehren" title="Sortierung umkehren"')}</div></div>
+  <div class="head"><div><div class="stamp">${wave} MiiM</div><h2>Albums</h2></div>
+  <div class="views" role="group" aria-label="View">${Object.entries({list:'List',grid:'Grid',table:'Table'}).map(([v,label],i)=>btn('view:'+v,(v===s.view&&id==='D'?fan:icon(v))+label,`aria-pressed="${v===s.view}" ${colors(i+1)}`)).join('')}</div></div>
+  <div class="finder"><div class="search">${icon('search')}<input data-cmd="query" aria-label="Search albums, artists and tracks" placeholder="Album, artist or track" value="${safe(s.q)}" autocomplete="off">${btn('clear',icon('clear'),'aria-label="Clear search" '+(!s.q?'disabled':''))}</div>
+  ${s.view==='list'?btn('covers',icon('cover'),`aria-pressed="${s.covers}" aria-label="Show cover" title="Toggle cover"`,'square'):''}</div>
+  <div class="filters" role="group" aria-label="Filter">${[['fav','Favorites',1],['local','Offline',4],['MP3','MP3',0],['FLAC','FLAC',3]].map(([k,label,i])=>btn('filter:'+k,(s.filters.has(k)?icon('check'):k==='fav'?icon('heart'):k==='local'?icon('offline'):'')+label,`aria-pressed="${s.filters.has(k)}" ${colors(i)}`)).join('')}</div>
+  <div class="meta"><strong>${total===1?'1 Album':total+' Albums'}</strong><div class="links"><select aria-label="Sort by" data-cmd="select">${sorts}</select>${btn('reverse',arrow,'aria-label="Reverse sort" title="Reverse sort"')}</div></div>
   ${content}${pagesHTML}</article></section>`
  }).join('')
  if(cursor!==null){
@@ -494,7 +494,7 @@ function render(focusId='',focusKey='',cursor=null){
    old.append(...Array.from(fresh.children).slice(3))
   }
  }else board.innerHTML=markup
- $('live').textContent=total+' Treffer · Seite '+s.page+' von '+pages
+ $('live').textContent=total+' matches · Page '+s.page+' of '+pages
  if(focusId&&cursor===null){
   const card=board.querySelector('.'+focusId)
   const target=card.querySelector('[data-cmd="'+focusKey+'"]:enabled')||card.querySelector('[aria-current]')||card.querySelector('input')

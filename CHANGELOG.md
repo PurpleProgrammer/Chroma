@@ -1,29 +1,36 @@
-# Chroma · Changelog
+# Chroma changelog
 
-## Unveröffentlicht
+## Unreleased
 
-Ziel ist die erste stabile Version 1.0.0. Der aktuelle Entwicklungsstand steht in [VERSION](VERSION).
+## 1.0.0-rc.1
 
-### Design und Konfiguration
+First release candidate for review. The stable 1.0.0 release is pending.
 
-- Chroma Bloom, Ember, Jade, Monochrome, Nebula und Parchment stehen in Hell und Dunkel zur Verfügung. Der Systemmodus folgt dem Gerät.
-- Klar, Studio und Blütenblatt bestimmen die Form der Bedienelemente. Fächer ergänzt Blütenblatt exklusiv bei Chroma Bloom.
-- Der Konfigurator exportiert die freigegebenen Themes, das Start-Theme, Schriftprofile, Komponentenregeln und optionale App-Farben als JSON.
-- Die Kontraste von Jade wurden für die Bedienung in Hell und Dunkel überarbeitet.
+### Design and configuration
 
-### Umsetzung und Qualität
+- Six themes support Light, Dark and live System appearance.
+- Clear, Studio and Petal define control shapes. Fan is exclusive to Chroma Bloom with Petal.
+- The configurator exports approved themes, initial theme, fonts, component rules and optional app colors as JSON.
+- Jade has improved control contrast. The gallery compares all six themes in the same music view.
 
-- Das Offline-Paket erstellt Projektaufträge für neue und bestehende Apps. Claude zeigt standardmässig zuerst einen Entwurf in beiden Modi.
-- Adapter für Web, Tauri und Rust mit egui verarbeiten das Projektprofil.
-- GitHub Actions prüft Konfiguration, Web-Adapter, Claude-Paket und Rust-Integration.
-- Die Startseite zeigt alle sechs Themes in derselben Musikansicht.
+### Integration and quality
 
-## Versionierung
+- The offline kit creates Claude briefs for new and existing apps. Light and dark previews precede implementation by default.
+- Web, Tauri and Rust with egui consume the project profile.
+- GitHub Actions checks the configurator, web adapter, Claude handoff and Rust integration.
 
-[VERSION](VERSION) enthält die Chroma-Version im Format MAJOR.MINOR.PATCH mit optionalem Vorabzusatz. Projektformat v1 und Design-Tokens 1.0.0 haben eigene Versionsnummern.
+### English defaults and migration
 
-- **MAJOR** steigt, wenn bestehende Integrationen oder Profile inkompatibel werden.
-- **MINOR** steigt bei rückwärtskompatiblen Erweiterungen.
-- **PATCH** steigt bei kompatiblen Fehlerkorrekturen.
+- Documentation, configuration, demos, feedback, examples and generated briefs now use English. Existing v1 profiles keep their IDs and user-provided text.
+- Extract the entire new kit in a separate folder. START.html now links to Configurator.html and Preview.html. Generated projects use BRIEF.md and ACCEPTANCE.md. Update scripts that previously depended on German filenames.
+- Use the [component index](components/), [theme gallery](themes/) and [principles](foundations/principles.md) for renamed references.
 
-Während der Entwicklung sammeln wir Änderungen unter «Unveröffentlicht». Ein Release Candidate erhält den Zusatz `-rc.1`, weitere Kandidaten eine fortlaufende Nummer. Bei der Freigabe erhalten die Änderungen eine eigene Überschrift mit Version und Datum. Der Git-Tag entspricht der freigegebenen Version mit vorangestelltem `v`.
+## Version policy
+
+[VERSION](VERSION) tracks Chroma as MAJOR.MINOR.PATCH with optional prerelease suffixes. Profile v1 and design tokens 1.0.0 are versioned separately.
+
+- Increment MAJOR for incompatible changes to profiles or integrations.
+- Increment MINOR for compatible additions.
+- Increment PATCH for compatible fixes.
+
+Collect changes under Unreleased. Number candidates starting at `-rc.1`. On approval, record the version and release date and prefix its Git tag with `v`.

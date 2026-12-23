@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Eingabefelder 4b</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Input fields</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -138,19 +138,19 @@ footer{border-top:1px solid #bdb4a8;padding:18px 0 36px;margin-top:26px}
 @media(forced-colors:active){.range input[type=range]{appearance:auto}.box{border-color:CanvasText}}
 </style>
 <main>
-<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>04b &nbsp; / &nbsp; Eingabefelder</span></header>
-<h1>Eine Playlist für die Nachtfahrt</h1>
-<p>Probiere die sieben Feldtypen aus. Suche nach «Pass», verschiebe den Regler oder gib mehr als 12 Sekunden ein. Änderungen erscheinen in allen Ansichten. Das Beispiel bleibt lokal.</p>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Input fields</span></header>
+<h1>A playlist for the night drive</h1>
+<p>Try the seven input types. Search for “Pass”, drag the slider or enter more than 12 seconds. Changes appear in every view and stay on this device.</p>
 <div class="tools">
 <label>Theme <select id="theme"></select></label>
-<label>Modus <select id="mode"><option value="0">Dunkel</option><option value="1">Hell</option></select></label>
-<label>Stil <select id="layout"><option value="A">A · Klar</option><option value="B">B · Studio</option><option value="C">C · Blütenblatt</option><option value="all" selected>Alle vergleichen</option></select></label>
-<label id="variants">Blütenblatt <select id="effect"><option value="C">Standard</option><option value="D">Fächer</option><option value="CD">Beide vergleichen</option></select></label>
-<label id="logoChoice">Logo D <select id="logo"><option value="wave">MiiM · Welle</option><option value="flower">Chroma · Blüte</option></select></label>
-<button id="reset">Zurücksetzen</button>
+<label>Mode <select id="mode"><option value="0">Dark</option><option value="1">Light</option></select></label>
+<label>Style <select id="layout"><option value="A">A · Clear</option><option value="B">B · Studio</option><option value="C">C · Petal</option><option value="all" selected>Compare all</option></select></label>
+<label id="variants">Petal <select id="effect"><option value="C">Standard</option><option value="D">Fan</option><option value="CD">Compare both</option></select></label>
+<label id="logoChoice">Logo D <select id="logo"><option value="wave">MiiM · Wave</option><option value="flower">Chroma · Bloom</option></select></label>
+<button id="reset">Reset</button>
 </div>
 <div id="board"></div>
-<footer><span>Keine Speicherung oder Übertragung. Bitte nur erfundene Passwörter einsetzen.</span><span id="profile"></span></footer>
+<footer><span>Nothing is stored or sent. Use a made-up password.</span><span id="profile"></span></footer>
 </main>
 <script>
 const themes=[
@@ -348,22 +348,22 @@ eye:'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
 hide:'<path d="M3 3l18 18M2 12Q12 -3 22 12Q12 27 2 12Z"/>'
 }
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>'
-const styles=[['A','Klar','Durchgehende Konturen und ein runder Schieber.'],['B','Studio','Vertiefte Felder und ein Regler mit Sekundenskala.'],['C','Blütenblatt','Asymmetrische Ecken und versetzte Farbkanten.'],['D','Fächer','Das Blütenblatt übernimmt die Farbe der Skala.']]
-const tracks=[['Letztes Licht','04:12'],['Über den Pass','03:48'],['Am Zürichsee','05:06'],['Nachtzug','03:27'],['Lichter am See','02:55']]
-const initial={title:'Letzter Zug nach Zürich',search:'',order:'manual',seconds:'5',notes:'Für die Fahrt über den Pass.',secret:'Nachtfahrt!'}
+const styles=[['A','Clear','Continuous outlines and a round slider thumb.'],['B','Studio','Recessed fields and a slider marked in seconds.'],['C','Petal','Asymmetric corners with offset color accents.'],['D','Fan','The petal follows the color under it.']]
+const tracks=[['Last Light','04:12'],['Over the Pass','03:48'],['Lake Zurich','05:06'],['Night Train','03:27'],['Lakeside Lights','02:55']]
+const initial={title:'Last Train to Zurich',search:'',order:'manual',seconds:'5',notes:'For the drive across the pass.',secret:'Night Drive!'}
 $('theme').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')
 board.innerHTML=styles.map(([id,name,desc])=>`<section class="${id}" data-id="${id}" aria-label="${name}">
-<div class="caption">${id} · ${name}<span>${id==='D'?'Bloom exklusiv':''}</span></div><p>${desc}</p>
+<div class="caption">${id} · ${name}<span>${id==='D'?'Bloom only':''}</span></div><p>${desc}</p>
 <article>
 <div class="kicker">MiiM &nbsp; / &nbsp; PLAYLIST ${id==='D'?'<img class="mark" alt="">':''}${'<svg viewBox="0 0 62 24" aria-hidden="true">'+[6,11,17,7,14,22,10,6,16,9,5,12].map((h,j)=>`<rect x="${5*j}" y="${12-h/2}" width="3" height="${h}" rx="1.5"/>`).join('')+'</svg>'}</div>
-<h2>Playlist bearbeiten</h2>
-<div class="field"><label for="title${id}">Name</label><div class="box"><input data-key="title" id="title${id}" required maxlength="48" aria-describedby="errTitle${id}"></div><div class="err" id="errTitle${id}" hidden>Bitte gib der Playlist einen Namen.</div></div>
-<div class="field"><label for="search${id}">Titel suchen</label><div class="box">${icon('search')}<input data-key="search" id="search${id}" type="search" autocomplete="off" placeholder="5 Titel durchsuchen" aria-controls="results${id}"><button data-action="clear" aria-label="Suche löschen">${icon('clear')}</button></div>
+<h2>Edit playlist</h2>
+<div class="field"><label for="title${id}">Name</label><div class="box"><input data-key="title" id="title${id}" required maxlength="48" aria-describedby="errTitle${id}"></div><div class="err" id="errTitle${id}" hidden>Enter a playlist name.</div></div>
+<div class="field"><label for="search${id}">Search tracks</label><div class="box">${icon('search')}<input data-key="search" id="search${id}" type="search" autocomplete="off" placeholder="Search 5 tracks" aria-controls="results${id}"><button data-action="clear" aria-label="Clear search">${icon('clear')}</button></div>
 <div class="results" id="results${id}" hidden></div><div class="meta" id="info${id}"></div></div>
-<div class="field"><label for="order${id}">Reihenfolge</label><select data-key="order" id="order${id}"><option value="manual">Wie hinzugefügt</option><option value="alpha">Titel A–Z</option><option value="duration">Kürzeste zuerst</option></select></div>
-<div class="field"><label for="range${id}">Überblendung</label><div class="range"><input type="range" data-key="range" id="range${id}" min="0" max="12" step="1"><div class="box"><input type="number" inputmode="numeric" data-key="seconds" id="seconds${id}" min="0" max="12" step="1" required aria-label="Überblendung in Sekunden" aria-describedby="errTime${id}"><span>s</span></div></div><div class="err" id="errTime${id}" hidden>Ganze Zahl von 0 bis 12 eingeben.</div></div>
-<div class="field"><div class="line"><label for="notes${id}">Beschreibung</label><span id="length${id}"></span></div><div class="box"><textarea id="notes${id}" data-key="notes" rows="2" maxlength="160" placeholder="Notiz zur Playlist"></textarea></div></div>
-<div class="field"><label for="secret${id}">Freigabepasswort</label><div class="box"><input type="password" id="secret${id}" autocomplete="off" data-key="secret" aria-describedby="demo${id}"><button data-action="reveal" aria-label="Passwort anzeigen" aria-pressed="false">${icon('eye')}</button></div><div class="hint" id="demo${id}">Nur Testdaten verwenden.</div></div>
+<div class="field"><label for="order${id}">Order</label><select data-key="order" id="order${id}"><option value="manual">As added</option><option value="alpha">Title A–Z</option><option value="duration">Shortest first</option></select></div>
+<div class="field"><label for="range${id}">Crossfade</label><div class="range"><input type="range" data-key="range" id="range${id}" min="0" max="12" step="1"><div class="box"><input type="number" inputmode="numeric" data-key="seconds" id="seconds${id}" min="0" max="12" step="1" required aria-label="Crossfade in seconds" aria-describedby="errTime${id}"><span>s</span></div></div><div class="err" id="errTime${id}" hidden>Enter a whole number from 0 to 12.</div></div>
+<div class="field"><div class="line"><label for="notes${id}">Description</label><span id="length${id}"></span></div><div class="box"><textarea id="notes${id}" data-key="notes" rows="2" maxlength="160" placeholder="Playlist note"></textarea></div></div>
+<div class="field"><label for="secret${id}">Sharing password</label><div class="box"><input type="password" id="secret${id}" autocomplete="off" data-key="secret" aria-describedby="demo${id}"><button data-action="reveal" aria-label="Show password" aria-pressed="false">${icon('eye')}</button></div><div class="hint" id="demo${id}">Use sample data only.</div></div>
 </article></section>`).join('')
 document.querySelector('.mark').src=document.querySelector('.identity img').src
 $('logo').onchange=()=>board.dataset.logo=$('logo').value
@@ -371,7 +371,7 @@ let state,lastTime
 function find(q,order){
  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
  const list=tracks.filter(([n])=>norm(n).includes(norm(q)))
- if(order==='alpha')list.sort((a,b)=>a[0].localeCompare(b[0],'de-CH'))
+ if(order==='alpha')list.sort((a,b)=>a[0].localeCompare(b[0],'en-US'))
  if(order==='duration')list.sort((a,b)=>a[1].localeCompare(b[1]))
  return list
 }
@@ -407,7 +407,7 @@ function sync(source,results=true){
    const q=state.search.trim(),matches=find(q,state.order),box=$('results'+id)
    box.hidden=!q
    box.innerHTML=q?matches.map(([n,t])=>`<button data-pick="${n}"><span>${n}</span><span>${t}</span></button>`).join(''):''
-   $('info'+id).textContent=q?(matches.length?matches.length+' von 5 Titeln':'Keine Treffer. Versuche «See».'):'Erster Titel · '+matches[0][0]
+   $('info'+id).textContent=q?(matches.length?matches.length+' of 5 tracks':'No matches. Try “Lake”.'):'First track · '+matches[0][0]
    $('search'+id).parentNode.querySelector('button').disabled=!state.search
   }
  }
@@ -425,7 +425,7 @@ function reveal(id,on){
  password.type=on?'text':'password'
  btn.innerHTML=icon(on?'hide':'eye')
  btn.setAttribute('aria-pressed',String(on))
- btn.setAttribute('aria-label',on?'Passwort verbergen':'Passwort anzeigen')
+ btn.setAttribute('aria-label',on?'Hide password':'Show password')
 }
 board.onclick=e=>{
  const b=e.target.closest('button')

@@ -1,5 +1,5 @@
-<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Design-Grundlagen</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Design foundations</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -16,26 +16,26 @@ section{background:#e9e5ef;border-radius:20px;padding:var(--margin);min-width:0;
 @media(max-width:580px){.file{flex-wrap:wrap}.file b{width:100%;padding-left:0}.file span{flex-basis:50%}article{padding:min(var(--pad),14px)}}
 @media(prefers-reduced-motion:reduce){article button{transition:none}}
 </style>
-<main><header><strong>Chroma</strong><span>Purple Design System &nbsp; / &nbsp; Entwurf 0.2</span></header>
-<h1>Design-Grundlagen</h1><p>Vergleiche dieselbe Dateiliste in verschiedenen Grössen und Formen. Wähle Dateien aus und prüfe den Fokus mit der Tabulatortaste.</p>
+<main><header><strong>Chroma</strong><span>Purple Design System &nbsp; / &nbsp; Foundations</span></header>
+<h1>Design foundations</h1><p>Compare the same file list at different sizes and shapes. Select files and use Tab to check keyboard focus.</p>
 <div class="grid"><aside id="settings"></aside><section hidden id="sample"><article>
-<div class="line"><h2>Projekte</h2><button id="all">Alle auswählen</button></div>
+<div class="line"><h2>Projects</h2><button id="all">Select all</button></div>
 <div class="files" id="files"></div>
-<div class="line bottom"><output id="status" aria-live="polite"></output><button class="primary" id="save">Übernehmen</button></div>
+<div class="line bottom"><output id="status" aria-live="polite"></output><button class="primary" id="save">Apply</button></div>
 </article><footer id="metrics"></footer></section></div>
-<p id="error"></p><small>Die Farben dienen dem Vergleich. Die Auswahl bleibt lokal und verändert keine Dateien.</small></main>
+<p id="error"></p><small>Colors are illustrative. Selections stay local and leave your files untouched.</small></main>
 <script>
 const $=id=>document.getElementById(id)
 async function start(){
 const t=await (await fetch('tokens.json')).json()
-const options={density:['Dichte','compact:Kompakt','standard:Standard','roomy:Grosszügig'],shape:['Form','precise:Präzise','balanced:Ausgewogen','soft:Weich'],input:['Eingabe','pointer:Desktop','touch:Touch','tv:TV'],fontProfile:['Schriftprofil',...Object.entries(t.fontProfiles).map(([id,p])=>id+':'+p.label)],scale:['Schriftgrösse','1:100 %','1.5:150 %','2:200 %']}
+const options={density:['Density','compact:Compact','standard:Standard','roomy:Roomy'],shape:['Shape','precise:Precise','balanced:Balanced','soft:Soft'],input:['Input','pointer:Desktop','touch:Touch','tv:TV'],fontProfile:['Font profile',...Object.entries(t.fontProfiles).map(([id,p])=>id+':'+p.label)],scale:['Font size','1:100 %','1.5:150 %','2:200 %']}
 for(const [id,[name,...items]] of Object.entries(options)){
 let label=document.createElement('label');label.textContent=name
 let menu=document.createElement('select');menu.id=id
 for(let item of items){let [v,s]=item.split(':');menu.add(new Option(s,v))}
 label.append(menu);$('settings').append(label);menu.onchange=update
 }
-$('settings').insertAdjacentHTML('beforeend','<button id="reset">Zurücksetzen</button>')
+$('settings').insertAdjacentHTML('beforeend','<button id="reset">Reset</button>')
 function reset(){for(let id in options)$(id).value=t.defaults[id]||$(id).options[0].value;update()}
 function update(){
 let d=t.density[$('density').value],s=t.shape[$('shape').value],i=t.input[$('input').value],f=i.body/14*Number($('scale').value)
@@ -49,19 +49,19 @@ const stack=heading?[profile.heading,...t.fonts[profile.fallback]]:[profile.ui,.
 let family=k==='code'?t.fonts.mono.join(','):[...new Set(stack)].join(',')
 set(k,v.weight+' '+(v.size*f/16)+'rem/'+(v.line/v.size)+' '+family)}
 set('duration',t.motion.full.feedback+'ms')
-$('metrics').innerHTML=['Aktion ab '+control,'Zeile ab '+row,'Feldradius '+s.control,'Gruppenradius '+s.panel,'Abstand '+d.gap].map(x=>'<span>'+x+'</span>').join('')
+$('metrics').innerHTML=['Min. target '+control,'Min. row '+row,'Field radius '+s.control,'Panel radius '+s.panel,'Gap '+d.gap].map(x=>'<span>'+x+'</span>').join('')
 }
 let buttons=[]
 function count(){return buttons.filter(b=>b.getAttribute("aria-pressed")==="true").length}
-function refresh(){let n=count();$('status').textContent=n+' von 3 ausgewählt';$('all').textContent=n===3?'Auswahl aufheben':'Alle auswählen'}
-for(let [name,size] of [['Nordlicht.epub','4 MB'],['Sommerreise.flac','28 MB'],['Weihnachtskarte_Familienfeier.png','2 MB']]){
+function refresh(){let n=count();$('status').textContent=n+' of 3 selected';$('all').textContent=n===3?'Clear selection':'Select all'}
+for(let [name,size] of [['Aurora.epub','4 MB'],['SummerTrip.flac','28 MB'],['HolidayCard_FamilyGathering.png','2 MB']]){
 let b=document.createElement('button');b.className='file';b.setAttribute("aria-pressed",String(!buttons.length))
 b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 2H14L19 7V22H5Z M14 2V7H19"/></svg><span>'+name+'</span><b>'+size+'</b><svg class="tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12L10 18L20 6"/></svg>'
 b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));refresh()};buttons.push(b);$('files').append(b)}
 $('all').onclick=()=>{let v=String(count()!==3);buttons.forEach(b=>b.setAttribute("aria-pressed",v));refresh()}
-$('save').onclick=()=>{$('status').textContent='Übernommen · '+count()+' von 3'}
+$('save').onclick=()=>{$('status').textContent='Applied · '+count()+' of 3'}
 $('reset').onclick=()=>{reset();buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(!j)));refresh()}
 reset();refresh();$('sample').hidden=false
 }
-start().catch(()=>{$('error').textContent='Bitte die Vorschau über den lokalen Server gemäss README öffnen.'})
+start().catch(()=>{$('error').textContent='Open the preview on a local server as described in the README.'})
 </script></html>

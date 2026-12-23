@@ -1,5 +1,5 @@
-<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma 1.0 · Sechs Themes</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma 1.0 · Six themes</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -59,26 +59,26 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 .jade{box-shadow:inset 0 0 0 1px var(--border)}.jade .active{color:var(--selText)}.jade .eq{fill:var(--selText)}
 </style>
 <main>
-<header><strong>Chroma</strong><span>1.0 &nbsp; / &nbsp; Theme-Auswahl &nbsp; · &nbsp; Purple Design System</span></header>
-<h1>Sechs Themes für Chroma</h1>
-<p>Alle sechs Themes von Chroma 1.0 in Hell und Dunkel. Vergleiche zwei Ansichten oder wähle für alle dasselbe Cover. Die Musiktasten dienen der Vorschau.</p>
+<header><strong>Chroma</strong><span>1.0 &nbsp; / &nbsp; Theme selection &nbsp; · &nbsp; Purple Design System</span></header>
+<h1>Six themes for Chroma</h1>
+<p>See all six Chroma themes in light and dark modes. Compare two views or use the same cover throughout. Playback controls are for display only.</p>
 <div class="bar">
-<div class="group"><button id="all">Übersicht</button><button id="duo">Direktvergleich</button></div>
-<div class="group" id="modes"><button id="dark">Dunkel</button><button id="light">Hell</button></div>
-<button id="cover" aria-pressed="false">Einheitliches Cover</button><button id="star">Favoriten (0)</button><span id="count"></span>
+<div class="group"><button id="all">Overview</button><button id="duo">Side by side</button></div>
+<div class="group" id="modes"><button id="dark">Dark</button><button id="light">Light</button></div>
+<button id="cover" aria-pressed="false">Same cover</button><button id="star">Favorites (0)</button><span id="count"></span>
 </div>
 <div id="grid"></div>
-<footer><span id="summary" aria-live="polite">Noch keine Favoriten</span><span>Die Auswahl gilt bis zum Neuladen der Seite.</span></footer>
+<footer><span id="summary" aria-live="polite">No favorites yet</span><span>Selections last until the page reloads.</span></footer>
 </main>
 <script>
 const data=[
-// Name, Schrift, Radius, Hintergrund / Fläche / Text / Aktion / Zweitfarbe je Modus
-['Chroma Bloom','E',8,'201226 352040 FFF6EB FF9A75 FEC552','FFF4DA FFFBF3 271528 8A164F FBBE32','Die Blüte aus dem Banner als Plattenmotiv. Apricot oder Beerenrot kennzeichnet die Aktion.'],
-['Jade','A',14,null,null,'Originalfarben von Celtic Editorial aus Eolas. Waldgrün und Gold tauschen je nach Modus die Hauptrolle.'],
-['Parchment','E',6,'2B2019 3A2C21 FAE8C6 EAC184 B68652','F1DFBD FBF0D8 402D20 733D24 C29355','Naturpapier und Sepiatinte mit feinen Fasern, Satzlinien und einem schmalen Buchfalz.'],
-['Ember','A',14,'160E0B 281813 FFF7F0 FF8500 FFB347','FFF1E6 FFFAF5 391B0A C34600 FF9F30','Orange Pulse · Eine kräftige Aktion auf warmem Grund.'],
-['Monochrome','B',6,'111111 242424 FAFAFA F5F5F5 969696','F3F3F3 FFFFFF 151515 161616 909090','Reduktion · Die Hierarchie entsteht allein aus Helligkeit und Schrift.'],
-['Nebula','A',14,'090F1F 19243B F5F7FC 159BFF 7655E8','E9EEFF F9FAFF 111E40 1852C6 8062E1','MiiM · Blau und Violett teilen sich die Fläche.']
+// Name, font, radius, background / surface / text / action / secondary color by mode
+['Chroma Bloom','E',8,'201226 352040 FFF6EB FF9A75 FEC552','FFF4DA FFFBF3 271528 8A164F FBBE32','The banner flower becomes the record label. Apricot or berry red marks the action.'],
+['Jade','A',14,null,null,'Celtic Editorial from Eolas. Forest green and gold trade places between modes.'],
+['Parchment','E',6,'2B2019 3A2C21 FAE8C6 EAC184 B68652','F1DFBD FBF0D8 402D20 733D24 C29355','Natural paper and sepia ink with fine fibers, ruled lines and a narrow fold.'],
+['Ember','A',14,'160E0B 281813 FFF7F0 FF8500 FFB347','FFF1E6 FFFAF5 391B0A C34600 FF9F30','Orange Pulse · A bold action against a warm backdrop.'],
+['Monochrome','B',6,'111111 242424 FAFAFA F5F5F5 969696','F3F3F3 FFFFFF 151515 161616 909090','Light and type alone establish the hierarchy.'],
+['Nebula','A',14,'090F1F 19243B F5F7FC 159BFF 7655E8','E9EEFF F9FAFF 111E40 1852C6 8062E1','MiiM · Blue and violet share the stage.']
 ]
 </script>
 <script>
@@ -146,11 +146,11 @@ function study(i,m){
  const [name,profile,r]=data[i], colors=palette(i,m), [title,body]=profiles[profile]
  const style=Object.entries(colors).map(([k,v])=>'--'+k+':'+v).join(';')
  return `<article data-mode="${m}" class="${(name.startsWith('Parchment')?'parchment ':'')+name.toLowerCase().replaceAll(' ','-')}" style="${style};--mode:${m};--body:'${body}',sans-serif;--title:'${title}',serif;--r:${r}px;--panel:${r===6?10:r+4}px">
- <div class="eyebrow"><span>MiiM &nbsp; / &nbsp; ALBEN</span>${i===0?`<svg aria-hidden="true" width="36" height="36" viewBox="0 0 80 80">${petals(40,40,39)}</svg>`:''}<span>FLAC &nbsp; 24 BIT</span></div>
- <div class="record">${artwork(i)}<div><h2>Nachtzug</h2><div class="artist">Elin Roth · 2026 · 3 Titel</div><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0L12 6L2 12Z"/></svg>Abspielen</span></div></div>
- <div class="tracks"><div class="track"><span>01</span>Letztes Licht<span>04:12</span></div>
- <div class="track active"><svg aria-label="Ausgewählt" class="eq" viewBox="0 0 20 16"><path d="M1 5H4V12H1ZM6 0H9V16H6ZM11 3H14V14H11ZM16 6H19V11H16Z"/></svg>Über den Pass<span>03:48</span></div>
- <div class="track"><span>03</span>Am Zürichsee<span>05:06</span></div></div></article>
+ <div class="eyebrow"><span>MiiM &nbsp; / &nbsp; ALBUMS</span>${i===0?`<svg aria-hidden="true" width="36" height="36" viewBox="0 0 80 80">${petals(40,40,39)}</svg>`:''}<span>FLAC &nbsp; 24 BIT</span></div>
+ <div class="record">${artwork(i)}<div><h2>Night Train</h2><div class="artist">Elin Roth · 2026 · 3 tracks</div><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0L12 6L2 12Z"/></svg>Play</span></div></div>
+ <div class="tracks"><div class="track"><span>01</span>Last Light<span>04:12</span></div>
+ <div class="track active"><svg aria-label="Selected" class="eq" viewBox="0 0 20 16"><path d="M1 5H4V12H1ZM6 0H9V16H6ZM11 3H14V14H11ZM16 6H19V11H16Z"/></svg>Over the Pass<span>03:48</span></div>
+ <div class="track"><span>03</span>Lake Zurich<span>05:06</span></div></div></article>
  <div class="note"><span>${profile} · ${[...new Set([title,body])].join(' + ')} &nbsp; / &nbsp; Radius ${r}</span><span class="swatch">${['bg','panelbg','fg','accent','alt'].map(k=>`<i style="--v:${colors[k]}" title="${colors[k]}"></i>`).join('')}</span></div>`
 }
 let view='all',mode=1,pair=[[0,1],[0,0]],stars=new Set()
@@ -159,15 +159,15 @@ function render(){
  for(const id of ['all','duo','star'])el(id).setAttribute('aria-pressed',String(view===id))
  el('modes').hidden=isPair
  for(const id of ['light','dark'])el(id).setAttribute('aria-pressed',String(id===(mode?'light':'dark')))
- el('star').textContent='Favoriten ('+stars.size+')'
- el('summary').textContent=stars.size?'Favoriten · '+[...stars].map(i=>data[i][0]).join(', '):'Noch keine Favoriten'
+ el('star').textContent='Favorites ('+stars.size+')'
+ el('summary').textContent=stars.size?'Favorites · '+[...stars].map(i=>data[i][0]).join(', '):'No favorites yet'
  const list=isPair?pair:data.map((_,i)=>[i,mode]).filter(([i])=>view==='all'||stars.has(i))
- el('count').textContent=isPair?'Beide Seiten sind frei wählbar.':list.length+' von '+data.length+' Themes'
+ el('count').textContent=isPair?'Choose either side independently.':list.length+' of '+data.length+' Themes'
  el('grid').innerHTML=list.map(([i,m],j)=>{
  const side=j?'rechts':'links'
- const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Modus ${side}" id="mode${j}"><option value="0">Dunkel</option><option value="1" ${m?'selected':''}>Hell</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}</strong><button data-compare="${i}">Vergleichen</button></div>`
- return `<section>${top}${study(i,m)}<p class="desc">${data[i][5]}</p><div class="actions"><button id="fav${j}" aria-pressed="${stars.has(i)}" data-fav="${i}">${stars.has(i)?'★ Favorit':'☆ Vormerken'}</button>${isPair?'':'<button data-both="'+i+'">Hell und Dunkel</button>'}</div></section>`
- }).join('')||'<p>Wähle in der Übersicht «Vormerken», um deine Favoriten hier zu sammeln.</p>'
+ const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Mode ${side}" id="mode${j}"><option value="0">Dark</option><option value="1" ${m?'selected':''}>Light</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}</strong><button data-compare="${i}">Compare</button></div>`
+ return `<section>${top}${study(i,m)}<p class="desc">${data[i][5]}</p><div class="actions"><button id="fav${j}" aria-pressed="${stars.has(i)}" data-fav="${i}">${stars.has(i)?'★ Favorite':'☆ Save'}</button>${isPair?'':'<button data-both="'+i+'">Light and dark</button>'}</div></section>`
+ }).join('')||'<p>Select “Save” in the overview to collect favorites here.</p>'
 }
 function compare(a,b){view='duo';pair=[a,b];render();el('duo').focus();el('duo').scrollIntoView({block:'center'})}
 for(const id of ['all','duo','star'])el(id).onclick=()=>{view=id;render()}

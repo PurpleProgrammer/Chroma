@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma · Designauswahl · App-Farben</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma · Design settings · App colors</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -145,7 +145,7 @@ aside{position:static}
 @media(min-width:761px) and (min-height:940px){aside{position:sticky}}
 </style>
 <main>
-<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>06e &nbsp; / &nbsp; Designauswahl</span></header>
+<header><div class="identity"><img alt="" src="../assets/brand/chroma-logo.png">Chroma</div><span>Design settings</span></header>
 <style>
 #lab{margin:22px 0 36px;padding:18px 0;border-block:1px solid var(--rule)}
 #lab summary{font-size:21px}#lab summary small{font:14px "DM Sans";color:var(--sub);margin-left:10px}
@@ -176,69 +176,69 @@ aside{position:static}
 #lab a,.toolx a{color:var(--purple)}#lab #issues{margin:12px 0}
 @media(max-width:820px){#lab .cols{grid-template-columns:1fr}#lab .sheet{padding:12px}#lab .pair{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}}
 </style>
-<h1>Dein Chroma</h1>
-<p class="intro">Wähle dein Design und ergänze bei Bedarf eigene Farben für Text, Flächen, Rahmen oder Symbole. Der Export enthält nur die gewählten Themes.</p>
-<div class="toolx"><label>Start-Theme &nbsp; <select id="startTheme"></select></label><a href="#settings">Design und weitere Themes wählen ↓</a></div>
-<details id="lab"><summary>App-Farben <small id="num"></small></summary>
-<div class="toolx"><div class="rowx" id="acTabs"></div><div class="rowx"><button id="exampleX">Renovo-Beispiel laden</button><button id="addC">＋ Farbe hinzufügen</button></div></div>
+<h1>Your Chroma</h1>
+<p class="intro">Choose your design and add custom colors for text, surfaces, borders or icons. Only selected themes are exported.</p>
+<div class="toolx"><label>Initial theme &nbsp; <select id="startTheme"></select></label><a href="#settings">Choose design and themes ↓</a></div>
+<details id="lab"><summary>App colors <small id="num"></small></summary>
+<div class="toolx"><div class="rowx" id="acTabs"></div><div class="rowx"><button id="exampleX">Load Renovo example</button><button id="addC">＋ Add color</button></div></div>
 <div class="cols" id="work">
 <div class="fieldx">
-<label>Bezeichnung<input id="acLabel" maxlength="64"></label>
-<label>Technischer Name<input id="acKey" spellcheck="false" maxlength="48"></label>
-<div class="pair"><label>Verwendung<select id="acUse"><option value="text">Text</option><option value="background">Hintergrund</option><option value="border">Rahmen</option><option value="icon">Symbol</option></select></label>
-<label>Anpassung<select id="acMode"><option value="auto">Automatisch</option><option value="manual">Manuell</option></select></label></div>
-<div class="pair"><label>Grundfarbe<input type="color" id="acColor"></label><label>Hex-Wert<input id="acHex" spellcheck="false" maxlength="7"></label></div>
+<label>Label<input id="acLabel" maxlength="64"></label>
+<label>Identifier<input id="acKey" spellcheck="false" maxlength="48"></label>
+<div class="pair"><label>Usage<select id="acUse"><option value="text">Text</option><option value="background">Background</option><option value="border">Border</option><option value="icon">Icon</option></select></label>
+<label>Adjustment<select id="acMode"><option value="auto">Automatic</option><option value="manual">Manual</option></select></label></div>
+<div class="pair"><label>Base color<input type="color" id="acColor"></label><label>Hex value<input id="acHex" spellcheck="false" maxlength="7"></label></div>
 <p class="sub" id="hintX"></p>
-<div class="rowx"><button id="restoreC">Orange laden</button><button id="delC">Farbe entfernen</button></div>
+<div class="rowx"><button id="restoreC">Load orange</button><button id="delC">Remove color</button></div>
 </div>
-<div><div class="splitx" style="margin-bottom:12px"><span class="rowx"><b>Renovo · Dateivorschau</b></span><select id="acTheme" aria-label="Theme der Farbprüfung"></select></div>
-<p class="sub" style="margin-bottom:8px">Bisheriger Dateiname · Arrival.2016.mkv</p><div id="acSamples"></div><p id="threshold" class="sub"></p></div>
+<div><div class="splitx" style="margin-bottom:12px"><span class="rowx"><b>Renovo · File preview</b></span><select id="acTheme" aria-label="Color preview theme"></select></div>
+<p class="sub" style="margin-bottom:8px">Original filename · Arrival.2016.mkv</p><div id="acSamples"></div><p id="threshold" class="sub"></p></div>
 </div>
 <p id="issues" role="status"></p>
-<div class="splitx"><span class="sub" id="acScope"></span><button id="getX" class="cta">Projekt als JSON herunterladen</button></div>
-<details><summary style="font-size:15px">JSON-Ausschnitt prüfen</summary><pre id="acJson"></pre></details>
-<p class="sub" style="margin-top:12px">App-Farben gelten für diesen Export. Beim Neuladen werden sie verworfen.</p></details>
-<h2>Design und Export</h2><p class="intro">MiiM zeigt die allgemeinen Bedienelemente. Die App-Farben siehst du oben im Renovo-Beispiel. <a href="#lab">Zurück zur Farbprüfung ↑</a></p>
-<a id="jump" href="#preview">Zur Vorschau ↓</a>
+<div class="splitx"><span class="sub" id="acScope"></span><button id="getX" class="cta">Download project JSON</button></div>
+<details><summary style="font-size:15px">Inspect JSON snippet</summary><pre id="acJson"></pre></details>
+<p class="sub" style="margin-top:12px">App colors apply to this export. Reloading clears them.</p></details>
+<h2>Design and export</h2><p class="intro">MiiM previews the shared controls. The Renovo example above shows your app colors. <a href="#lab">Back to color checks ↑</a></p>
+<a id="jump" href="#preview">Go to preview ↓</a>
 <div class="wrap">
 <div class="settings" id="settings">
-<fieldset><legend>Darstellung</legend><div class="mode" id="modes"></div></fieldset>
+<fieldset><legend>Appearance</legend><div class="mode" id="modes"></div></fieldset>
 <fieldset><legend>Theme</legend><div class="grid" id="themes"></div></fieldset>
-<fieldset><legend>Bedienelemente</legend><div class="styles" id="styles"></div>
-<label class="fanRow" id="fanRow" hidden><input type="checkbox" id="fan"><span id="fanMark"></span> Fächer <span class="sub">Nur für Chroma Bloom</span></label>
+<fieldset><legend>Controls</legend><div class="styles" id="styles"></div>
+<label class="fanRow" id="fanRow" hidden><input type="checkbox" id="fan"><span id="fanMark"></span> Fan <span class="sub">Chroma Bloom only</span></label>
 </fieldset>
-<details><summary>Schrift, Form und Dichte</summary>
-<p class="sub">Deine eigenen Vorgaben bleiben auch bei einem Theme-Wechsel erhalten.</p>
-<label class="spec">Schrift<select id="fontProfile"><option value="theme">Wie im Theme</option><option value="editorial">Fraunces + DM Sans</option><option value="inter">Inter</option><option value="plex">IBM Plex Sans</option></select></label>
-<label class="spec">Form<select id="shape"><option value="theme">Wie im Theme</option><option value="precise">Präzise</option><option value="balanced">Ausgewogen</option><option value="soft">Weich</option></select></label>
-<label class="spec">Dichte<select id="density"><option value="compact">Kompakt</option><option value="standard">Standard</option><option value="roomy">Grosszügig</option></select></label>
+<details><summary>Font, shape and density</summary>
+<p class="sub">Your overrides carry over when you switch themes.</p>
+<label class="spec">Font<select id="fontProfile"><option value="theme">Theme default</option><option value="editorial">Fraunces + DM Sans</option><option value="inter">Inter</option><option value="plex">IBM Plex Sans</option></select></label>
+<label class="spec">Shape<select id="shape"><option value="theme">Theme default</option><option value="precise">Precise</option><option value="balanced">Balanced</option><option value="soft">Soft</option></select></label>
+<label class="spec">Density<select id="density"><option value="compact">Compact</option><option value="standard">Standard</option><option value="roomy">Roomy</option></select></label>
 </details>
-<div class="actions"><button id="reset">Standard laden</button><button id="discard">Verwerfen</button><button id="save">Übernehmen</button></div>
+<div class="actions"><button id="reset">Load defaults</button><button id="discard">Discard</button><button id="save">Apply</button></div>
 <p id="notice" role="status"></p>
 </div>
-<aside id="preview" aria-label="Live-Vorschau">
-<div class="bar"><h2 id="state">Live-Vorschau</h2><button id="compare" aria-pressed="false">Bisheriges Design</button></div>
-<article id="screen" aria-label="Interaktive MiiM-Demo">
-<div class="top"><div class="word"><span id="wave"></span>MiiM</div><small>Sammlung / Alben</small></div>
-<div class="hero"><div id="art" style="display:contents"></div><div class="copy"><div class="over">ALBUM · 2026</div><h2 id="title">Nachtfahrt</h2><div class="meta">Mira West · 3 Titel</div></div></div>
-<div class="tabs" id="tabs" role="group" aria-label="Albumansicht"></div>
+<aside id="preview" aria-label="Live preview">
+<div class="bar"><h2 id="state">Live preview</h2><button id="compare" aria-pressed="false">Previous design</button></div>
+<article id="screen" aria-label="Interactive MiiM demo">
+<div class="top"><div class="word"><span id="wave"></span>MiiM</div><small>Library / Albums</small></div>
+<div class="hero"><div id="art" style="display:contents"></div><div class="copy"><div class="over">ALBUM · 2026</div><h2 id="title">Night Drive</h2><div class="meta">Mira West · 3 tracks</div></div></div>
+<div class="tabs" id="tabs" role="group" aria-label="Album view"></div>
 <div id="songs"></div>
-<div class="line"><div><b>Nur über WLAN</b><div class="meta">Für Offline-Downloads</div></div><button id="wifi" class="switch" role="switch" aria-label="Nur über WLAN" aria-checked="true"><i></i></button></div>
+<div class="line"><div><b>Wi-Fi only</b><div class="meta">For offline downloads</div></div><button id="wifi" class="switch" role="switch" aria-label="Wi-Fi only" aria-checked="true"><i></i></button></div>
 </article>
 <p id="label"></p><p class="sub" id="profile"></p><p id="stored"></p>
 <div id="project">
-<h2>Für deine App</h2>
-<label class="sub" for="appName">App-Name (optional)</label>
-<input id="appName" type="text" placeholder="z. B. Renovo" maxlength="60" autocomplete="off">
-<details><summary>Weitere Themes für diese App</summary><p class="sub">Ein Wechsel des Start-Themes setzt die Zusatzwahl zurück.</p><div id="extraList"></div></details>
+<h2>For your app</h2>
+<label class="sub" for="appName">App name (optional)</label>
+<input id="appName" type="text" placeholder="e.g. Renovo" maxlength="60" autocomplete="off">
+<details><summary>Additional themes for this app</summary><p class="sub">Changing the initial theme clears additional selections.</p><div id="extraList"></div></details>
 <p id="scope" aria-live="polite"></p>
-<button id="export">Vorschau als JSON herunterladen</button>
+<button id="export">Download preview as JSON</button>
 <p id="downloadStatus" class="sub" role="status"></p>
 </div>
-<a href="#settings" class="back">Zur Auswahl ↑</a>
+<a href="#settings" class="back">Back to selection ↑</a>
 </aside>
 </div>
-<footer><span>Chroma · Purple Design System</span><span>06e · App-Konfiguration</span></footer>
+<footer><span>Chroma · Purple Design System</span><span>App settings</span></footer>
 
 </main>
 <script>
@@ -246,7 +246,7 @@ aside{position:static}
 const tokens={"version":"0.2.0-draft","units":{"layout":"logical","type":"scalable","time":"ms","contrast":"ratio"},"defaults":{"density":"standard","shape":"balanced","fontProfile":"editorial","motion":"full"},"preferences":{"independent":["fontProfile","shape","density"],"inherit":"theme","keepOverridesOnThemeChange":true},"space":[0,4,8,12,16,20,24,28,32,40,48,64],"fonts":{"sans":["DM Sans","system-ui","Segoe UI","sans-serif"],"serif":["Fraunces","Georgia","serif"],"mono":["IBM Plex Mono","Consolas","monospace"]},"fontProfiles":{"editorial":{"label":"E · Fraunces + DM Sans","heading":"Fraunces","ui":"DM Sans","fallback":"serif"},"inter":{"label":"A · Inter","heading":"Inter","ui":"Inter","fallback":"sans"},"plex":{"label":"B · IBM Plex Sans","heading":"IBM Plex Sans","ui":"IBM Plex Sans","fallback":"sans"}},"type":{"caption":{"size":12,"line":18,"weight":400},"label":{"size":14,"line":20,"weight":600},"body":{"size":14,"line":22,"weight":400},"reading":{"size":16,"line":24,"weight":400},"section":{"size":20,"line":28,"weight":600},"title":{"size":28,"line":36,"weight":700},"code":{"size":14,"line":22,"weight":400}},"density":{"compact":{"gap":8,"pad":12,"margin":16,"control":36,"row":40},"standard":{"gap":12,"pad":16,"margin":24,"control":40,"row":48},"roomy":{"gap":16,"pad":24,"margin":32,"control":48,"row":56}},"input":{"pointer":{"target":32,"row":36,"body":14,"icon":20,"ring":2,"offset":2},"touch":{"target":48,"row":48,"body":16,"icon":24,"ring":2,"offset":2},"tv":{"target":64,"row":96,"body":22,"icon":32,"ring":3,"offset":4}},"shape":{"precise":{"control":6,"panel":10,"dialog":14},"balanced":{"control":8,"panel":12,"dialog":18},"soft":{"control":14,"panel":18,"dialog":24}},"icon":{"grid":24,"stroke":2,"cap":"round","join":"round"},"elevation":{"canvas":{"y":0,"blur":0,"alpha":0},"panel":{"y":0,"blur":0,"alpha":0},"floating":{"y":4,"blur":16,"alpha":0.12},"dialog":{"y":12,"blur":32,"alpha":0.18}},"motion":{"full":{"feedback":120,"panel":180,"dialog":240},"reduced":{"feedback":80,"panel":0,"dialog":0},"off":{"feedback":0,"panel":0,"dialog":0},"curve":[0.2,0,0,1]},"contrast":{"text":4.5,"large":3,"control":3,"focus":3,"enhancedText":7},"colorRoles":["canvas","panel","raised","text","muted","border","controlBorder","primary","onPrimary","hover","pressed","selection","onSelection","focus","success","warning","error"]}
 const catalog={"chroma-bloom":{"name":"Chroma Bloom","title":"Fraunces","ui":"DM Sans","radius":8,"panel":12,"colors":{"dark":{"bg":"#201226","panelbg":"#352040","fg":"#FFF6EB","accent":"#FF9A75","alt":"#FEC552","ink":"#090910","sel":"#573549","muted":"#cec4c0"},"light":{"bg":"#FFF4DA","panelbg":"#FFFBF3","fg":"#271528","accent":"#8A164F","alt":"#FBBE32","ink":"#ffffff","sel":"#ebd4d7","muted":"#57464f"}},"spectrum":{"dark":["#ff9977","#ff84bd","#bd9cff","#82c7ff","#5be1bb","#ffcf56"],"light":["#993815","#a91651","#6835a0","#145895","#006752","#805200"]},"fieldSpectrum":{"dark":["#ff9874","#ff84bd","#c19bff","#80bfff","#56e2c0","#ffcf56"],"light":["#a33912","#ad1658","#6e38ae","#135ca7","#006853","#875000"]},"fanSelection":{"light":"#ffedf1","dark":"#402339"}},"ember":{"name":"Ember","title":"Inter","ui":"Inter","radius":14,"panel":18,"colors":{"dark":{"bg":"#160E0B","panelbg":"#281813","fg":"#FFF7F0","accent":"#FF8500","alt":"#FFB347","ink":"#090910","sel":"#4d2b10","muted":"#ccc4be"},"light":{"bg":"#FFF1E6","panelbg":"#FFFAF5","fg":"#391B0A","accent":"#C34600","alt":"#FF9F30","ink":"#ffffff","sel":"#f5dbcb","muted":"#654a3a"}}},"jade":{"name":"Jade","title":"Inter","ui":"Inter","radius":14,"panel":18,"colors":{"dark":{"bg":"#101C17","panelbg":"#192822","fg":"#F1EBDD","accent":"#D7B76E","alt":"#C2A15A","ink":"#17291F","sel":"#294A38","selText":"#DEF0D8","muted":"#C5D1C5","border":"#34463B","sky":"#22352C","leaf":"#D7B76E","shade":"#14231C"},"light":{"bg":"#F7F2E6","panelbg":"#FFFCF5","fg":"#18382D","accent":"#0F3B2E","alt":"#C2A15A","ink":"#FFFFFF","sel":"#DAE8DA","selText":"#163C2B","muted":"#4B5E52","border":"#D9CEBA","sky":"#F0E9DA","leaf":"#337153","shade":"#0F3B2E"}},"sliderFillOutline":{"light":{"color":"primary","width":1}},"sliderFill":{"light":"#C2A15A"}},"monochrome":{"name":"Monochrome","title":"IBM Plex Sans","ui":"IBM Plex Sans","radius":6,"panel":10,"colors":{"dark":{"bg":"#111111","panelbg":"#242424","fg":"#FAFAFA","accent":"#F5F5F5","alt":"#969696","ink":"#090910","sel":"#484848","muted":"#c7c7c7"},"light":{"bg":"#F3F3F3","panelbg":"#FFFFFF","fg":"#151515","accent":"#161616","alt":"#909090","ink":"#ffffff","sel":"#d7d7d7","muted":"#464646"}}},"nebula":{"name":"Nebula","title":"Inter","ui":"Inter","radius":14,"panel":18,"colors":{"dark":{"bg":"#090F1F","panelbg":"#19243B","fg":"#F5F7FC","accent":"#159BFF","alt":"#7655E8","ink":"#090910","sel":"#18385c","muted":"#c1c4cb"},"light":{"bg":"#E9EEFF","panelbg":"#F9FAFF","fg":"#111E40","accent":"#1852C6","alt":"#8062E1","ink":"#ffffff","sel":"#d3ddf5","muted":"#414c6a"}}},"parchment":{"name":"Parchment","title":"Fraunces","ui":"DM Sans","radius":6,"panel":10,"colors":{"dark":{"bg":"#2B2019","panelbg":"#3A2C21","fg":"#FAE8C6","accent":"#EAC184","alt":"#B68652","ink":"#090910","sel":"#584532","muted":"#ccbca0"},"light":{"bg":"#F1DFBD","panelbg":"#FBF0D8","fg":"#402D20","accent":"#733D24","alt":"#C29355","ink":"#ffffff","sel":"#e4d2b9","muted":"#675443"}}}}
 const rules={"version":"1.0.0","roles":{"canvas":"bg","panel":"panelbg","raised":"panelbg","text":"fg","muted":"muted","border":"border","controlBorder":"muted","primary":"accent","onPrimary":"ink","hover":"sel","pressed":"sel","selection":"sel","onSelection":"selText","focus":"fg","success":"accent","warning":"accent","error":"accent","secondary":"alt"},"shared":{"controls":{"button":{"background":"primary","text":"onPrimary","labelAlign":"center"},"switch":{"height":26,"checkedPosition":"end","uncheckedPosition":"start"},"checkbox":{"checkedIcon":"check","mixedIcon":"minus"},"radio":{"selection":"single"},"states":{"hover":["hover","onSelection"],"pressed":["pressed","onSelection"],"disabled":{"interactive":false,"border":"dashed"}}},"fields":{"input":{"background":"panel","text":"text","placeholder":"muted","border":"controlBorder"},"dropdown":{"background":"panel","text":"text","optionBackground":"panel","optionText":"text","scheme":"activeMode"},"password":{"revealScope":"field","hideOnThemeChange":true},"slider":{"trackHeight":6,"fill":"primary","retainLastValidValue":true},"invalid":{"border":"dashed","message":true}},"navigation":{"compactMaxWidth":530,"compact":"bottom","wide":"sidebar","tabs":{"keyboard":["ArrowLeft","ArrowRight","Home","End"]},"contextMenu":{"closeKey":"Escape","restoreFocus":true},"preserve":["route","history","tab","selection","scroll","input","focus"]},"feedback":{"dialog":{"initialFocus":"cancel","restoreFocus":true,"escape":"cancel"},"toast":{"durationMs":5200,"pauseOnHover":true,"pauseOnFocus":true,"dismissible":true},"tooltip":{"triggers":["hover","focus","tap"],"closeKey":"Escape"},"status":{"success":"check","warning":"triangle","error":"disconnected","empty":"folder","requireText":true},"progress":{"showPercent":true,"reducedMotion":"staticIndicator","retainProgressOnRetry":true}},"collections":{"views":["list","grid","table"],"list":{"optionalThumbnail":true,"thumbnailSize":56,"compactThumbnailSize":44},"grid":{"gap":16,"compactGap":11,"singleColumnMaxWidth":350},"table":{"sortableHeaders":true,"overflow":"horizontal"},"accordion":{"maxExpanded":1},"badge":{"requireText":true},"filters":{"combineGroups":"and","combineWithinGroup":"or"},"pagination":{"currentFocus":{"color":"onPrimary","width":2,"offset":-2},"resetOn":["query","filter","sort"],"clampAfterRemoval":true},"preserveOnViewChange":["query","filters","sort","page","expandedId","selection"]}},"styles":{"clear":{"controls":{"surface":"flat","switch":{"width":46,"thumb":"circle"}},"fields":{"slider":{"thumb":"circle","size":[22,22]}},"navigation":{"indicator":"line","thickness":3},"feedback":{"loader":{"shape":"ring","periodMs":1100}},"collections":{"activeChip":"underline","lineWidth":3}},"studio":{"controls":{"surface":"inset","switch":{"width":50,"thumb":"grip","radius":6},"button":{"depth":3}},"fields":{"slider":{"thumb":"grip","size":[16,26],"ticks":true}},"navigation":{"indicator":"inset","tabRadius":4},"feedback":{"loader":{"shape":"equalizer","bars":6,"durationMs":720,"alternate":true},"progress":{"segments":20}},"collections":{"activeChip":"inset","chipRadius":5}},"petal":{"controls":{"surface":"petal","switch":{"width":46,"thumb":"petal","corners":[18,6,18,6]},"button":{"labelOnly":true},"radio":{"layout":"segmented"}},"fields":{"slider":{"thumb":"petal","size":[22,22],"corners":[13,4,13,4]},"input":{"cornerDelta":9,"shortRadius":4,"edgeOffset":[4,4]}},"navigation":{"indicator":"petal","corners":[23,5,23,5],"edgeOffset":[4,4]},"feedback":{"loader":{"shape":"flower","petals":8,"periodMs":1500},"progress":{"thumb":"petal"}},"collections":{"activeChip":"petal","corners":[21,5,21,5],"edgeOffset":[4,4]}}},"fan":{"controls":{"switch":{"thumb":"flower"},"button":{"edgeOffset":[4,4]},"radio":{"layout":"separate"},"checkbox":{"decoration":"wreath"}},"fields":{"input":{"cornerDelta":0,"shortRadius":6,"longRadius":18,"edgeOffset":[0,0]},"slider":{"fill":"spectrum","sampleAt":"thumbCenter"}},"navigation":{"indicator":"fan","textSpectrum":true},"feedback":{"loader":{"shape":"fan","petals":6,"periodMs":1800},"progress":{"fill":"spectrum","sampleAt":"thumbCenter"}},"collections":{"textSpectrum":true,"activeView":"fan"},"gradient":{"stops":["#ffb820","#ff622b","#ed267d","#9747f5","#327ad8","#11ac8c"],"interpolation":"sRGB","spacing":"equal"}}}
-const styleConfig={"styles":[{"id":"clear","label":"Klar"},{"id":"studio","label":"Studio"},{"id":"petal","label":"Blütenblatt","defaultVariant":"standard","variants":[{"id":"standard","label":"Standard"},{"id":"fan","label":"Fächer","onlyThemes":["chroma-bloom"],"optIn":true,"fallback":"standard","reducedMotion":"instant"}]}],"preferredStyle":"petal"}
+const styleConfig={"styles":[{"id":"clear","label":"Clear"},{"id":"studio","label":"Studio"},{"id":"petal","label":"Petal","defaultVariant":"standard","variants":[{"id":"standard","label":"Standard"},{"id":"fan","label":"Fan","onlyThemes":["chroma-bloom"],"optIn":true,"fallback":"standard","reducedMotion":"instant"}]}],"preferredStyle":"petal"}
 const defaults={"version":1,"theme":"chroma-bloom","mode":"system","style":"petal","variant":"standard","fontProfile":"theme","shape":"theme","density":"standard"}
 // END generated tokens
 const keys=Object.keys(catalog)
@@ -269,9 +269,9 @@ function artwork(i,p,bloom){
  <path stroke="${light}" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
  <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="${light}">MiiM — 0${i+1}</text></svg>`
 }
-const ordered=themes.map((_,i)=>i).sort((a,b)=>themes[a].name.localeCompare(themes[b].name,'de-CH'))
+const ordered=themes.map((_,i)=>i).sort((a,b)=>themes[a].name.localeCompare(themes[b].name,'en-US'))
 const labels=Object.fromEntries(styleConfig.styles.map(s=>[s.id,s.label]))
-const modes={system:'System',light:'Hell',dark:'Dunkel'}
+const modes={system:'System',light:'Light',dark:'Dark'}
 const path={system:'M3 4h18v13H3z M8 21h8m-4-4v4',light:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',dark:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z',heart:'M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z'}
 const ico=k=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${path[k]}"/></svg>`
 const fan='<span class="fan" aria-hidden="true">'+rules.fan.gradient.stops.map((c,i)=>`<i style="--p:${c};--a:${25*i-62}deg"></i>`).join('')+'</span>'
@@ -294,9 +294,9 @@ try{
   const val=JSON.parse(stored)
   active=normalize(val)
   saved=Object.keys(active).every(k=>val?.[k]===active[k])
-  if(!saved)startNote='Ungültige Einstellungen wurden durch Standardwerte ersetzt.'
+  if(!saved)startNote='Invalid settings were reset to defaults.'
  }
-}catch{startNote='Gespeicherte Einstellungen konnten nicht geladen werden.'}
+}catch{startNote='Could not load saved settings.'}
 let draft={...active},compare=false,tab=0
 const likes=new Set([1])
 const dirty=()=>JSON.stringify(draft)!==JSON.stringify(active)
@@ -315,9 +315,9 @@ function apply(){
  try{
   localStorage.setItem(storageKey,raw)
   if(localStorage.getItem(storageKey)!==raw)throw Error()
- }catch{return 'Speichern nicht möglich. Die bisherige Auswahl bleibt aktiv. Prüfe den lokalen Browserspeicher.'}
+ }catch{return 'Unable to save. Your previous selection remains active. Check browser storage.'}
  active={...draft};compare=false;saved=true
- return 'Übernommen und in diesem Browser gespeichert.'
+ return 'Applied and saved in this browser.'
 }
 const choice=(name,key,html)=>`<label class="pick"><input type="radio" name="${name}" value="${key}"><span>${html}</span></label>`
 function mini(i,light){
@@ -326,7 +326,7 @@ function mini(i,light){
  const art=artwork(0,p,bloom).replace('class="cover"','x="10" y="11" width="47" height="47"')
  return `<svg aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
  <rect width="190" height="100" fill="${p.bg}"/>${art}
- <text x="65" y="29" font-size="14" font-family="${t.title}" font-weight="700" fill="${p.fg}">Nachtfahrt</text>
+ <text x="65" y="29" font-size="14" font-family="${t.title}" font-weight="700" fill="${p.fg}">Night Drive</text>
  <text x="65" y="43" font-size="9" font-family="${t.ui}" fill="${p.muted}">Mira West</text>
  <rect x="65" y="51" width="112" height="3" fill="${p.muted}" opacity=".4"/>
  <rect x="65" y="51" width="55" height="3" fill="${keys[i]==='jade'&&light?p.alt:p.accent}"/>
@@ -336,7 +336,7 @@ function mini(i,light){
 }
 function describe(x){
  const t=themes[keys.indexOf(x.theme)]
- return [t.name,modes[x.mode]+(x.mode==='system'?' ('+modes[resolved(x)]+')':''),labels[x.style]+(x.variant==='fan'?' · Fächer':'')].join(' · ')
+ return [t.name,modes[x.mode]+(x.mode==='system'?' ('+modes[resolved(x)]+')':''),labels[x.style]+(x.variant==='fan'?' · Fan':'')].join(' · ')
 }
 function showApp(x){
  const i=keys.indexOf(x.theme),t=themes[i],light=resolved(x)==='light',p=t.modes[+light],exclusive=x.variant==='fan'
@@ -350,13 +350,13 @@ function showApp(x){
  for(const [k,v] of Object.entries(vars))screen.style.setProperty('--'+k,v)
  $('wave').innerHTML='<svg class="wave" aria-hidden="true" viewBox="0 0 42 24">'+[6,14,21,10,16,7,12].map((h,j)=>`<rect x="${j*6}" y="${12-h/2}" width="3" height="${h}" rx="1.5" fill="${shade(j%6)}"/>`).join('')+'</svg>'
  $('art').innerHTML=artwork(0,p,x.theme==='chroma-bloom')
- $('tabs').innerHTML=['Titel','Info','Ähnlich'].map((label,j)=>`<button class="tab" data-tab="${j}" style="--song:${shade(j+3)}" aria-pressed="${j===tab}">${exclusive&&j===tab?fan:''}${label}</button>`).join('')
- const rows=tab===0?['Letztes Licht','Über den Pass','Am Zürichsee']:['Morgenrot','Gezeiten','Arvenwald']
- $('songs').innerHTML=tab===1?'<p class="info">Mira West · 2026<br>3 Titel · 13:06 min<br><br>Aufnahmen entlang der Gotthardstrecke.</p>':rows.map((name,j)=>{
+ $('tabs').innerHTML=['Tracks','Info','Similar'].map((label,j)=>`<button class="tab" data-tab="${j}" style="--song:${shade(j+3)}" aria-pressed="${j===tab}">${exclusive&&j===tab?fan:''}${label}</button>`).join('')
+ const rows=tab===0?['Last Light','Over the Pass','Lake Zurich']:['Daybreak','Tides','Pine Forest']
+ $('songs').innerHTML=tab===1?'<p class="info">Mira West · 2026<br>3 tracks · 13:06 min<br><br>Recordings from the Gotthard railway.</p>':rows.map((name,j)=>{
   const id=tab*3+j
-  return `<div class="song" style="--song:${shade([1,3,4][j])}"><span class="num">0${j+1}</span><div class="name"><b>${name}</b><small>${tab?['Jan Frei','Nora Blau','Jan Frei'][j]:'Mira West'}</small></div><small>${tab?'Album':['4:12','3:48','5:06'][j]}</small><button class="heart" aria-label="Favorit · ${name}" aria-pressed="${likes.has(id)}" data-id="${id}">${ico('heart')}</button></div>`
+  return `<div class="song" style="--song:${shade([1,3,4][j])}"><span class="num">0${j+1}</span><div class="name"><b>${name}</b><small>${tab?['Jan Frei','Nora Blau','Jan Frei'][j]:'Mira West'}</small></div><small>${tab?'Album':['4:12','3:48','5:06'][j]}</small><button class="heart" aria-label="Favorite · ${name}" aria-pressed="${likes.has(id)}" data-id="${id}">${ico('heart')}</button></div>`
  }).join('')
- $('profile').textContent=[...new Set([font.heading,font.ui])].join(' + ')+' · '+({compact:'Kompakt',standard:'Standard',roomy:'Grosszügig'})[x.density]
+ $('profile').textContent=[...new Set([font.heading,font.ui])].join(' + ')+' · '+({compact:'Compact',standard:'Standard',roomy:'Roomy'})[x.density]
 }
 function render(note=''){
  const shown=compare?active:draft
@@ -368,13 +368,13 @@ function render(note=''){
  keys.forEach((k,i)=>$('m'+i).innerHTML=mini(i,light))
  $('compare').disabled=$('discard').disabled=!dirty()
  $('compare').setAttribute('aria-pressed',String(compare))
- $('compare').textContent=compare?'Zur Vorschau':'Bisheriges Design'
+ $('compare').textContent=compare?'Go to preview':'Previous design'
  $('save').disabled=saved&&!dirty()
- $('state').textContent=compare?'Bisheriges Design':'Live-Vorschau'
+ $('state').textContent=compare?'Previous design':'Live preview'
  $('label').textContent=describe(shown)
- $('jump').textContent='Vorschau · '+themes[keys.indexOf(shown.theme)].name+' ↓'
- $('stored').textContent=(saved?'Gespeichert · ':'Aktiv · ')+describe(active)
- $('notice').textContent=note||(dirty()?'Vorschau · Noch nicht übernommen.':'Übernehmen speichert nur die Darstellung in diesem Browser.')
+ $('jump').textContent='Preview · '+themes[keys.indexOf(shown.theme)].name+' ↓'
+ $('stored').textContent=(saved?'Saved · ':'Active · ')+describe(active)
+ $('notice').textContent=note||(dirty()?'Preview · Not applied yet.':'Apply saves only the appearance settings in this browser.')
  showApp(shown)
  updateExport()
 }
@@ -386,11 +386,11 @@ $('settings').onchange=e=>{
  const el=e.target,wasFan=draft.variant==='fan'
  if(el.id==='fan')change('variant',el.checked?'fan':'standard')
  else change(el.name||el.id,el.value)
- render(wasFan&&!hasFan(draft)?'Fächer ist nur bei Chroma Bloom mit Blütenblatt verfügbar.':'')
+ render(wasFan&&!hasFan(draft)?'Fan is only available with Chroma Bloom and Petal.':'')
 }
 $('save').onclick=()=>render(apply())
-$('reset').onclick=()=>{reset();render(dirty()?'Standard als Vorschau geladen. Zum Speichern übernehmen.':'Standard ist bereits aktiv.')}
-$('discard').onclick=()=>{discard();render('Änderungen verworfen.')}
+$('reset').onclick=()=>{reset();render(dirty()?'Previewing defaults. Select Apply to save.':'Defaults are already active.')}
+$('discard').onclick=()=>{discard();render('Changes discarded.')}
 $('compare').onclick=()=>{compare=!compare;render()}
 $('tabs').onclick=e=>{
  const b=e.target.closest('[data-tab]')
@@ -473,7 +473,7 @@ function updateExport(){
   $('opt'+i).hidden=current
  }
  const config=project()
- $('scope').textContent=compare?'Für den Export zur Vorschau zurückkehren.':config.showThemePicker?'Start mit '+config.themeTokens[draft.theme].name+' · '+config.allowedThemes.length+' Themes in der App.':'Nur '+config.themeTokens[draft.theme].name+' · Keine Theme-Auswahl in der App.'
+ $('scope').textContent=compare?'Return to the preview to export.':config.showThemePicker?'Start with '+config.themeTokens[draft.theme].name+' · '+config.allowedThemes.length+' themes in this app.':'Only '+config.themeTokens[draft.theme].name+' · No theme picker in the app.'
  paintX(config,bundleX(config))
 }
 $('extraList').innerHTML=ordered.map(i=>`<label id="opt${i}"><input type="checkbox" id="extra${i}">${themes[i].name}</label>`).join('')
@@ -488,7 +488,7 @@ $('export').onclick=()=>{
  a.href=url;a.download='chroma-'+(slug?slug+'-':'')+config.theme+'.json'
  document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(url),2000)
- $('downloadStatus').textContent='Download gestartet · '+a.download
+ $('downloadStatus').textContent='Download started · '+a.download
 }
 os.addEventListener('change',()=>render())
 const validHex=s=>/^#[0-9a-f]{6}$/i.test(s)
@@ -504,9 +504,9 @@ function fitX(base,bg,min){
   const color='#'+v.map(x=>Math.round(x+(end-x)*i/255).toString(16).padStart(2,'0')).join('').toUpperCase()
   if(ratioX(color,bg)>=min)return color
  }
- throw Error('Kontrast nicht erreichbar')
+ throw Error('Cannot meet contrast target')
 }
-const seedX=()=>({label:'Geänderter Dateiname',key:'changedText',usage:'text',mode:'auto',base:'#FF903D',overrides:{}})
+const seedX=()=>({label:'Changed filename',key:'changedText',usage:'text',mode:'auto',base:'#FF903D',overrides:{}})
 let listX=[],ix=0,seq=0,seenTheme=''
 function deriveX(c,key,role,mode,selected){
  const bg=selected?role.selection:role.panel,fg=selected?role.onSelection:role.text
@@ -520,11 +520,11 @@ function deriveX(c,key,role,mode,selected){
 function bundleX(p){
  const errors=[],out=Object.create(null)
  listX.forEach((c,i)=>{
-  const tag='Farbe '+(i+1)
-  if(!c.label.trim())errors.push(tag+' braucht eine Bezeichnung.')
-  if(!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(c.key)||['constructor','prototype'].includes(c.key))errors.push(tag+' braucht einen Namen mit einem Buchstaben am Anfang. Erlaubt sind A–Z, a–z, Ziffern und _.')
-  if(Object.hasOwn(out,c.key))errors.push(tag+' hat einen bereits verwendeten technischen Namen.')
-  if(!validHex(c.base))errors.push(tag+' braucht eine Farbe im Format #FF903D.')
+  const tag='Color '+(i+1)
+  if(!c.label.trim())errors.push(tag+' needs a label.')
+  if(!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(c.key)||['constructor','prototype'].includes(c.key))errors.push(tag+' needs a name starting with a letter. Use A–Z, a–z, digits and underscores.')
+  if(Object.hasOwn(out,c.key))errors.push(tag+' has an identifier already in use.')
+  if(!validHex(c.base))errors.push(tag+' needs a color in the format #FF903D.')
   const values={}
   for(const [key,t] of Object.entries(p.themeTokens)){
    values[key]={}
@@ -533,7 +533,7 @@ function bundleX(p){
     for(const selected of [false,true]){
      const x=deriveX(c,key,t.roles[mode],mode,selected)
      pair[selected?'selected':'normal']=x.color
-     if(!x.ok)errors.push(tag+' · '+t.name+' · '+modes[mode]+' · '+(selected?'Auswahl':'Normal')+' liegt unter '+x.min+':1.')
+     if(!x.ok)errors.push(tag+' · '+t.name+' · '+modes[mode]+' · '+(selected?'Selection':'Normal')+' is below '+x.min+':1.')
     }
    }
   }
@@ -561,23 +561,23 @@ function paintX(p,errors){
  $('acTabs').replaceChildren(...listX.map((item,i)=>{
   const b=document.createElement('button'),d=document.createElement('span')
   b.className='tabx';d.className='dotx';d.style.background=validHex(item.base)?item.base:'transparent'
-  b.append(d,item.label.trim()||'Farbe '+(i+1));b.setAttribute('aria-pressed',String(i===ix));b.onclick=()=>{ix=i;fieldsX();updateExport()}
+  b.append(d,item.label.trim()||'Color '+(i+1));b.setAttribute('aria-pressed',String(i===ix));b.onclick=()=>{ix=i;fieldsX();updateExport()}
   return b
  }))
- $('num').textContent=listX.length?'· '+listX.length+' im Projekt':'· optional'
- $('issues').textContent=errors.length?errors.join(' '):!c?'Ohne App-Farben bleibt das bisherige JSON-Format erhalten.':'✓ Alle Kontrastprüfungen bestanden.'
+ $('num').textContent=listX.length?'· '+listX.length+' in project':'· optional'
+ $('issues').textContent=errors.length?errors.join(' '):!c?'Without app colors, the JSON format stays the same.':'✓ All contrast checks passed.'
  $('issues').className=errors.length?'bad':''
  $('getX').disabled=$('export').disabled=compare||!!errors.length
- $('acScope').textContent=compare?'Beende zuerst den Designvergleich.':(p.app||'Projekt')+' · '+p.allowedThemes.map(k=>catalog[k].name).join(' / ')+' · '+modes[p.mode]
+ $('acScope').textContent=compare?'Finish comparing designs first.':(p.app||'Project')+' · '+p.allowedThemes.map(k=>catalog[k].name).join(' / ')+' · '+modes[p.mode]
  $('acJson').textContent=JSON.stringify({app:p.app,allowedThemes:p.allowedThemes,appColors:p.appColors},null,2)
  if(!c)return
  const t=p.themeTokens[key],manual=c.mode==='manual'
- $('hintX').textContent=manual?'Klicke auf ein Farbfeld in der Vorschau. Die Korrektur gilt nur für dieses Theme und diesen Zustand. Änderungen der Grundfarbe oder Verwendung löschen die Korrekturen.':'Die Grundfarbe bleibt erhalten, solange der Kontrast ausreicht. Sonst wird sie aufgehellt oder abgedunkelt.'
- $('threshold').textContent=c.usage==='background'?'Ziel ≥ 4,5:1 zwischen Schrift und farbiger Fläche.':c.usage==='text'?'Ziel ≥ 4,5:1 zwischen Text und Zeile.':'Ziel ≥ 3:1 gegenüber der Zeilenfarbe.'
+ $('hintX').textContent=manual?'Select a preview swatch. Overrides apply only to that theme and state. Changing the base color or usage clears them.':'The base color stays the same if contrast is sufficient. Otherwise it becomes lighter or darker.'
+ $('threshold').textContent=c.usage==='background'?'Target ≥ 4.5:1 between text and the colored surface.':c.usage==='text'?'Target ≥ 4.5:1 between text and row.':'Target ≥ 3:1 against the row.'
  $('acSamples').innerHTML=['dark','light'].map(mode=>{
   const r=t.roles[mode]
   return '<div class="sheet" style="background:'+r.canvas+';color:'+r.text+';font-family:'+t.typography.ui+',sans-serif"><div class="splitx"><b>'+modes[mode]+'</b><small>'+t.name+'</small></div>'+[false,true].map(sel=>{
-   const x=deriveX(c,key,r,mode,sel),v=x.color,title=sel?'Ausgewählt':'Normal'
+   const x=deriveX(c,key,r,mode,sel),v=x.color,title=sel?'Selected':'Normal'
    const demo={text:'Arrival<em style="color:'+v+'"> (2016)</em>.mkv',background:'<em style="padding:2px 5px;background:'+v+'">Arrival (2016).mkv</em>',border:'<span style="border:2px solid '+v+';padding:2px 5px">Arrival (2016).mkv</span>',icon:'<em style="color:'+v+'">◆</em> Arrival (2016).mkv'}[c.usage]
    return '<div class="sampleRow" style="background:'+x.bg+';color:'+x.fg+'"><div><small>'+title+'</small><div>'+demo+'</div></div><div class="rowx">'+(manual?'<input aria-label="'+modes[mode]+' '+title+'" type="color" data-id="'+x.id+'" value="'+v+'">':'<i class="dotx" style="background:'+v+'"></i>')+'<code>'+v+'</code><small>'+(x.ok?'✓ ':'⚠ ')+(Math.floor(x.ratio*100)/100).toFixed(2)+':1</small></div></div>'
   }).join('')+'</div>'
@@ -588,7 +588,7 @@ $('startTheme').replaceChildren(...ordered.map(i=>new Option(themes[i].name,keys
 $('startTheme').onchange=e=>{change('theme',e.target.value);render()}
 $('acTheme').onchange=updateExport
 $('exampleX').onclick=()=>{
- if((listX.length||$('appName').value||dirty()||project().showThemePicker)&&!confirm('Aktuellen Entwurf mit dem Renovo-Beispiel ersetzen?'))return
+ if((listX.length||$('appName').value||dirty()||project().showThemePicker)&&!confirm('Replace the current draft with the Renovo example?'))return
  reset()
  Object.assign(draft,{theme:'monochrome',style:'clear',shape:'balanced',mode:'dark',fontProfile:'plex'})
  $('appName').value='Renovo'
@@ -598,7 +598,7 @@ $('appName').oninput=updateExport
 $('getX').onclick=()=>$('export').click()
 $('addC').onclick=()=>{
  let k;do{k='color'+(++seq)}while(listX.some(c=>c.key===k))
- ix=listX.push({...seedX(),key:k,label:'Farbe '+seq,base:'#8853DA'})-1;fieldsX();updateExport();$('acLabel').select()
+ ix=listX.push({...seedX(),key:k,label:'Color '+seq,base:'#8853DA'})-1;fieldsX();updateExport();$('acLabel').select()
 }
 $('delC').onclick=()=>{listX.splice(ix,1);ix=Math.max(ix-1,0);fieldsX();updateExport()}
 $('restoreC').onclick=()=>{Object.assign(listX[ix],{base:'#FF903D',overrides:{},mode:'auto'});fieldsX();updateExport()}

@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 import zlib
+import check_docs
 
 root = Path(__file__).resolve().parents[1]
 here = root / 'handoff'
@@ -31,6 +32,7 @@ def reference_files():
     return files
 
 def main():
+    check_docs.check(root, read("references.txt").splitlines())
     node('tokens/build.cjs','--check')
     files=reference_files()
     references={}
@@ -55,9 +57,10 @@ def main():
         kit=tmp/'kit'
         kit.mkdir()
         (kit/'START.html').write_text(output,encoding='utf-8')
-        (kit/'LIESMICH.md').write_text(read('README.md'),encoding='utf-8')
-        node('tokens/build.cjs','--check','--offline',kit/'Chroma_6e.html')
-        node('integrations/web/build.cjs',kit/'Chroma_6c.html')
+        (kit/'README.md').write_text(read('README.md'),encoding='utf-8')
+        (kit/'VERSION').write_bytes(files['Chroma/VERSION'])
+        node('tokens/build.cjs','--check','--offline',kit/'Configurator.html')
+        node('integrations/web/build.cjs',kit/'Preview.html')
         dest=tmp/'Chroma_Claude_Handoff.zip'
         with ZipFile(dest,'w',ZIP_DEFLATED,compresslevel=9) as z:
             for f in sorted(kit.iterdir()):
@@ -73,12 +76,12 @@ def main():
                 assert len(z.namelist())==len(files)+3
                 assert all(z.read(name)==data for name,data in files.items())
                 assert json.loads(z.read('chroma-project.json'))==json.loads((tmp/(kind+'.json')).read_bytes())
-                assert 'Prüfung · über den Pass' in z.read('AUFTRAG.md').decode()
+                assert 'Review · Zürich to Milan' in z.read('BRIEF.md').decode()
                 z.extractall(tmp/kind)
         extracted=tmp/'new'/'Chroma'
         node('tokens/build.cjs','--check',cwd=extracted)
-        node('preferences/test.cjs',check/'Chroma_6e.html',cwd=extracted)
-        node('integrations/web/test.mjs',check/'Chroma_6c.html',cwd=extracted)
+        node('preferences/test.cjs',check/'Configurator.html',cwd=extracted)
+        node('integrations/web/test.mjs',check/'Preview.html',cwd=extracted)
         (root/dest.name).write_bytes(dest.read_bytes())
         print(dest.name, dest.stat().st_size, 'bytes;',len(files),'reference files verified per project.')
 if __name__=='__main__':

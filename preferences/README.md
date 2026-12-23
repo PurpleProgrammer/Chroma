@@ -1,67 +1,57 @@
-# Designwechsel und Personalisierung
+# Appearance and personalization
 
-[Designauswahl](index.html) im lokal heruntergeladenen Projekt öffnen. Bei Bedarf im Projektstamm `python -m http.server 8000 --bind 127.0.0.1` ausführen und die [lokale Vorschau](http://127.0.0.1:8000/preferences/) aufrufen. Die MiiM-Ansicht ist eine Demo. Die Einstellungen der installierten Apps bleiben unberührt.
+Open [the configurator](index.html) locally. If needed, run `python3 -m http.server 8000 --bind 127.0.0.1` in the project root and open [localhost](http://127.0.0.1:8000/preferences/). MiiM is a demo. It leaves installed apps untouched.
 
-![Vereinfachte Ansicht der Designauswahl](preview.svg)
+![Appearance choices](preview.svg)
 
-## Ausprobieren
+## Try it
 
-1. Ein Theme wählen. Die sechs Miniaturen folgen dem ausgewählten Modus. «System» reagiert auch auf Änderungen während der Laufzeit. Ohne dunkle Systempräferenz wird Hell angezeigt.
-2. Klar, Studio oder Blütenblatt wählen. Fächer ist nur bei Chroma Bloom und Blütenblatt verfügbar. Ein Wechsel zu einem anderen Theme oder Stil setzt Fächer auf Standard. Bei der Rückkehr lässt sich Fächer erneut einschalten.
-3. Schrift, Form und Dichte unabhängig einstellen. Zwischen den Album-Tabs wechseln, Herzen markieren oder den WLAN-Schalter bedienen. Diese Beispieldaten bleiben beim Wechsel erhalten und werden beim Neuladen zurückgesetzt.
-4. «Bisheriges Design» zeigt die aktive Einstellung, «Zur Vorschau» wieder den Entwurf. «Verwerfen» stellt die aktive Auswahl wieder her. «Standard laden» ändert nur den Entwurf.
-5. «Übernehmen» speichert das Profil im Browser unter `chroma.miim.preview.appearance.v1`. Nach Neuladen derselben Adresse erscheint das übernommene Profil. Bei blockiertem Speicher bleibt die Vorschau verfügbar. Bei lokal geöffneten Dateien hängt die Speicherung vom Browser und vom Dateipfad ab.
-6. Unter «Für deine App» optional einen Namen angeben und mit «Vorschau als JSON herunterladen» den aktuellen Entwurf direkt exportieren. «Übernehmen» ist dafür nicht erforderlich. Der Vergleichsmodus muss zuerst beendet werden. App-Name und zusätzliche Themes gelten nur für den Export und werden beim Neuladen gelöscht.
+1. Select a theme. All six previews follow the selected mode. System follows the device and defaults to light without a dark preference.
+2. Choose Clear, Studio or Petal. Fan is exclusive to Chroma Bloom with Petal. Switching away resets the variant to Standard. Re-enable Fan explicitly when returning.
+3. Set font, shape and density independently. Change tabs, mark favorites or toggle Wi-Fi. Demo state survives appearance changes until reload.
+4. **Previous design** shows active settings. **Go to preview** returns to the draft. Discard restores the active choice. Load defaults changes the draft only.
+5. Apply stores the appearance under `chroma.miim.preview.appearance.v1`. Reload the same address to restore it. Preview still works with blocked storage. Local file persistence varies by browser and path.
+6. Under **For your app**, optionally name the app. Leave comparison mode and select **Download preview as JSON**. Applying first is optional. The name and additional themes are export-only and clear on reload.
 
-## App-Auswahl
+## Project selection
 
-Der Konfigurator zeigt alle sechs Themes alphabetisch. Die App erhält standardmässig nur das gewählte Design. Soll sie eine Auswahl anbieten, zuerst das Start-Theme wählen und danach «Weitere Themes für diese App» öffnen. Das Ändern des Start-Themes, Verwerfen und Zurücksetzen löschen die zusätzliche Auswahl. Die internen Theme-Kennungen bleiben stabil.
+The catalog is alphabetical. Select the initial theme first and open **Additional themes for this app** if needed. Changing the initial theme, discarding or resetting clears extra selections.
 
-Der Export enthält das v1-Profil und zusätzliche Projektfelder. Für Claude und die App gilt Folgendes.
+Implement only IDs in `allowedThemes`. Start with `theme`. Show the picker only when `showThemePicker` is true and multiple themes are present. Mode is independent. Each selected theme supplies both schemes, effective fonts, radii and variant in `themeTokens`. Include required fonts. Read shared spacing and motion and consult the [components](../components/).
 
-- Nur die Kennungen aus `allowedThemes` implementieren. `theme` ist das Start-Theme. Bei nur einem Eintrag die Theme-Auswahl ausblenden. Bei mehreren Einträgen nur diese anbieten. `showThemePicker` gibt diesen Zustand an. Die Hell-Dunkel-Einstellung ist unabhängig davon.
-- `themeTokens` enthält nur die gewählten Themes mit Hell- und Dunkelfarben, effektivem Schriftprofil, Radien und passender Variante. Fächer ist exklusiv für Bloom. Schriftdateien aus dem Projekt einbinden. `spacing` und `motion` liefern Abstände und Übergänge. Die [Komponenten](../components/) dienen als Umsetzungsreferenz.
-- Bei einer alten, nicht mehr verfügbaren Auswahl zum Start-Theme der App zurückkehren. Eine fehlerhafte Projektdatei als Konfigurationsfehler behandeln. Das Projektprofil getrennt von persönlichen Laufzeiteinstellungen halten.
+Fall back to the app default for an obsolete stored choice. Report invalid project files as configuration errors. Separate project restrictions from mutable runtime preferences.
 
-## Integration für Claude
+## Profile v1
 
-[defaults.json](defaults.json) beschreibt den vorgeschlagenen Startwert der MiiM-Demo. Jede App kann ihren eigenen Standard und ihren eigenen Speicherort festlegen. Keine Auswahl aus einem anderen Projekt ungefragt übernehmen.
+[Demo defaults](defaults.json) apply to MiiM. Give each app its own defaults and storage.
 
-| Feld | Werte und Verhalten |
+| Field | Values |
 | --- | --- |
 | version | 1 |
-| theme | chroma-bloom, jade, parchment, ember, monochrome, nebula |
-| mode | system, light, dark. Die Auswahl speichern und den effektiven Modus zur Laufzeit bestimmen. |
+| theme | Stable [theme ID](../themes/) |
+| mode | system, light, dark |
 | style | clear, studio, petal |
-| variant | standard oder fan. fan erfordert chroma-bloom und petal. |
+| variant | standard, fan |
 | fontProfile | theme, editorial, inter, plex |
 | shape | theme, precise, balanced, soft |
 | density | compact, standard, roomy |
 
-Die [Grundlagen](../foundations/tokens.json), [Theme-Kennungen](../themes/) und [Stilregeln](../components/control-styles.json) sind die Referenz. Das v1-Profil beschreibt die Auswahl und enthält keine kopierten Farbwerte. Schrift und Form nur bei `theme` aus dem Theme ableiten. Bewegungseinstellungen des Systems respektieren. Den Entwurf vom aktiven Profil trennen und erst nach erfolgreichem Speichern übernehmen. Fehlerhafte Dateien beim Laden unangetastet lassen. Bei unbekannter Version die App-Standards verwenden. Bei einzelnen fehlerhaften Feldern nur diese zurücksetzen. Niemals durch einen Rückfall auf Standardwerte Fächer aktivieren.
+Use [shared scales](../foundations/tokens.json) and [resolved tokens](../tokens/README.md). Retain explicit overrides when switching. Validate on load. Preserve the last good choice on write failure. Respect reduced motion and minimum hit areas.
 
-## Rust und Tests
+## Rust and tests
 
-Das [Rust-Beispiel](rust/src/lib.rs) verwendet serde und serde_json. Es ist unabhängig vom UI-Toolkit. Das Verzeichnis preferences inklusive defaults.json zusammen übernehmen.
+The [Rust module](rust/src/lib.rs) separates appearance from project authorization. Normalize drafts, resolve System with `dark(system_dark)` and persist only on Apply. Use Project to validate allowed choices. Run `node preferences/test.cjs` and `cargo test --manifest-path preferences/rust/Cargo.toml` from the root. See [integration examples](../integrations/README.md).
 
-- Den App-Export mit `Project::load(&json)` lesen. `choices()` liefert die zulässigen Themes und `resolve(saved_theme)` prüft den persönlichen Wunsch.
-- Ein eigenständiges lokales Profil mit `Appearance::load(&json)` einlesen und eine Kopie für die Vorschau anlegen.
-- Nach jeder Auswahl `normalize()` auf dem Entwurf ausführen. `dark(system_dark)` löst den Modus auf.
-- Bei Übernahme `export()` ausführen, das Ergebnis im Konfigurationsbereich der App speichern und bei Erfolg den Entwurf aktivieren. Dateispeicherung und Anbindung an das UI übernimmt die jeweilige App.
-- Die Logik der HTML-Demo lässt sich mit `node preferences/test.cjs` im Projektstamm testen. Der Test simuliert DOM, Systemmodus und Browserspeicher. Die Rust-Tests laufen mit `cargo test --manifest-path preferences/rust/Cargo.toml`.
+## App colors
 
-## Design-Tokens im Export
+Choose **Add color** or **Load Renovo example**. The latter replaces the draft. Export before reloading to keep these roles.
 
-Neue App-Exporte enthalten zusätzlich [Design-Tokens und Komponentenregeln](../tokens/README.md). Die Referenz unter `themeTokens[id].components` gilt jeweils für das aktive Theme. Das lokale Profil bleibt unverändert.
+Automatic adjustment retains sufficient contrast or mixes black or white in 255 steps. Text against rows and backgrounds against text need 4.5:1. Icons and borders against rows need 3:1. Normal uses panel and text. Selected uses selection and onSelection. Verify other surfaces separately.
 
-## App-Farben
+Manual adjustment exposes four values per theme. Changing base or usage clears overrides. Invalid or duplicate identifiers and inadequate contrast block export.
 
-Öffne «App-Farben» und wähle «Farbe hinzufügen». Für einen Probelauf lädt «Renovo-Beispiel laden» Monochrome in Dunkel mit dem Stil Klar und der Textrolle `changedText`. Die Dateivorschau ist ein Beispiel für alle Projekte. Das Laden ersetzt den aktuellen Entwurf. App-Farben sind nur bis zum Neuladen verfügbar. Sichere sie über den JSON-Export.
+Optional `appColors` maps each ID to label, usage, base, adjustment and values. For example, read `appColors.changedText.values.monochrome.dark.selected`. With no roles the field is omitted.
 
-Die Automatik behält die Grundfarbe, wenn der Kontrast reicht. Sonst mischt sie in 255 Stufen Schwarz oder Weiss bei. Text wird gegen die Zeile geprüft, Hintergrund gegen die Schrift (je 4,5:1). Rahmen und Symbole benötigen 3:1 gegenüber der Zeile. Normal verwendet `panel` und `text`, Auswahl verwendet `selection` und `onSelection`. Andere Flächen und Interaktionszustände separat prüfen.
+Web and Tauri expose `state.appColors.changedText.normal`, `--ch-app-changed-text-normal` and `--ch-app-changed-text-selected`. Capitals become hyphenated lowercase. In egui, `skin.app_colors.get("changedText")` returns the optional normal and selected pair.
 
-Manuell lassen sich die vier Werte je freigegebenem Theme ändern. Eine andere Grundfarbe oder Verwendung löscht die individuellen Korrekturen. Falsche oder doppelte technische Namen und zu geringer Kontrast sperren den Export.
-
-Das optionale Feld `appColors` ordnet jedem technischen Namen `label`, `usage`, `base`, `adjustment` und `values` zu. Beispielpfad für den Wert einer ausgewählten Zeile ist `appColors.changedText.values.monochrome.dark.selected`. Ohne App-Farben fehlt das Feld. Projektversion 1 bleibt gültig.
-
-Web und Tauri liefern `state.appColors.changedText.normal` und die CSS-Variablen `--ch-app-changed-text-normal` und `--ch-app-changed-text-selected`. Grossbuchstaben werden mit einem Bindestrich in Kleinbuchstaben umgewandelt. In egui liefert `skin.app_colors.get("changedText")` das optionale Paar in der Reihenfolge normal, ausgewählt.
+When loading preferences, leave malformed files untouched. Use app defaults for unknown versions and reset only invalid individual fields in a known profile. Never enable Fan through a fallback. Derive font and shape from the selected theme only for the theme setting.
