@@ -32,7 +32,6 @@ foundations/gestaltungsprinzipien.md
 foundations/preview.html
 foundations/tokens.json
 themes/README.md
-themes/jade.svg
 themes/paletten.svg
 themes/vergleich.html
 preferences/README.md

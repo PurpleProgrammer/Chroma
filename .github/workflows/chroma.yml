@@ -1,0 +1,40 @@
+name: Chroma
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  handoff:
+    name: Konfigurator, Web und Claude-Paket
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline-Paket bauen, entpacken und prüfen
+        run: python3 handoff/build.py
+
+  rust:
+    name: Rust und egui
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stabiles Rust einrichten
+        run: rustup toolchain install stable --profile minimal
+      - name: Designprofile testen
+        run: cargo +stable test --manifest-path preferences/rust/Cargo.toml
+      - name: egui-Adapter testen
+        if: success() || failure()
+        run: cargo +stable test --manifest-path integrations/egui/Cargo.toml
