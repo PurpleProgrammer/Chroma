@@ -40,7 +40,7 @@
       "table":{"sortableHeaders":true,"overflow":"horizontal"},
       "accordion":{"maxExpanded":1},"badge":{"requireText":true},
       "filters":{"combineGroups":"and","combineWithinGroup":"or"},
-      "pagination":{"resetOn":["query","filter","sort"],"clampAfterRemoval":true},
+      "pagination":{"currentFocus":{"color":"onPrimary","width":2,"offset":-2},"resetOn":["query","filter","sort"],"clampAfterRemoval":true},
       "preserveOnViewChange":["query","filters","sort","page","expandedId","selection"]
     }
   },

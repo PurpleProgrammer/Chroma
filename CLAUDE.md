@@ -50,7 +50,7 @@ Verwende die [Stilkennungen](components/control-styles.json) und die Variante de
 | C · `petal` | Asymmetrische Ecken, versetzte Farbkante, zentrierter Text der Hauptaktion |
 | D · `petal` mit `fan` | Nur bei `chroma-bloom` und expliziter Freigabe für dieses Theme. Bei anderen Themes gilt `standard`. |
 
-Vermeide eine globale Regenbogenfärbung. Bei Bloom C tragen die Navigationssymbole Farbe. Bei D kommen farbige Beschriftungen und ein Blattgriff hinzu, dessen Farbe der Position auf dem Verlauf folgt. Bei Jade Hell erhält der gefüllte Reglerabschnitt den Goldton. Jade Dunkel behält seine eigene Palette.
+Vermeide eine globale Regenbogenfärbung. Bei Bloom C tragen die Navigationssymbole Farbe. Bei D kommen farbige Beschriftungen und ein Blattgriff hinzu, dessen Farbe der Position auf dem Verlauf folgt. Bei Jade Hell bleibt die Füllung der Reglerspur goldfarben (#C2A15A). Zeichne die Kontur aus `components.fields.slider.fillOutline.light` innen auf der Füllung in 1 px Jadegrün (primary, #0F3B2E). Die ungefüllte Spur bleibt frei. Der Webadapter liefert dafür `--ch-slider-outline` als box-shadow. Jade Dunkel behält seine eigene Palette.
 
 Wähle je nach Aufgabe die passende [Komponentenreferenz](components/README.md). Die HTML-Dateien zeigen interaktive Zustände, die Grafiken sind vereinfachte Übersichten.
 
@@ -72,6 +72,8 @@ Prüfe vor der Übergabe die betroffenen Ansichten mit echten oder repräsentati
 - Schmale und breite Fenster, lange Texte, Schriftvergrösserung, Tastatur und die Eingabegeräte der App prüfen. Fokus, Auswahl und Fehler müssen ohne Farbe erkennbar sein.
 - Kontrast von mindestens 4,5:1 für normalen Text und 3:1 für grosse Schrift, relevante Konturen und Fokus prüfen. Bei reduzierter Bewegung die strengere Vorgabe von System und App anwenden. Wiederholte Ladeanimationen aussetzen und Fortschritt weiterhin anzeigen.
 - Führe die relevanten Builds und Tests der Ziel-App aus. Berichte knapp über umgesetzte Themes, Startwerte, geänderte Dateien, geprüfte Zustände und offene Prüfungen. Unterscheide Logiktests von einer visuellen Prüfung.
+
+Für die aktive Seitenzahl gilt `components.collections.pagination.currentFocus`. Verwende einen 2 px breiten Fokusrahmen nach innen in der aktuellen Beschriftungsfarbe (onPrimary auf primary). Prüfe auch den gleichzeitigen Hover-Zustand.
 
 ## 6. Adapter für Zielprojekte
 

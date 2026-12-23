@@ -75,6 +75,8 @@ export function resolve(p,choice={},env={}) {
   v.heading='"'+t.typography.heading+'", '+(t.typography.heading==='Fraunces'?'serif':'sans-serif')
   v.ui='"'+t.typography.ui+'", sans-serif'
   for(const k of ['feedback','panel','dialog'])v[k+'Time']=(env.reduced?0:p.motion[k+'Ms'])+'ms'
+  const edge=t.components.fields.slider?.fillOutline?.[scheme]
+  v.sliderOutline=edge?.color==='primary' && edge.width===1 ? 'inset 0 0 0 1px '+v.primary : 'none'
   v.track=t.variant==='fan'?'linear-gradient(90deg,'+t.components.gradient.stops.join(',')+')':v.sliderFill
   const appColors=Object.create(null)
   for(const [key,item] of Object.entries(p.appColors||{})){

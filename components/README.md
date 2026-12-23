@@ -54,9 +54,9 @@ Sechs Farben verbinden Beschriftung, Kontur und Fokus der jeweiligen Feldgruppe.
 
 Der Schieberegler in D verwendet dieselbe Blattform wie C. Blatt und Farbverlauf teilen sich sechs Farbstopps. Die Mitte des Blatts bestimmt den Farbwert über die gesamte nutzbare Strecke, auch bei Tastatur- und Zahleneingabe.
 
-### Jade Hell · Farbentwurf für 4b
+### Jade Hell · Variante B · freigegeben
 
-[Vergleich in Blütenblatt](jade-hell.svg). In Jade Hell übernimmt nur der gefüllte Teil der Reglerspur das bestehende Gold (#C2A15A). Der Griff bleibt dunkelgrün. Jade Dunkel und alle übrigen Farben bleiben unverändert.
+[Vergleich in Blütenblatt](jade-hell.svg). In Jade Hell übernimmt nur der gefüllte Teil der Reglerspur das bestehende Gold (#C2A15A). Die 6 px hohe Füllung erhält innen eine 1 px breite Kontur in Jadegrün (#0F3B2E). Der Griff bleibt dunkelgrün. Jade Dunkel und alle übrigen Farben bleiben unverändert.
 
 ## 4c · Navigation · freigegeben
 
@@ -88,6 +88,8 @@ In Chroma Bloom verwendet C die vier Symbolfarben von D in der Seitenleiste und 
 A nutzt einen Ring, B eine Pegelanzeige und C eine pulsierende Blüte. D bleibt eine optionale Untervariante von C für Chroma Bloom. Das Blatt auf der Fortschrittsleiste übernimmt dort den Farbton an seiner Position. Bei reduzierter Bewegung entfallen die wiederholten Animationen. Balken und Prozentwert bleiben sichtbar.
 
 ## 4e · Listen, Karten und Tabellen · freigegeben
+
+Bei Tastaturfokus erhält die aktive Seitenzahl einen inneren 2-px-Rahmen in der aktuellen Textfarbe. Auf der Primärfläche gilt dafür `onPrimary`. Bei Hover folgt der Rahmen der geänderten Beschriftungsfarbe.
 
 [Interaktive Medienbibliothek](medienbibliothek.html) mit zwölf Beispielalben und vier Alben pro Seite. Alle sichtbaren Varianten teilen sich Ansicht, Suche, Filter, Sortierung, Seite und aufgeklapptes Album. Die Grafik stellt zwei Ansichten nebeneinander.
 

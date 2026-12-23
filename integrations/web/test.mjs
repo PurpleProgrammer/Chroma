@@ -20,6 +20,7 @@ for(const p of all){
     assert.equal(state.scheme,p.mode==='system'?(dark?'dark':'light'):p.mode)
     assert.equal(state.vars.canvas,p.themeTokens[p.theme].colors[state.scheme].bg)
     assert.equal(state.vars.target,'48px')
+    assert.equal(state.vars.sliderOutline,p.theme==='jade'&&state.scheme==='light'?'inset 0 0 0 1px #0F3B2E':'none')
     assert.equal(state.vars.panelTime,'0ms')
     assert.equal(p.showThemePicker,false)
     assert.equal(state.variant,p.variant)

@@ -135,6 +135,7 @@
         "shade": "#0F3B2E"
       }
     },
+    "sliderFillOutline": {"light":{"color":"primary","width":1}},
     "sliderFill": {
       "light": "#C2A15A"
     }

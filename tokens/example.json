@@ -481,6 +481,11 @@
             "combineWithinGroup": "or"
           },
           "pagination": {
+            "currentFocus": {
+              "color": "onPrimary",
+              "width": 2,
+              "offset": -2
+            },
             "resetOn": [
               "query",
               "filter",
@@ -716,7 +721,13 @@
               4,
               13,
               4
-            ]
+            ],
+            "fillOutline": {
+              "light": {
+                "color": "primary",
+                "width": 1
+              }
+            }
           },
           "invalid": {
             "border": "dashed",
@@ -830,6 +841,11 @@
             "combineWithinGroup": "or"
           },
           "pagination": {
+            "currentFocus": {
+              "color": "onPrimary",
+              "width": 2,
+              "offset": -2
+            },
             "resetOn": [
               "query",
               "filter",

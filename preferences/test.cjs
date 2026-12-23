@@ -109,6 +109,18 @@ for(const theme of keys)for(const style of Object.keys(labels))for(const variant
    for(const role of tokens.colorRoles)assert(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(r[role]),role)
    for(const [fg,bg] of [['text','canvas'],['muted','panel'],['onPrimary','primary'],['onSelection','selection']])assert(ratio(r[fg],r[bg])>=tokens.contrast.text,theme+' '+mode+' '+fg)
    assert.equal(r.sliderFill,theme==='jade'&&mode==='light'?r.secondary:r.primary)
+   const focus=c.collections.pagination.currentFocus
+   assert.deepEqual(focus,{color:'onPrimary',width:2,offset:-2})
+   assert(ratio(r[focus.color],r.primary)>=tokens.contrast.focus)
+   assert(ratio(r.onSelection,r.hover)>=tokens.contrast.focus)
+   const edge=c.fields.slider.fillOutline?.[mode]
+   if(theme==='jade'&&mode==='light'){
+    assert.deepEqual(edge,{color:'primary',width:1})
+    assert.equal(r.sliderFill,'#C2A15A')
+    assert.equal(r[edge.color],'#0F3B2E')
+    for(const bg of [r.canvas,r.panel,r.sliderFill,result.colors.light.border])
+     assert(ratio(r[edge.color],bg)>=tokens.contrast.control)
+   }else assert.equal(edge,undefined)
    count++
   }
  }
@@ -118,7 +130,7 @@ assert.equal(pair.themeTokens.jade.components.feedback.loader.shape,'flower')
 assert.equal(pair.themeTokens['chroma-bloom'].components.feedback.loader.shape,'fan')
 assert.equal(count,1824)
 `)
-console.log('1824 resolved token combinations and four contrast pairs per mode passed.')
+console.log('1824 resolved token combinations including focus and Jade slider contrast passed.')
 const example=tokenTest("buildProject({...defaults,variant:'fan'},['jade'],'MiiM')")
 const examplePath=__dirname+'/../tokens/example.json'
 if(process.env.CHROMA_UPDATE_EXAMPLE==='1')fs.writeFileSync(examplePath,JSON.stringify(example,null,2)+'\n')
@@ -140,3 +152,12 @@ const pair=auto.appColors.changedText.values.monochrome.dark
 assert.equal(pair.normal,'#FF903D')
 assert(ratioX(pair.selected,'#484848')>=4.5)
 `)
+
+// Check the two component references delivered in the offline kit as well as the tokens.
+const component=name=>fs.readFileSync(__dirname+'/../components/'+name+'.html','utf8')
+const library=component('medienbibliothek')
+assert(library.includes('.pager button[aria-current="page"]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}'))
+const fields=component('eingabefelder')
+const track=fields.split('[data-theme="1"][data-mode="1"] .range input[type=range]{')[1].split('}')[0]
+assert.equal(track.match(/var\(--pct\) 100% no-repeat/g)?.length,2)
+assert(track.includes('var(--alt) 1px calc(100% - 1px)'))
