@@ -31,6 +31,16 @@ jobs:
           path: language-previews/*.png
           retention-days: 5
 
+      - name: Preserve the tested release package
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Chroma v1.0.0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-kit
+          path: Chroma_Claude_Handoff.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 5
+
   rust:
     name: Rust and egui
     runs-on: ubuntu-latest
@@ -46,3 +56,31 @@ jobs:
       - name: Test egui adapter
         if: success() || failure()
         run: cargo +stable test --manifest-path integrations/egui/Cargo.toml
+
+  release:
+    name: Publish the tested Chroma kit
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'PurpleProgrammer/Chroma' && github.event.head_commit.message == 'Release Chroma v1.0.0'
+    needs: [handoff, rust]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-kit
+          path: dist
+      - name: Create v1.0.0 with English and German release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = 1.0.0
+          test "$(unzip -p dist/Chroma_Claude_Handoff.zip Chroma/VERSION)" = 1.0.0
+          mv dist/Chroma_Claude_Handoff.zip Chroma_1.0.0_Claude_Handoff.zip
+          gh release create v1.0.0 Chroma_1.0.0_Claude_Handoff.zip \
+            --target "$GITHUB_SHA" --title "Chroma 1.0.0 · Purple Design System" \
+            --notes-file releases/v1.0.0.md

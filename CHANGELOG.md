@@ -2,16 +2,13 @@
 
 # Chroma changelog
 
-## Unreleased
+## 1.0.0 · 23 December 2026
 
-- Added the MIT license with the logo and banner excluded. Both offline language editions include the licensing notices.
+First stable release. [Release notes and offline kit](https://github.com/PurpleProgrammer/Chroma/releases/tag/v1.0.0)
 
-- Added German alongside the English default in the documentation, all interactive views and the offline kit.
-- Verify both languages, navigation links and generated project instructions during packaging.
-
-## 1.0.0-rc.1
-
-First release candidate for review. The stable 1.0.0 release is pending.
+- English is the default. Documentation, interactive views and Claude briefs are also available in German.
+- The MIT license covers the code and design system. Logo and banner are excluded and fonts retain their own licenses.
+- Packaging checks both languages, licensing notices, language switching in Chrome and generated project briefs.
 
 ### Design and configuration
 

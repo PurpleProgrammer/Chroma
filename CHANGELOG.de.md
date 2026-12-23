@@ -2,18 +2,14 @@
 
 # Chroma · Changelog
 
-## Unveröffentlicht
+## 1.0.0 · 23. Dezember 2026
 
-- MIT-Lizenz ergänzt. Logo und Banner bleiben ausgenommen. Beide Sprachfassungen der Offline-Pakete enthalten die Lizenzhinweise.
+Erste stabile Version. [Veröffentlichung und Offline-Paket](https://github.com/PurpleProgrammer/Chroma/releases/tag/v1.0.0)
 
-- Die Dokumentation, alle interaktiven Ansichten und das Claude-Paket sind auf Englisch und Deutsch verfügbar. Englisch bleibt die Standardsprache.
-- Der Paketbau prüft beide Sprachen, die Verweise und die erzeugten Projektaufträge.
-
-## 1.0.0-rc.1
-
-Erster Veröffentlichungskandidat. Die stabile Version 1.0.0 steht noch aus. Der Entwicklungsstand steht in [VERSION](VERSION).
-
-Englische Dateinamen gelten auch auf Deutsch. Entpacke den vollständigen Ordner separat. Die erzeugten Projektarchive enthalten BRIEF.md und ACCEPTANCE.md.
+- Englisch ist die Standardsprache. Dokumentation, interaktive Ansichten und Claude-Aufträge stehen auch auf Deutsch zur Verfügung.
+- Die MIT-Lizenz gilt für Code und Designsystem. Logo und Banner sind ausgenommen. Die Schriften behalten ihre eigenen Lizenzen.
+- Die Paketprüfung umfasst beide Sprachen, Lizenzhinweise, Sprachwechsel in Chrome und die erzeugten Projektaufträge.
+- Bestehende v1-Profile bleiben kompatibel. Die Projektarchive verwenden in beiden Sprachen BRIEF.md und ACCEPTANCE.md.
 
 ### Design und Konfiguration
 
