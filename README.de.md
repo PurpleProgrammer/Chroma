@@ -71,3 +71,7 @@ Die [Design-Tokens](tokens/README.de.md) liefern die gemeinsamen Werte für beid
 [Changelog](CHANGELOG.de.md) · [Entwicklungsversion](VERSION) · [Testläufe](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml)
 
 [Mitwirken](CONTRIBUTING.de.md)
+
+## Lizenz
+
+Chroma steht unter der [MIT-Lizenz](LICENSE). Logo und Banner sind ausgenommen. Für die Schriften gelten eigene Lizenzen. [Lizenz und Markenrichtlinien](LICENSING.de.md)

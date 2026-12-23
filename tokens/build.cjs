@@ -25,10 +25,12 @@ for(const lang of ['', '.de']){
    if(output===other)throw Error('Use an .html filename')
    const peer=path.basename(lang?output:other)
    const licenses=fs.readdirSync(path.join(root,'assets/fonts')).filter(f=>f.endsWith('-OFL.txt')).sort()
-   const notices=licenses.map(f=>read('assets/fonts/'+f)).join('\n\n').replaceAll('&','&amp;').replaceAll('<','&lt;')
+   const scope=read('LICENSING'+lang+'.md').split('\n\n').slice(1).join('\n\n')
+   const notices=[scope,read('LICENSE'),...licenses.map(f=>read('assets/fonts/'+f))]
+    .join('\n\n').replaceAll('&','&amp;').replaceAll('<','&lt;')
    const offline=html.replace('href="index'+(lang?'':'.de')+'.html"', 'href="'+peer+'"').replace(/\.\.\/(assets\/[\w./-]+\.(ttf|png))/g,(_,asset,ext)=>
     'data:'+(ext==='png'?'image/png':'font/ttf')+';base64,'+fs.readFileSync(path.join(root,asset)).toString('base64'))
-    .replace('</main>',()=>'<details><summary>'+(lang?'Schriftlizenzen':'Font licenses')+'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+notices+'</pre></details>\n</main>')
+    .replace('</main>',()=>'<details><summary>'+(lang?'Lizenzen und Markenhinweise':'Licenses and brand notices')+'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+notices+'</pre></details>\n</main>')
    fs.writeFileSync(lang?other:output,offline)
   }
 }

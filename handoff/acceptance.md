@@ -25,6 +25,8 @@ Record each applicable result and method. Explain any checks left open.
 - [ ] Run target app builds and tests. Identify platforms and views tested visually. List simulations separately.
 - [ ] Check every app color for its actual role across all allowed themes, modes, live system changes and selection states. Check behavior without overrides.
 
+- [ ] Include the MIT notice and license files for shipped fonts. Verify the target app excludes the Chroma logo and banner. See `Chroma/LICENSING.md`.
+
 ## Input and states
 
 - [ ] For each theme in both modes inspect actual surfaces in normal, hover, pressed, focused, focused and hovered, selected, disabled and error states, including open menus and dialogs.

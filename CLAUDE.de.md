@@ -90,3 +90,7 @@ Für Exporte mit Design-Tokens zuerst die [Framework-Integration](integrations/R
 ## App-Farben
 
 Lies das optionale Feld `appColors` im Projekt. Ordne jede Rolle gemäss `label` und `usage` der jeweiligen Funktion zu. Nutze `values[theme][scheme][state]` mit dem aktiven Theme, dem aufgelösten Modus light oder dark und normal oder selected. Die Grundfarbe dient der Konfiguration. Verwende die exportierten Zustandswerte und prüfe den Kontrast auf den tatsächlichen Flächen. Bei fehlendem Feld keine Beispielrollen ergänzen. Siehe [App-Farben](preferences/README.de.md).
+
+## Lizenz
+
+Lies die [Lizenzhinweise](LICENSING.de.md). Gib die MIT-Lizenz bei Übernahme von Chroma-Code mit. Behalte die Lizenztexte der verwendeten Schriften bei. Übernimm weder das Chroma-Logo noch das Banner in die Ziel-App.

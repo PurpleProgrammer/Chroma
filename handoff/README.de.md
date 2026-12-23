@@ -33,3 +33,7 @@ python3 handoff/build.py
 Der Build prüft die Token-Synchronisierung, erzeugt beide Sprachfassungen der drei Werkzeuge, testet die Übergabe und schreibt Chroma_Claude_Handoff.zip. Die Vorlagendatei start.de.html im Quellordner ist erst nach dem Build mit den Referenzen befüllt.
 
 Im Konfigurator kannst du «App-Farben» öffnen und das Renovo-Beispiel laden. Die Übergabe enthält alle definierten Rollen in der Projektdatei. Die Test-App zeigt die Textrolle `changedText` in der Dateiliste. Prüfe weitere Rollen direkt im Konfigurator.
+
+## Lizenz
+
+Chroma steht unter der [MIT-Lizenz](../LICENSE). Logo und Banner sind ausgenommen. Für die Schriften gelten eigene Lizenzen. [Lizenz und Markenrichtlinien](../LICENSING.de.md)

@@ -26,6 +26,8 @@ Dokumentiere pro zutreffendem Punkt das Ergebnis und die verwendete Testmethode.
 
 - [ ] Alle definierten App-Farben passen zu ihrer Funktion und bleiben in jedem freigegebenen Theme bei Hell, Dunkel, Systemwechsel und Auswahl lesbar. Ohne App-Farben bleibt das Verhalten erhalten.
 
+- [ ] MIT-Hinweis und Lizenztexte der verwendeten Schriften mitgeliefert. Chroma-Logo und Banner aus der Ziel-App entfernt. Siehe `Chroma/LICENSING.de.md`.
+
 ## Zustände und Eingabe
 
 - [ ] Für jedes freigegebene Theme in Hell und Dunkel die tatsächlichen Flächen prüfen. Normal, Hover, gedrückt, Fokus, Fokus mit Hover, ausgewählt, deaktiviert, Fehler, geöffnete Menüs und Dialoge einschliessen, soweit vorhanden.

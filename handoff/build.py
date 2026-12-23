@@ -46,8 +46,11 @@ def main():
             data=encoded(files[f'Chroma/assets/fonts/{family}-{weight}.ttf'])
             face='DM Sans' if family=='DMSans' else family
             fonts+=f"@font-face{{font-family:'{face}';font-weight:{weight};font-display:swap;src:url(data:font/ttf;base64,{data})}}\n"
+    notices = ['LICENSE', 'LICENSING.md', 'LICENSING.de.md']
     licenses='\n\n'.join(files[f'Chroma/assets/fonts/{name}-OFL.txt'].decode() for name in ['DMSans','Fraunces'])
     def start(suffix):
+        scope = files['Chroma/LICENSING'+suffix+'.md'].decode().split('\n\n', 1)[1]
+        legal = '\n\n'.join([scope, files['Chroma/LICENSE'].decode(), licenses])
         # Strip repository language links from standalone project documents.
         templates = {k: read(k+suffix+'.md').split('\n\n', 1)[1]
                      for k in ['new', 'existing', 'acceptance']}
@@ -56,7 +59,7 @@ def main():
         return (read('start'+suffix+'.html')
                 .replace('href="start.', 'href="START.')
                 .replace('LOGO','data:image/png;base64,'+encoded(files['Chroma/assets/brand/chroma-logo.png']))
-                .replace('LICENSES',html.escape(licenses)).replace('/* FONTS */',fonts)
+                .replace('LICENSES',html.escape(legal)).replace('/* FONTS */',fonts)
                 .replace('// LOGIC',logic).replace('// PAYLOAD',payload))
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
@@ -64,7 +67,10 @@ def main():
         kit.mkdir()
         for suffix in ['', '.de']:
             (kit/('START'+suffix+'.html')).write_text(start(suffix),encoding='utf-8')
-            (kit/('README'+suffix+'.md')).write_text(read('README'+suffix+'.md'),encoding='utf-8')
+            guide = read('README'+suffix+'.md').replace('](../LICENSE', '](LICENSE').replace('](../LICENSING', '](LICENSING')
+            (kit/('README'+suffix+'.md')).write_text(guide,encoding='utf-8')
+        for name in notices:
+            (kit/name).write_bytes(files['Chroma/'+name])
         (kit/'VERSION').write_bytes(files['Chroma/VERSION'])
         node('tokens/build.cjs','--check','--offline',kit/'Configurator.html')
         node('integrations/web/build.cjs',kit/'Preview.html')
@@ -76,7 +82,15 @@ def main():
             assert z.testzip() is None
             z.extractall(tmp/'readback')
         check=tmp/'readback'/'Chroma'
+        for name in notices:
+            assert (check/name).read_bytes() == (root/name).read_bytes()
         for suffix in ['', '.de']:
+            for tool in ['START', 'Configurator', 'Preview']:
+                page = html.unescape((check/(tool+suffix+'.html')).read_text(encoding='utf-8'))
+                assert files['Chroma/LICENSE'].decode() in page
+                assert files['Chroma/LICENSING'+suffix+'.md'].decode().split('\n\n', 1)[1] in page
+                for font in (['DMSans','Fraunces'] if tool == 'START' else ['DMSans','Fraunces','IBMPlexSans','Inter']):
+                    assert files[f'Chroma/assets/fonts/{font}-OFL.txt'].decode() in page
             node('handoff/check.cjs',check,tmp,suffix or "en")
             for kind in ['existing','new']:
                 with ZipFile(tmp/(kind+suffix+'.zip')) as z:

@@ -27,3 +27,7 @@ Under App colors, load the Renovo example to try a custom role. The preview show
 ## Rebuild from source
 
 Run `python3 handoff/build.py` at the Chroma repository root with Python 3.9+ and Node.js 22. The build checks token synchronization, creates the offline pages, tests both project types and writes Chroma_Claude_Handoff.zip. Open the built START.html. The source template requires embedded references added during the build.
+
+## License
+
+Chroma uses the [MIT License](../LICENSE). The logo and banner are excluded. Fonts retain their own licenses. [Licensing and brand guidelines](../LICENSING.md)

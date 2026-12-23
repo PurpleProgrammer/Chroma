@@ -75,3 +75,7 @@ For optional `appColors`, map each label and usage to its function. Read `values
 Complete ACCEPTANCE.md in the project ZIP or handoff/acceptance.md in the repository. Verify first launch, restart, invalid preferences, live system changes and switches during edits. Test narrow and wide screens, long labels, type scaling and relevant input devices. Communicate focus, selection and errors independently of color. Require 4.5:1 for regular text and 3:1 for large type, essential outlines and focus. Honor the stricter motion preference, pause looping animation and retain progress information.
 
 Run the target builds and tests. Report changed files, themes, defaults, actual platforms, sizes, states, light and dark captures and pending checks. Separate simulated tests from visual checks, and technical readiness from design approval.
+
+## License
+
+Read the [licensing notes](LICENSING.md). Include the MIT notice when copying Chroma code and keep the licenses for shipped fonts. Keep the Chroma logo and banner out of the target app.

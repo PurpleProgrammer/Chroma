@@ -8,3 +8,5 @@
 
 - [Original banner](chroma-banner.png) · 2172 × 724 px
 - [Flower on paper](chroma-logo.png) · 504 × 504 px
+
+PurpleProgrammer reserves all rights to the logo and banner. Both are excluded from the MIT license. [Licensing and brand guidelines](../../LICENSING.md)

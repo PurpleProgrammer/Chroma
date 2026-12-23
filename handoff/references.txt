@@ -1,3 +1,6 @@
+LICENSE
+LICENSING.md
+LICENSING.de.md
 CLAUDE.md
 CLAUDE.de.md
 assets/brand/README.md

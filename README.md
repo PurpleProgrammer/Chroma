@@ -72,3 +72,7 @@ Both platforms use the same [design tokens](tokens/). Choose the adapter that ma
 [Changelog](CHANGELOG.md) · [Version](VERSION) · [Test runs](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml)
 
 [Contributing](CONTRIBUTING.md)
+
+## License
+
+Chroma uses the [MIT License](LICENSE). The logo and banner are excluded. Fonts retain their own licenses. [Licensing and brand guidelines](LICENSING.md)

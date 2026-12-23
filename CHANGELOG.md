@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Added the MIT license with the logo and banner excluded. Both offline language editions include the licensing notices.
+
 - Added German alongside the English default in the documentation, all interactive views and the offline kit.
 - Verify both languages, navigation links and generated project instructions during packaging.
 

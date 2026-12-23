@@ -4,6 +4,8 @@
 
 ## Unveröffentlicht
 
+- MIT-Lizenz ergänzt. Logo und Banner bleiben ausgenommen. Beide Sprachfassungen der Offline-Pakete enthalten die Lizenzhinweise.
+
 - Die Dokumentation, alle interaktiven Ansichten und das Claude-Paket sind auf Englisch und Deutsch verfügbar. Englisch bleibt die Standardsprache.
 - Der Paketbau prüft beide Sprachen, die Verweise und die erzeugten Projektaufträge.
 
