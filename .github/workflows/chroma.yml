@@ -32,7 +32,7 @@ jobs:
           retention-days: 5
 
       - name: Preserve the tested release package
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Chroma v1.0.0'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Chroma v1.1.0'
         uses: actions/upload-artifact@v4
         with:
           name: tested-kit
@@ -59,7 +59,7 @@ jobs:
 
   release:
     name: Publish the tested Chroma kit
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'PurpleProgrammer/Chroma' && github.event.head_commit.message == 'Release Chroma v1.0.0'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'PurpleProgrammer/Chroma' && github.event.head_commit.message == 'Release Chroma v1.1.0'
     needs: [handoff, rust]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -73,14 +73,14 @@ jobs:
         with:
           name: tested-kit
           path: dist
-      - name: Create v1.0.0 with English and German release notes
+      - name: Create v1.1.0 with English and German release notes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(cat VERSION)" = 1.0.0
-          test "$(unzip -p dist/Chroma_Claude_Handoff.zip Chroma/VERSION)" = 1.0.0
-          mv dist/Chroma_Claude_Handoff.zip Chroma_1.0.0_Claude_Handoff.zip
-          gh release create v1.0.0 Chroma_1.0.0_Claude_Handoff.zip \
-            --target "$GITHUB_SHA" --title "Chroma 1.0.0 · Purple Design System" \
-            --notes-file releases/v1.0.0.md
+          test "$(cat VERSION)" = 1.1.0
+          test "$(unzip -p dist/Chroma_Claude_Handoff.zip Chroma/VERSION)" = 1.1.0
+          mv dist/Chroma_Claude_Handoff.zip Chroma_1.1.0_Claude_Handoff.zip
+          gh release create v1.1.0 Chroma_1.1.0_Claude_Handoff.zip \
+            --target "$GITHUB_SHA" --title "Chroma 1.1.0 · Purple Design System" \
+            --notes-file releases/v1.1.0.md

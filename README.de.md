@@ -2,7 +2,7 @@
 
 ![Chroma – Purple Design System (PDS)](assets/brand/chroma-banner.png)
 
-[![Chroma-Tests auf main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Chroma 1.0.0](https://img.shields.io/badge/Chroma-1.0.0-7041a5)](https://github.com/PurpleProgrammer/Chroma/releases/tag/v1.0.0)
+[![Chroma-Tests auf main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Chroma 1.1.0](https://img.shields.io/badge/Chroma-1.1.0-7041a5)](https://github.com/PurpleProgrammer/Chroma/releases/tag/v1.1.0)
 
 **Chroma gibt deinen Apps eine gemeinsame Designsprache.**  
 Du bestimmst pro App, welche Themes zur Auswahl stehen. Hell, Dunkel und System bleiben unabhängig davon wählbar.
@@ -11,7 +11,7 @@ Du bestimmst pro App, welche Themes zur Auswahl stehen. Hell, Dunkel und System 
 
 ## Eine Ansicht, neun Themes
 
-**Vorschau 1.1.0** · Die folgenden Bilder zeigen neun Themes. Das veröffentlichte Paket 1.0.0 enthält noch die bisherigen sechs. Für die Vorschau diesen Branch herunterladen und `python3 handoff/build.py` ausführen. [Theme-Archiv](archive/themes/README.de.md)
+[Theme-Archiv](archive/themes/README.de.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/themes-dark.de.png">
@@ -29,7 +29,7 @@ Wählst du nur Jade, entfällt der Theme-Wechsel in der App. Gibst du zusätzlic
 
 Englisch ist die Standardsprache. Wähle oben auf jeder Seite **Deutsch**. Die Sprache der Startseite bestimmt die Sprache des Claude-Auftrags.
 
-[Offline-Paket für Chroma 1.0.0 herunterladen](https://github.com/PurpleProgrammer/Chroma/releases/download/v1.0.0/Chroma_1.0.0_Claude_Handoff.zip)
+[Offline-Paket für Chroma 1.1.0 herunterladen](https://github.com/PurpleProgrammer/Chroma/releases/download/v1.1.0/Chroma_1.1.0_Claude_Handoff.zip)
 
 1. Entpacke das gesamte ZIP und öffne `START.de.html`.
 2. Wähle **Design konfigurieren**. Gib den App-Namen ein und lege das Start-Theme sowie den Stil der Bedienelemente fest.
@@ -47,7 +47,7 @@ Standardmässig zeigt Claude dir zuerst die wichtigste Ansicht in Hell und Dunke
 
 [Anleitung zur Übergabe](handoff/README.de.md) · [Regeln für Claude](CLAUDE.de.md) · [Abnahme](handoff/acceptance.de.md)
 
-**Selbst bauen** — [Quellcode von main herunterladen](https://github.com/PurpleProgrammer/Chroma/archive/refs/heads/main.zip), entpacken und im Projektstamm mit Python ab 3.9 und Node.js 22 `python3 handoff/build.py` ausführen.
+**Selbst bauen** — [Quellcode herunterladen](https://github.com/PurpleProgrammer/Chroma/archive/refs/tags/v1.1.0.zip), entpacken und im Projektstamm mit Python ab 3.9 und Node.js 22 `python3 handoff/build.py` ausführen.
 
 ## Web und Rust
 
@@ -59,6 +59,11 @@ Die [Design-Tokens](tokens/README.de.md) liefern die gemeinsamen Werte für beid
 [Einbindung und Tests](integrations/README.de.md) · [Beispielprofil](tokens/example.json)
 
 ## Änderungen
+
+### 1.1.0 · 25. Dezember 2026
+
+- Aurum, Bordeaux, Byzanz, Helios und Orbis ergänzen Chroma Bloom, Jade, Monochrome und Parchment.
+- Ember und Nebula bleiben für bestehende Exporte verfügbar. Neue Konfigurationen verwenden die neun aktiven Themes.
 
 ### 1.0.0 · 23. Dezember 2026
 
