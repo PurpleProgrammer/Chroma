@@ -20,7 +20,7 @@ Das wiederverwendbare Paket enthält drei Werkzeuge in je zwei Sprachen. Entpack
 - ACCEPTANCE.md mit den Prüfungen für die Ziel-App
 - Chroma/ mit Anleitung, Komponenten, Schriften, Lizenzen, Design-Tokens, Web- und Rust-Adaptern sowie Tests
 
-Die Referenz enthält alle sechs Themes, damit dieselben Beispiele und Tests offline nutzbar bleiben. Nur chroma-project.json bestimmt, was in die Ziel-App darf. Chroma/tokens/example.json ist ein Testprofil. Lege die Übergabe getrennt von der Ziel-App ab, um bestehende Projektdateien und Anweisungen zu schützen.
+Die Referenz enthält alle neun Themes, damit dieselben Beispiele und Tests offline nutzbar bleiben. Nur chroma-project.json bestimmt, was in die Ziel-App darf. Chroma/tokens/example.json ist ein Testprofil. Lege die Übergabe getrennt von der Ziel-App ab, um bestehende Projektdateien und Anweisungen zu schützen.
 
 Der Paketbau benötigt Python 3.9+ und Node.js 22. Die Übergabeseite selbst läuft im Browser ohne Installation. Für Builds der Ziel-App gelten deren eigene Abhängigkeiten.
 

@@ -34,3 +34,17 @@ for(const lang of ['', '.de']){
    fs.writeFileSync(lang?other:output,offline)
   }
 }
+
+// All component demos and comparisons read the same ordered offline palette.
+const themes=Object.entries(inputs.catalog).map(([id,{name,title,ui,radius,panel,colors}])=>
+  ({id,name,title,ui,radius,panel,modes:[colors.dark,colors.light]}))
+const pages=['themes/compare',...['controls','feedback','fields','library','navigation'].map(n=>'components/'+n)]
+for(const page of pages)for(const lang of ['', '.de']){
+  const file=page+lang+'.html', src=read(file)
+  const pattern=/^const themes=\[(?:\]|[\s\S]*?^\])/m
+  if(!pattern.test(src))throw Error('Missing themes in '+file)
+  const html=src.replace(pattern,'const themes='+JSON.stringify(themes,null,2))
+  if(process.argv.includes('--check')){
+    if(src!==html)throw Error('Refresh '+file+' with node tokens/build.cjs')
+  }else fs.writeFileSync(path.join(root,file),html)
+}

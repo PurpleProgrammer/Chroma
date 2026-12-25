@@ -25,7 +25,7 @@ Use **Download preview as JSON** in the [configurator](preferences/index.html). 
 | Project selection | App behavior |
 | --- | --- |
 | Jade alone | Start in Jade and hide the picker. Keep Light, Dark and System. |
-| Jade and Ember, starting in Jade | List Ember then Jade. Use Jade without a saved choice. |
+| Jade and Helios, starting in Jade | List Helios then Jade. Use Jade without a saved choice. |
 | Saved theme removed | Use the new project default and retain other valid settings. |
 
 Bundle only approved themes. The [catalog](themes/README.md), comparison and export tools belong in the configurator.

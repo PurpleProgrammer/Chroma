@@ -20,7 +20,7 @@ Extract the entire kit and open **START.html** in a browser. Choose English or D
 - ACCEPTANCE.md lists checks and the final report format.
 - Chroma/ includes documentation, components, licensed fonts, tokens, adapters and tests.
 
-The reference catalog includes all six themes for offline examples and tests. Only chroma-project.json defines the target app. Chroma/tokens/example.json is test data.
+The reference catalog includes all nine themes for offline examples and tests. Only chroma-project.json defines the target app. Chroma/tokens/example.json is test data.
 
 Under App colors, load the Renovo example to try a custom role. The preview shows changedText in the file list. Verify other roles in the configurator.
 

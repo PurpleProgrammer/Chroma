@@ -1,120 +1,200 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="924" font-family="DejaVu Sans"><rect x="0" y="0" width="1120" height="924" fill="#faf7ef" rx="0" stroke="none" stroke-width="1"/><text x="32" y="58" font-size="40" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Serif">Your Chroma</text><text x="33" y="90" font-size="17" fill="#655a67" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Choose your app design. MiiM shows a preview.</text><text x="32" y="142" font-size="18" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Appearance</text><rect x="32" y="158" width="190" height="44" fill="#f1e9f6" rx="9" stroke="#25192c" stroke-width="2"/><text x="127" y="186" font-size="15" fill="#25192c" font-weight="700" text-anchor="middle" font-family="DejaVu Sans">System</text><rect x="234" y="158" width="190" height="44" fill="#faf7ef" rx="9" stroke="#cdc4bd" stroke-width="1"/><text x="329" y="186" font-size="15" fill="#25192c" font-weight="400" text-anchor="middle" font-family="DejaVu Sans">Light</text><rect x="436" y="158" width="190" height="44" fill="#faf7ef" rx="9" stroke="#cdc4bd" stroke-width="1"/><text x="531" y="186" font-size="15" fill="#25192c" font-weight="400" text-anchor="middle" font-family="DejaVu Sans">Dark</text><text x="32" y="239" font-size="18" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Theme</text><g transform="translate(0 0)"><rect x="32" y="254" width="190" height="140" fill="#fffdf8" rx="12" stroke="#25192c" stroke-width="2"/><svg x="38" y="260" width="178" height="94" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
- <rect width="190" height="100" fill="#201226"/><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
- <path fill="#361e62" d="M0 0H108V108H0Z"/>
- <circle fill="#ffce64" cx="75" cy="32" r="21"/>
- <g stroke="#7bdbc8" stroke-width=".6"><path d="M6 12h22"/><path d="M6 18h17"/><path d="M6 24h12"/><path d="M6 30h7"/></g>
- <path fill="#ff885c" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
- <path fill="#cb4679" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
- <path fill="#20142f" d="M0 75Q50 58 108 68V108H0Z"/>
- <path fill="none" stroke="#ffce64" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
- <path fill="#7bdbc8" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
- <path fill="#20142f" d="M11 62H58L63 65 11 68Z"/>
- <path stroke="#7bdbc8" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
- <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#7bdbc8">MiiM — 01</text></svg> <text x="65" y="29" font-size="14" font-family="DejaVu Serif" font-weight="700" fill="#FFF6EB">Night Drive</text>
- <text x="65" y="43" font-size="9" font-family="DM Sans" fill="#cec4c0">Mira West</text>
- <rect x="65" y="51" width="112" height="3" fill="#cec4c0" opacity=".4"/>
- <rect x="65" y="51" width="55" height="3" fill="#FF9A75"/>
- <circle cx="120" cy="52" r="4" fill="#FF9A75"/>
- <rect x="10" y="67" width="170" height="24" rx="4" fill="#352040"/>
- <circle cx="23" cy="79" r="4" fill="#ff84bd"/><rect x="32" y="77" width="27" height="4" rx="2" fill="#FFF6EB" opacity=".75"/><circle cx="78" cy="79" r="4" fill="#bd9cff"/><rect x="87" y="77" width="27" height="4" rx="2" fill="#FFF6EB" opacity=".75"/><circle cx="133" cy="79" r="4" fill="#82c7ff"/><rect x="142" y="77" width="27" height="4" rx="2" fill="#FFF6EB" opacity=".75"/></svg><text x="41" y="378" font-size="14" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Chroma Bloom</text><rect x="195" y="364" width="16" height="16" fill="#25192c" rx="8" stroke="#25192c" stroke-width="1"/><text x="203" y="377" font-size="13" fill="#fff6eb" font-weight="700" text-anchor="middle" font-family="DejaVu Sans">✓</text></g><g transform="translate(202 -152)"><rect x="32" y="406" width="190" height="140" fill="#fffdf8" rx="12" stroke="#cdc4bd" stroke-width="1"/><svg x="38" y="412" width="178" height="94" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
- <rect width="190" height="100" fill="#160E0B"/><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
- <path fill="#281813" d="M0 0H108V108H0Z"/>
- <circle fill="#FFB347" cx="75" cy="32" r="21"/>
- <g stroke="#FFF7F0" stroke-width=".6"><path d="M6 12h22"/><path d="M6 18h17"/><path d="M6 24h12"/><path d="M6 30h7"/></g>
- <path fill="#FF8500" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
- <path fill="#ccc4be" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
- <path fill="#160E0B" d="M0 75Q50 58 108 68V108H0Z"/>
- <path fill="none" stroke="#FFB347" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
- <path fill="#FFF7F0" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
- <path fill="#160E0B" d="M11 62H58L63 65 11 68Z"/>
- <path stroke="#FFF7F0" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
- <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#FFF7F0">MiiM — 01</text></svg> <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#FFF7F0">Night Drive</text>
- <text x="65" y="43" font-size="9" font-family="Inter" fill="#ccc4be">Mira West</text>
- <rect x="65" y="51" width="112" height="3" fill="#ccc4be" opacity=".4"/>
- <rect x="65" y="51" width="55" height="3" fill="#FF8500"/>
- <circle cx="120" cy="52" r="4" fill="#FF8500"/>
- <rect x="10" y="67" width="170" height="24" rx="7" fill="#281813"/>
- <circle cx="23" cy="79" r="4" fill="#FF8500"/><rect x="32" y="77" width="27" height="4" rx="2" fill="#FFF7F0" opacity=".75"/><circle cx="78" cy="79" r="4" fill="#FF8500"/><rect x="87" y="77" width="27" height="4" rx="2" fill="#FFF7F0" opacity=".75"/><circle cx="133" cy="79" r="4" fill="#FF8500"/><rect x="142" y="77" width="27" height="4" rx="2" fill="#FFF7F0" opacity=".75"/></svg><text x="41" y="530" font-size="14" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Ember</text><rect x="195" y="516" width="16" height="16" fill="#faf7ef" rx="8" stroke="#cdc4bd" stroke-width="1"/></g><g transform="translate(202 0)"><rect x="234" y="254" width="190" height="140" fill="#fffdf8" rx="12" stroke="#cdc4bd" stroke-width="1"/><svg x="240" y="260" width="178" height="94" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
- <rect width="190" height="100" fill="#101C17"/><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
- <path fill="#192822" d="M0 0H108V108H0Z"/>
- <circle fill="#C2A15A" cx="75" cy="32" r="21"/>
- <g stroke="#F1EBDD" stroke-width=".6"><path d="M6 12h22"/><path d="M6 18h17"/><path d="M6 24h12"/><path d="M6 30h7"/></g>
- <path fill="#D7B76E" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
- <path fill="#C5D1C5" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
- <path fill="#101C17" d="M0 75Q50 58 108 68V108H0Z"/>
- <path fill="none" stroke="#C2A15A" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
- <path fill="#F1EBDD" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
- <path fill="#101C17" d="M11 62H58L63 65 11 68Z"/>
- <path stroke="#F1EBDD" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
- <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#F1EBDD">MiiM — 01</text></svg> <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#F1EBDD">Night Drive</text>
- <text x="65" y="43" font-size="9" font-family="Inter" fill="#C5D1C5">Mira West</text>
- <rect x="65" y="51" width="112" height="3" fill="#C5D1C5" opacity=".4"/>
- <rect x="65" y="51" width="55" height="3" fill="#D7B76E"/>
- <circle cx="120" cy="52" r="4" fill="#D7B76E"/>
- <rect x="10" y="67" width="170" height="24" rx="7" fill="#192822"/>
- <circle cx="23" cy="79" r="4" fill="#D7B76E"/><rect x="32" y="77" width="27" height="4" rx="2" fill="#F1EBDD" opacity=".75"/><circle cx="78" cy="79" r="4" fill="#D7B76E"/><rect x="87" y="77" width="27" height="4" rx="2" fill="#F1EBDD" opacity=".75"/><circle cx="133" cy="79" r="4" fill="#D7B76E"/><rect x="142" y="77" width="27" height="4" rx="2" fill="#F1EBDD" opacity=".75"/></svg><text x="243" y="378" font-size="14" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Jade</text><rect x="397" y="364" width="16" height="16" fill="#faf7ef" rx="8" stroke="#cdc4bd" stroke-width="1"/></g><g transform="translate(-202 0)"><rect x="234" y="406" width="190" height="140" fill="#fffdf8" rx="12" stroke="#cdc4bd" stroke-width="1"/><svg x="240" y="412" width="178" height="94" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
- <rect width="190" height="100" fill="#111111"/><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
- <path fill="#242424" d="M0 0H108V108H0Z"/>
- <circle fill="#969696" cx="75" cy="32" r="21"/>
- <g stroke="#FAFAFA" stroke-width=".6"><path d="M6 12h22"/><path d="M6 18h17"/><path d="M6 24h12"/><path d="M6 30h7"/></g>
- <path fill="#F5F5F5" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
- <path fill="#c7c7c7" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
- <path fill="#111111" d="M0 75Q50 58 108 68V108H0Z"/>
- <path fill="none" stroke="#969696" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
- <path fill="#FAFAFA" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
- <path fill="#111111" d="M11 62H58L63 65 11 68Z"/>
- <path stroke="#FAFAFA" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
- <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#FAFAFA">MiiM — 01</text></svg> <text x="65" y="29" font-size="14" font-family="IBM Plex Sans" font-weight="700" fill="#FAFAFA">Night Drive</text>
- <text x="65" y="43" font-size="9" font-family="IBM Plex Sans" fill="#c7c7c7">Mira West</text>
- <rect x="65" y="51" width="112" height="3" fill="#c7c7c7" opacity=".4"/>
- <rect x="65" y="51" width="55" height="3" fill="#F5F5F5"/>
- <circle cx="120" cy="52" r="4" fill="#F5F5F5"/>
- <rect x="10" y="67" width="170" height="24" rx="3" fill="#242424"/>
- <circle cx="23" cy="79" r="4" fill="#F5F5F5"/><rect x="32" y="77" width="27" height="4" rx="2" fill="#FAFAFA" opacity=".75"/><circle cx="78" cy="79" r="4" fill="#F5F5F5"/><rect x="87" y="77" width="27" height="4" rx="2" fill="#FAFAFA" opacity=".75"/><circle cx="133" cy="79" r="4" fill="#F5F5F5"/><rect x="142" y="77" width="27" height="4" rx="2" fill="#FAFAFA" opacity=".75"/></svg><text x="243" y="530" font-size="14" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Monochrome</text><rect x="397" y="516" width="16" height="16" fill="#faf7ef" rx="8" stroke="#cdc4bd" stroke-width="1"/></g><g transform="translate(-202 0)"><rect x="436" y="406" width="190" height="140" fill="#fffdf8" rx="12" stroke="#cdc4bd" stroke-width="1"/><svg x="442" y="412" width="178" height="94" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
- <rect width="190" height="100" fill="#090F1F"/><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
- <path fill="#19243B" d="M0 0H108V108H0Z"/>
- <circle fill="#7655E8" cx="75" cy="32" r="21"/>
- <g stroke="#F5F7FC" stroke-width=".6"><path d="M6 12h22"/><path d="M6 18h17"/><path d="M6 24h12"/><path d="M6 30h7"/></g>
- <path fill="#159BFF" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
- <path fill="#c1c4cb" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
- <path fill="#090F1F" d="M0 75Q50 58 108 68V108H0Z"/>
- <path fill="none" stroke="#7655E8" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
- <path fill="#F5F7FC" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
- <path fill="#090F1F" d="M11 62H58L63 65 11 68Z"/>
- <path stroke="#F5F7FC" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
- <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#F5F7FC">MiiM — 01</text></svg> <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#F5F7FC">Night Drive</text>
- <text x="65" y="43" font-size="9" font-family="Inter" fill="#c1c4cb">Mira West</text>
- <rect x="65" y="51" width="112" height="3" fill="#c1c4cb" opacity=".4"/>
- <rect x="65" y="51" width="55" height="3" fill="#159BFF"/>
- <circle cx="120" cy="52" r="4" fill="#159BFF"/>
- <rect x="10" y="67" width="170" height="24" rx="7" fill="#19243B"/>
- <circle cx="23" cy="79" r="4" fill="#159BFF"/><rect x="32" y="77" width="27" height="4" rx="2" fill="#F5F7FC" opacity=".75"/><circle cx="78" cy="79" r="4" fill="#159BFF"/><rect x="87" y="77" width="27" height="4" rx="2" fill="#F5F7FC" opacity=".75"/><circle cx="133" cy="79" r="4" fill="#159BFF"/><rect x="142" y="77" width="27" height="4" rx="2" fill="#F5F7FC" opacity=".75"/></svg><text x="445" y="530" font-size="14" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Nebula</text><rect x="599" y="516" width="16" height="16" fill="#faf7ef" rx="8" stroke="#cdc4bd" stroke-width="1"/></g><g transform="translate(0 152)"><rect x="436" y="254" width="190" height="140" fill="#fffdf8" rx="12" stroke="#cdc4bd" stroke-width="1"/><svg x="442" y="260" width="178" height="94" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
- <rect width="190" height="100" fill="#2B2019"/><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
- <path fill="#3A2C21" d="M0 0H108V108H0Z"/>
- <circle fill="#B68652" cx="75" cy="32" r="21"/>
- <g stroke="#FAE8C6" stroke-width=".6"><path d="M6 12h22"/><path d="M6 18h17"/><path d="M6 24h12"/><path d="M6 30h7"/></g>
- <path fill="#EAC184" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
- <path fill="#ccbca0" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
- <path fill="#2B2019" d="M0 75Q50 58 108 68V108H0Z"/>
- <path fill="none" stroke="#B68652" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
- <path fill="#FAE8C6" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
- <path fill="#2B2019" d="M11 62H58L63 65 11 68Z"/>
- <path stroke="#FAE8C6" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
- <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#FAE8C6">MiiM — 01</text></svg> <text x="65" y="29" font-size="14" font-family="DejaVu Serif" font-weight="700" fill="#FAE8C6">Night Drive</text>
- <text x="65" y="43" font-size="9" font-family="DM Sans" fill="#ccbca0">Mira West</text>
- <rect x="65" y="51" width="112" height="3" fill="#ccbca0" opacity=".4"/>
- <rect x="65" y="51" width="55" height="3" fill="#EAC184"/>
- <circle cx="120" cy="52" r="4" fill="#EAC184"/>
- <rect x="10" y="67" width="170" height="24" rx="3" fill="#3A2C21"/>
- <circle cx="23" cy="79" r="4" fill="#EAC184"/><rect x="32" y="77" width="27" height="4" rx="2" fill="#FAE8C6" opacity=".75"/><circle cx="78" cy="79" r="4" fill="#EAC184"/><rect x="87" y="77" width="27" height="4" rx="2" fill="#FAE8C6" opacity=".75"/><circle cx="133" cy="79" r="4" fill="#EAC184"/><rect x="142" y="77" width="27" height="4" rx="2" fill="#FAE8C6" opacity=".75"/></svg><text x="445" y="378" font-size="14" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Parchment</text><rect x="599" y="364" width="16" height="16" fill="#faf7ef" rx="8" stroke="#cdc4bd" stroke-width="1"/></g><text x="32" y="581" font-size="18" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Controls</text><rect x="32" y="596" width="190" height="78" fill="#faf7ef" rx="9" stroke="#cdc4bd" stroke-width="1"/><text x="127" y="660" font-size="15" fill="#25192c" font-weight="400" text-anchor="middle" font-family="DejaVu Sans">Clear</text><rect x="98" y="609" width="58" height="22" fill="#25192c" rx="6" stroke="none" stroke-width="1"/><rect x="234" y="596" width="190" height="78" fill="#faf7ef" rx="9" stroke="#cdc4bd" stroke-width="1"/><text x="329" y="660" font-size="15" fill="#25192c" font-weight="400" text-anchor="middle" font-family="DejaVu Sans">Studio</text><rect x="300" y="612" width="58" height="22" fill="#ae9aaf" rx="4" stroke="none" stroke-width="1"/><rect x="300" y="609" width="58" height="22" fill="#473451" rx="4" stroke="none" stroke-width="1"/><rect x="436" y="596" width="190" height="78" fill="#f1e9f6" rx="9" stroke="#25192c" stroke-width="2"/><text x="531" y="660" font-size="15" fill="#25192c" font-weight="700" text-anchor="middle" font-family="DejaVu Sans">Petal</text><path d="M16 0H54q4 0 4 4V6q0 16 -16 16H4q-4 0 -4 -4V16Q0 0 16 0Z" transform="translate(505 612)" fill="#ae5184"/><path d="M16 0H54q4 0 4 4V6q0 16 -16 16H4q-4 0 -4 -4V16Q0 0 16 0Z" transform="translate(502 609)" fill="#25192c"/><rect x="33" y="697" width="19" height="19" fill="#faf7ef" rx="4" stroke="#655a67" stroke-width="1"/><rect x="76" y="695" width="7" height="19" fill="#ffb820" rx="3" transform="rotate(-62 80 714)"/><rect x="76" y="695" width="7" height="19" fill="#ff622b" rx="3" transform="rotate(-37 80 714)"/><rect x="76" y="695" width="7" height="19" fill="#ed267d" rx="3" transform="rotate(-12 80 714)"/><rect x="76" y="695" width="7" height="19" fill="#9747f5" rx="3" transform="rotate(13 80 714)"/><rect x="76" y="695" width="7" height="19" fill="#327ad8" rx="3" transform="rotate(38 80 714)"/><rect x="76" y="695" width="7" height="19" fill="#11ac8c" rx="3" transform="rotate(63 80 714)"/><text x="108" y="713" font-size="15" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Fan</text><text x="178" y="713" font-size="14" fill="#655a67" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Chroma Bloom only</text><rect x="32" y="735" width="594" height="1" fill="#cdc4bd" rx="0" stroke="none" stroke-width="1"/><text x="32" y="771" font-size="17" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">›  Font, shape and density</text><text x="680" y="142" font-size="18" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Live preview</text><rect x="680" y="158" width="408" height="515" fill="#201226" rx="12" stroke="none" stroke-width="1"/><rect x="702" y="187.0" width="3" height="6" fill="#ff9977" rx="2" stroke="none" stroke-width="1"/><rect x="708" y="183.0" width="3" height="14" fill="#ff84bd" rx="2" stroke="none" stroke-width="1"/><rect x="714" y="179.5" width="3" height="21" fill="#bd9cff" rx="2" stroke="none" stroke-width="1"/><rect x="720" y="185.0" width="3" height="10" fill="#82c7ff" rx="2" stroke="none" stroke-width="1"/><rect x="726" y="182.0" width="3" height="16" fill="#5be1bb" rx="2" stroke="none" stroke-width="1"/><rect x="732" y="186.5" width="3" height="7" fill="#ffcf56" rx="2" stroke="none" stroke-width="1"/><rect x="738" y="184.0" width="3" height="12" fill="#ff9977" rx="2" stroke="none" stroke-width="1"/><text x="754" y="197" font-size="21" fill="#fff6eb" font-weight="700" text-anchor="start" font-family="DejaVu Sans">MiiM</text><text x="935" y="194" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Library / Albums</text><svg x="702" y="219" width="127" height="127" class="cover" viewBox="0 0 108 108" aria-hidden="true">
- <path fill="#361e62" d="M0 0H108V108H0Z"/>
- <circle fill="#ffce64" cx="75" cy="32" r="21"/>
- <g stroke="#7bdbc8" stroke-width=".6"><path d="M6 12h22"/><path d="M6 18h17"/><path d="M6 24h12"/><path d="M6 30h7"/></g>
- <path fill="#ff885c" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"/>
- <path fill="#cb4679" d="M0 42Q25 62 55 61T108 44V108H0Z"/>
- <path fill="#20142f" d="M0 75Q50 58 108 68V108H0Z"/>
- <path fill="none" stroke="#ffce64" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"/>
- <path fill="#7bdbc8" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"/>
- <path fill="#20142f" d="M11 62H58L63 65 11 68Z"/>
- <path stroke="#7bdbc8" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"/>
- <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#7bdbc8">MiiM — 01</text></svg><text x="849" y="254" font-size="12" fill="#ff9a75" font-weight="700" text-anchor="start" font-family="DejaVu Sans">ALBUM · 2026</text><text x="849" y="291" font-size="30" fill="#fff6eb" font-weight="700" text-anchor="start" font-family="DejaVu Serif">Night Drive</text><text x="849" y="315" font-size="14" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Mira West · 3 tracks</text><path d="M21 0H111q4 0 4 4V20q0 21 -21 21H4q-4 0 -4 -4V21Q0 0 21 0Z" transform="translate(705 366)" fill="#82c7ff"/><path d="M21 0H111q4 0 4 4V20q0 21 -21 21H4q-4 0 -4 -4V21Q0 0 21 0Z" transform="translate(702 363)" fill="#573549"/><text x="759" y="389" font-size="14" fill="#fff6eb" font-weight="700" text-anchor="middle" font-family="DejaVu Sans">Tracks</text><text x="882" y="389" font-size="14" fill="#fff6eb" font-weight="700" text-anchor="middle" font-family="DejaVu Sans">Info</text><text x="1005" y="389" font-size="14" fill="#fff6eb" font-weight="700" text-anchor="middle" font-family="DejaVu Sans">Similar</text><text x="704" y="444" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">01</text><text x="737" y="440" font-size="15" fill="#fff6eb" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Last Light</text><text x="737" y="459" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Mira West</text><text x="968" y="445" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">4:12</text><path transform="translate(1031 428)" fill="none" stroke="#ff84bd" stroke-width="1.7" d="M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z"/><rect x="702" y="468" width="364" height="1" fill="#56405c" rx="0" stroke="none" stroke-width="1"/><text x="704" y="502" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">02</text><text x="737" y="498" font-size="15" fill="#fff6eb" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Over the Pass</text><text x="737" y="517" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Mira West</text><text x="968" y="503" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">3:48</text><path transform="translate(1031 486)" fill="#ff9a75" stroke="#ff9a75" stroke-width="1.7" d="M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z"/><rect x="702" y="526" width="364" height="1" fill="#56405c" rx="0" stroke="none" stroke-width="1"/><text x="704" y="560" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">03</text><text x="737" y="556" font-size="15" fill="#fff6eb" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Lake Zurich</text><text x="737" y="575" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Mira West</text><text x="968" y="561" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">5:06</text><path transform="translate(1031 544)" fill="none" stroke="#5be1bb" stroke-width="1.7" d="M12 21 3 12C-2 4 8 1 12 7C16 1 26 4 21 12Z"/><rect x="702" y="599" width="364" height="1" fill="#56405c" rx="0" stroke="none" stroke-width="1"/><text x="702" y="629" font-size="15" fill="#fff6eb" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Wi-Fi only</text><text x="702" y="649" font-size="13" fill="#cec4c0" font-weight="400" text-anchor="start" font-family="DejaVu Sans">For offline downloads</text><path d="M16 0H40q4 0 4 4V8q0 16 -16 16H4q-4 0 -4 -4V16Q0 0 16 0Z" transform="translate(1017 620)" fill="#ff9a75"/><path d="M11 0H12q4 0 4 4V5q0 11 -11 11H4q-4 0 -4 -4V11Q0 0 11 0Z" transform="translate(1041 624)" fill="#201226"/><text x="680" y="711" font-size="17" fill="#25192c" font-weight="700" text-anchor="start" font-family="DejaVu Sans">Chroma Bloom · System (Dark)</text><text x="680" y="739" font-size="15" fill="#655a67" font-weight="400" text-anchor="start" font-family="DejaVu Sans">Petal · Fraunces + DM Sans</text><g fill="#25192c" font-size="15"><text x="680" y="793" font-weight="bold" font-size="18">For your app</text><text x="680" y="825">Chroma Bloom only · No theme picker in the app.</text><rect x="680" y="844" width="408" height="48" rx="8"/><text x="884" y="875" fill="white" text-anchor="middle" font-weight="bold">Download preview as JSON</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 558" font-family="sans-serif"><rect width="100%" height="100%" fill="#faf7ef"/>
+<g transform="translate(18 12)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Aurum</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#F5F1E6"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#FFFDF7" d="M0 0H108V108H0Z"></path>
+ <circle fill="#9D7120" cx="75" cy="32" r="21"></circle>
+ <g stroke="#242016" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#E9B934" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#524e44" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#F5F1E6" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#9D7120" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#242016" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#F5F1E6" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#242016" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#242016">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#242016">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="Inter" fill="#524e44">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#524e44" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#E9B934"></rect>
+ <circle cx="120" cy="52" r="4" fill="#E9B934"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="7" fill="#FFFDF7"></rect>
+ <circle cx="23" cy="79" r="4" fill="#E9B934"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#242016" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#E9B934"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#242016" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#E9B934"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#242016" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(394 12)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Bordeaux</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#F9DFCD"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#FFF6EC" d="M0 0H108V108H0Z"></path>
+ <circle fill="#E9915F" cx="75" cy="32" r="21"></circle>
+ <g stroke="#4B1013" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#8C2119" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#713e3c" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#F9DFCD" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#E9915F" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#4B1013" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#F9DFCD" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#4B1013" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#4B1013">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#4B1013">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="Inter" fill="#713e3c">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#713e3c" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#8C2119"></rect>
+ <circle cx="120" cy="52" r="4" fill="#8C2119"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="7" fill="#FFF6EC"></rect>
+ <circle cx="23" cy="79" r="4" fill="#8C2119"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#4B1013" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#8C2119"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#4B1013" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#8C2119"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#4B1013" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(770 12)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Byzanz</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#ACC9ED"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#DDEBFA" d="M0 0H108V108H0Z"></path>
+ <circle fill="#B67814" cx="75" cy="32" r="21"></circle>
+ <g stroke="#0C2A58" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#F2BF49" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#2f4d79" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#ACC9ED" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#B67814" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#0C2A58" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#ACC9ED" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#0C2A58" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#0C2A58">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#0C2A58">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="Inter" fill="#2f4d79">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#2f4d79" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#F2BF49"></rect>
+ <circle cx="120" cy="52" r="4" fill="#F2BF49"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="7" fill="#DDEBFA"></rect>
+ <circle cx="23" cy="79" r="4" fill="#F2BF49"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#0C2A58" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#F2BF49"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#0C2A58" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#F2BF49"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#0C2A58" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(18 192)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Chroma Bloom</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#FFF4DA"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#361e62" d="M0 0H108V108H0Z"></path>
+ <circle fill="#ffce64" cx="75" cy="32" r="21"></circle>
+ <g stroke="#7bdbc8" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#ff885c" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#cb4679" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#20142f" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#ffce64" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#7bdbc8" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#20142f" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#7bdbc8" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#7bdbc8">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Fraunces" font-weight="700" fill="#271528">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="DM Sans" fill="#57464f">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#57464f" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#8A164F"></rect>
+ <circle cx="120" cy="52" r="4" fill="#8A164F"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="4" fill="#FFFBF3"></rect>
+ <circle cx="23" cy="79" r="4" fill="#a91651"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#271528" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#6835a0"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#271528" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#145895"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#271528" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(394 192)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Helios</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#F8E7CD"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#FFF8ED" d="M0 0H108V108H0Z"></path>
+ <circle fill="#DC791C" cx="75" cy="32" r="21"></circle>
+ <g stroke="#382000" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#EDA331" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#624c2d" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#F8E7CD" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#DC791C" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#382000" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#F8E7CD" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#382000" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#382000">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#382000">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="Inter" fill="#624c2d">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#624c2d" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#EDA331"></rect>
+ <circle cx="120" cy="52" r="4" fill="#EDA331"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="7" fill="#FFF8ED"></rect>
+ <circle cx="23" cy="79" r="4" fill="#EDA331"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#382000" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#EDA331"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#382000" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#EDA331"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#382000" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(770 192)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Jade</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#F7F2E6"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#FFFCF5" d="M0 0H108V108H0Z"></path>
+ <circle fill="#C2A15A" cx="75" cy="32" r="21"></circle>
+ <g stroke="#18382D" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#0F3B2E" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#4B5E52" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#F7F2E6" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#C2A15A" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#18382D" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#F7F2E6" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#18382D" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#18382D">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#18382D">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="Inter" fill="#4B5E52">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#4B5E52" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#C2A15A"></rect>
+ <circle cx="120" cy="52" r="4" fill="#0F3B2E"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="7" fill="#FFFCF5"></rect>
+ <circle cx="23" cy="79" r="4" fill="#0F3B2E"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#18382D" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#0F3B2E"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#18382D" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#0F3B2E"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#18382D" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(18 372)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Monochrome</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#F3F3F3"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#FFFFFF" d="M0 0H108V108H0Z"></path>
+ <circle fill="#909090" cx="75" cy="32" r="21"></circle>
+ <g stroke="#151515" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#161616" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#464646" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#F3F3F3" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#909090" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#151515" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#F3F3F3" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#151515" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#151515">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="IBM Plex Sans" font-weight="700" fill="#151515">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="IBM Plex Sans" fill="#464646">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#464646" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#161616"></rect>
+ <circle cx="120" cy="52" r="4" fill="#161616"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="3" fill="#FFFFFF"></rect>
+ <circle cx="23" cy="79" r="4" fill="#161616"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#151515" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#161616"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#151515" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#161616"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#151515" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(394 372)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Orbis</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#F2E8FF"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#FFFAFF" d="M0 0H108V108H0Z"></path>
+ <circle fill="#7826F3" cx="75" cy="32" r="21"></circle>
+ <g stroke="#2A0F40" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#FF8A24" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#563f6a" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#F2E8FF" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#7826F3" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#2A0F40" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#F2E8FF" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#2A0F40" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#2A0F40">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Inter" font-weight="700" fill="#2A0F40">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="Inter" fill="#563f6a">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#563f6a" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#FF8A24"></rect>
+ <circle cx="120" cy="52" r="4" fill="#FF8A24"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="7" fill="#FFFAFF"></rect>
+ <circle cx="23" cy="79" r="4" fill="#FF8A24"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#2A0F40" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#FF8A24"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#2A0F40" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#FF8A24"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#2A0F40" opacity=".75"></rect></svg></g>
+</g>
+<g transform="translate(770 372)"><text y="24" font-size="21" font-weight="bold" fill="#201527">Parchment</text>
+<g transform="translate(0 36)"><svg width="350" height="130" aria-hidden="true" viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg">
+ <rect width="190" height="100" fill="#F1DFBD"></rect><svg x="10" y="11" width="47" height="47" viewBox="0 0 108 108" aria-hidden="true">
+ <path fill="#FBF0D8" d="M0 0H108V108H0Z"></path>
+ <circle fill="#C29355" cx="75" cy="32" r="21"></circle>
+ <g stroke="#402D20" stroke-width=".6"><path d="M6 12h22"></path><path d="M6 18h17"></path><path d="M6 24h12"></path><path d="M6 30h7"></path></g>
+ <path fill="#733D24" d="M0 62 20 43 28 48 45 29 66 54 76 48 108 63V108H0Z"></path>
+ <path fill="#675443" d="M0 42Q25 62 55 61T108 44V108H0Z"></path>
+ <path fill="#F1DFBD" d="M0 75Q50 58 108 68V108H0Z"></path>
+ <path fill="none" stroke="#C29355" stroke-width="1.3" d="M0 78Q30 66 108 70M0 84Q45 66 108 70"></path>
+ <path fill="#402D20" d="M8 71V62Q8 59 12 59H59Q66 59 72 66L8 71Z"></path>
+ <path fill="#F1DFBD" d="M11 62H58L63 65 11 68Z"></path>
+ <path stroke="#402D20" stroke-width="2" d="M17 61V68M25 61V68M33 61V68M41 61V68M49 61V68"></path>
+ <text x="8" y="100" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5" fill="#402D20">MiiM — 01</text></svg>
+ <text x="65" y="29" font-size="14" font-family="Fraunces" font-weight="700" fill="#402D20">Night Drive</text>
+ <text x="65" y="43" font-size="9" font-family="DM Sans" fill="#675443">Mira West</text>
+ <rect x="65" y="51" width="112" height="3" fill="#675443" opacity=".4"></rect>
+ <rect x="65" y="51" width="55" height="3" fill="#733D24"></rect>
+ <circle cx="120" cy="52" r="4" fill="#733D24"></circle>
+ <rect x="10" y="67" width="170" height="24" rx="3" fill="#FBF0D8"></rect>
+ <circle cx="23" cy="79" r="4" fill="#733D24"></circle><rect x="32" y="77" width="27" height="4" rx="2" fill="#402D20" opacity=".75"></rect><circle cx="78" cy="79" r="4" fill="#733D24"></circle><rect x="87" y="77" width="27" height="4" rx="2" fill="#402D20" opacity=".75"></rect><circle cx="133" cy="79" r="4" fill="#733D24"></circle><rect x="142" y="77" width="27" height="4" rx="2" fill="#402D20" opacity=".75"></rect></svg></g>
+</g>
+</svg>
