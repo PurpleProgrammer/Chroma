@@ -9,7 +9,7 @@ macro_rules! choices {
         pub enum $name { $($choice),+ }
     };
 }
-choices!(Theme, ChromaBloom, Jade, Parchment, Ember, Monochrome, Nebula);
+choices!(Theme, Aurum, Bordeaux, Byzanz, ChromaBloom, Helios, Jade, Monochrome, Orbis, Parchment, Ember, Nebula);
 choices!(Mode, System, Light, Dark);
 choices!(Style, Clear, Studio, Petal);
 choices!(Variant, Standard, Fan);
@@ -165,4 +165,13 @@ fn app_restricts_themes_to_the_export() {
     let app = Project::load(&json.to_string()).unwrap();
     assert_eq!(app.resolve(Some(Theme::Ember)).theme, Theme::Jade);
     assert!(app.theme_tokens(Theme::Ember).is_none());
+}
+
+#[test]
+fn theme_identifiers_round_trip_including_archived_projects() {
+    for id in ["aurum", "bordeaux", "byzanz", "chroma-bloom", "helios", "jade",
+               "monochrome", "orbis", "parchment", "ember", "nebula"] {
+        let theme: Theme = serde_json::from_value(serde_json::json!(id)).unwrap();
+        assert_eq!(serde_json::to_value(theme).unwrap(), serde_json::json!(id));
+    }
 }

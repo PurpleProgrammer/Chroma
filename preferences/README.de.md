@@ -8,7 +8,7 @@
 
 ## Ausprobieren
 
-1. Ein Theme wählen. Die sechs Miniaturen folgen dem ausgewählten Modus. «System» reagiert auch auf Änderungen während der Laufzeit. Ohne dunkle Systempräferenz wird Hell angezeigt.
+1. Ein Theme wählen. Die neun Miniaturen folgen dem ausgewählten Modus. «System» reagiert auch auf Änderungen während der Laufzeit. Ohne dunkle Systempräferenz wird Hell angezeigt.
 2. Klar, Studio oder Blütenblatt wählen. Fächer ist nur bei Chroma Bloom und Blütenblatt verfügbar. Ein Wechsel zu einem anderen Theme oder Stil setzt Fächer auf Standard. Bei der Rückkehr lässt sich Fächer erneut einschalten.
 3. Schrift, Form und Dichte unabhängig einstellen. Zwischen den Album-Tabs wechseln, Herzen markieren oder den WLAN-Schalter bedienen. Diese Beispieldaten bleiben beim Wechsel erhalten und werden beim Neuladen zurückgesetzt.
 4. «Bisheriges Design» zeigt die aktive Einstellung, «Zur Vorschau» wieder den Entwurf. «Verwerfen» stellt die aktive Auswahl wieder her. «Standard laden» ändert nur den Entwurf.
@@ -17,7 +17,7 @@
 
 ## App-Auswahl
 
-Der Konfigurator zeigt alle sechs Themes alphabetisch. Die App erhält standardmässig nur das gewählte Design. Soll sie eine Auswahl anbieten, zuerst das Start-Theme wählen und danach «Weitere Themes für diese App» öffnen. Das Ändern des Start-Themes, Verwerfen und Zurücksetzen löschen die zusätzliche Auswahl. Die internen Theme-Kennungen bleiben stabil.
+Der Konfigurator zeigt alle neun Themes alphabetisch. Die App erhält standardmässig nur das gewählte Design. Soll sie eine Auswahl anbieten, zuerst das Start-Theme wählen und danach «Weitere Themes für diese App» öffnen. Das Ändern des Start-Themes, Verwerfen und Zurücksetzen löschen die zusätzliche Auswahl. Die internen Theme-Kennungen bleiben stabil.
 
 Der Export enthält das v1-Profil und zusätzliche Projektfelder. Für Claude und die App gilt Folgendes.
 
@@ -32,7 +32,7 @@ Der Export enthält das v1-Profil und zusätzliche Projektfelder. Für Claude un
 | Feld | Werte und Verhalten |
 | --- | --- |
 | version | 1 |
-| theme | chroma-bloom, jade, parchment, ember, monochrome, nebula |
+| theme | aurum, bordeaux, byzanz, chroma-bloom, helios, jade, monochrome, orbis, parchment |
 | mode | system, light, dark. Die Auswahl speichern und den effektiven Modus zur Laufzeit bestimmen. |
 | style | clear, studio, petal |
 | variant | standard oder fan. fan erfordert chroma-bloom und petal. |

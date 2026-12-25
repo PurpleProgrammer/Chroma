@@ -36,7 +36,7 @@ def run(folder):
                 'cmd': 'Emulation.setDeviceMetricsOverride',
                 'params': {'width': width, 'height': 960, 'deviceScaleFactor': 1, 'mobile': width < 500}})
             for page, selector, count in [('START', '#swatches i', 6),
-                                          ('Configurator', '#themes .mini', 6),
+                                          ('Configurator', '#themes .mini', 9),
                                           ('Preview', '#files .file', 3)]:
                 request(prefix + '/url', {'url': (folder / (page+'.html')).as_uri()})
                 for lang in ['en', 'de-CH', 'en']:

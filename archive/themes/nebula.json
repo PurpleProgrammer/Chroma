@@ -1,0 +1,29 @@
+{
+  "name": "Nebula",
+  "title": "Inter",
+  "ui": "Inter",
+  "radius": 14,
+  "panel": 18,
+  "colors": {
+    "dark": {
+      "bg": "#090F1F",
+      "panelbg": "#19243B",
+      "fg": "#F5F7FC",
+      "accent": "#159BFF",
+      "alt": "#7655E8",
+      "ink": "#090910",
+      "sel": "#18385c",
+      "muted": "#c1c4cb"
+    },
+    "light": {
+      "bg": "#E9EEFF",
+      "panelbg": "#F9FAFF",
+      "fg": "#111E40",
+      "accent": "#1852C6",
+      "alt": "#8062E1",
+      "ink": "#ffffff",
+      "sel": "#d3ddf5",
+      "muted": "#414c6a"
+    }
+  }
+}

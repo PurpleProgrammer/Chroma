@@ -25,10 +25,10 @@ Die [Designauswahl](preferences/index.de.html) erzeugt mit «Vorschau als JSON h
 | Projektauswahl | Verhalten der App |
 | --- | --- |
 | Nur Jade | Starte mit Jade. Blende die Theme-Auswahl aus. Hell, Dunkel und System bleiben davon unabhängig. |
-| Jade und Ember, Start mit Jade | Zeige Ember und Jade alphabetisch. Starte ohne gespeicherte Wahl mit Jade. |
+| Jade und Helios, Start mit Jade | Zeige Helios und Jade alphabetisch. Starte ohne gespeicherte Wahl mit Jade. |
 | Früher gespeichertes Theme entfällt | Verwende das Start-Theme der neuen Konfiguration. Behalte weiterhin gültige persönliche Einstellungen. |
 
-Implementiere und bündle nur freigegebene Themes. Die sechs [Theme-Definitionen](themes/README.de.md) bilden den Katalog des Konfigurators. In der App genügt die zur Aufgabe passende Darstellungsauswahl. Exportfunktion und Vergleichsansicht bleiben im Konfigurator.
+Implementiere und bündle nur freigegebene Themes. Die neun [Theme-Definitionen](themes/README.de.md) bilden den Katalog des Konfigurators. In der App genügt die zur Aufgabe passende Darstellungsauswahl. Exportfunktion und Vergleichsansicht bleiben im Konfigurator.
 
 ## Vor der Umsetzung · Designentscheidung
 

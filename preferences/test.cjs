@@ -27,7 +27,7 @@ for(const theme of keys)for(const mode of Object.keys(modes))for(const style of 
   cases++
  }
 }
-assert.equal(cases,57)
+assert.equal(cases,84)
 assert.equal(normalize({...defaults,theme:'jade',variant:'fan'}).variant,'standard')
 reset();change('variant','fan');change('shape','precise');change('fontProfile','plex');change('density','compact');change('theme','jade')
 assert.equal(draft.variant,'standard')
@@ -42,7 +42,7 @@ reset();render();assert(dirty());discard();assert.equal(draft.theme,'jade')
 `)
 assert.equal(JSON.parse(stored).theme,'jade')
 run=launch()
-run("assert.equal(active.theme,'jade');assert.equal(active.density,'compact');change('theme','ember')")
+run("assert.equal(active.theme,'jade');assert.equal(active.density,'compact');change('theme','helios')")
 block=true
 const storageError=html.includes('<html lang="de-CH"')?'nicht möglich':'Unable to save'
 run(`assert(apply().includes('${storageError}'));assert.equal(active.theme,'jade');assert(dirty())`)
@@ -53,11 +53,11 @@ stored='{invalid'
 launch()("assert.equal(active.theme,'chroma-bloom');assert(startNote.length)")
 stored='{"version":1,"theme":"invalid","variant":"fan","style":"petal"}'
 launch()("assert.equal(active.variant,'standard');assert(!saved)")
-console.log('57 appearance combinations, OS changes, preview, apply, rollback and storage recovery passed.')
+console.log('84 appearance combinations, OS changes, preview, apply, rollback and storage recovery passed.')
 const testProject=launch()
 testProject(`
-assert.equal(ordered.map(i=>themes[i].name).join(','),'Chroma Bloom,Ember,Jade,Monochrome,Nebula,Parchment')
-assert.equal($('themes').innerHTML.match(/class="tag">[^<]+/g).map(x=>x.split('>')[1]).join(','),'Chroma Bloom,Ember,Jade,Monochrome,Nebula,Parchment')
+assert.equal(ordered.map(i=>themes[i].name).join(','),'Aurum,Bordeaux,Byzanz,Chroma Bloom,Helios,Jade,Monochrome,Orbis,Parchment')
+assert.equal($('themes').innerHTML.match(/class="tag">[^<]+/g).map(x=>x.split('>')[1]).join(','),'Aurum,Bordeaux,Byzanz,Chroma Bloom,Helios,Jade,Monochrome,Orbis,Parchment')
 for(const key of keys){
  change('theme',key)
  render()
@@ -65,7 +65,7 @@ for(const key of keys){
  assert.equal(project().showThemePicker,false)
  assert.equal(Object.keys(project().themeTokens).join(','),key)
  assert.equal(project().themeTokens[key].name,themes[keys.indexOf(key)].name)
- for(let mask=0;mask<64;mask++){
+ for(let mask=0;mask<2**keys.length;mask++){
   const extras=keys.filter((_,i)=>mask&(1<<i))
   const config=buildProject(draft,extras)
   assert.equal(config.allowedThemes.length,new Set([key,...extras]).size)
@@ -78,12 +78,12 @@ reset();change('variant','fan');render()
 $('extra'+keys.indexOf('jade')).checked=true
 assert.equal(project().themeTokens.jade.variant,'standard')
 assert.equal(project().themeTokens['chroma-bloom'].variant,'fan')
-change('theme','ember');render()
-assert.equal(project().allowedThemes.join(','),'ember')
+change('theme','helios');render()
+assert.equal(project().allowedThemes.join(','),'helios')
 assert.equal(active.theme,'chroma-bloom')
-assert.equal(project().theme,'ember')
+assert.equal(project().theme,'helios')
 `)
-console.log('Alphabetical order and 384 project selections passed.')
+console.log('Alphabetical order and 4608 project selections passed.')
 const tokenTest=launch()
 tokenTest(`
 function luminance(hex){
@@ -129,9 +129,16 @@ for(const theme of keys)for(const style of Object.keys(labels))for(const variant
 const pair=buildProject({...defaults,variant:'fan'},['jade'])
 assert.equal(pair.themeTokens.jade.components.feedback.loader.shape,'flower')
 assert.equal(pair.themeTokens['chroma-bloom'].components.feedback.loader.shape,'fan')
-assert.equal(count,1824)
+for(const id of ['aurum','byzanz','helios','orbis']){
+ const p=catalog[id].colors.light
+ assert(ratio(p.textAccent,p.bg)>=4.5,id)
+}
+assert.equal(catalog.orbis.colors.dark.accent,'#FF8A24')
+assert.equal(catalog.orbis.colors.light.accent,'#FF8A24')
+assert.equal(catalog.bordeaux.colors.light.accent,'#8C2119')
+assert.equal(count,2688)
 `)
-console.log('1824 resolved token combinations including focus and Jade slider contrast passed.')
+console.log('2688 resolved token combinations including focus and Jade slider contrast passed.')
 const example=tokenTest("buildProject({...defaults,variant:'fan'},['jade'],'MiiM')")
 const examplePath=__dirname+'/../tokens/example.json'
 if(process.env.CHROMA_UPDATE_EXAMPLE==='1')fs.writeFileSync(examplePath,JSON.stringify(example,null,2)+'\n')
@@ -159,6 +166,6 @@ const component=name=>fs.readFileSync(__dirname+'/../components/'+name+'.html','
 const library=component('library')
 assert(library.includes('.pager button[aria-current="page"]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}'))
 const fields=component('fields')
-const track=fields.split('[data-theme="1"][data-mode="1"] .range input[type=range]{')[1].split('}')[0]
+const track=fields.split('[data-theme="jade"][data-mode="1"] .range input[type=range]{')[1].split('}')[0]
 assert.equal(track.match(/var\(--pct\) 100% no-repeat/g)?.length,2)
 assert(track.includes('var(--alt) 1px calc(100% - 1px)'))

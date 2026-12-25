@@ -8,7 +8,7 @@ Open [the configurator](index.html) locally. If needed, run `python3 -m http.ser
 
 ## Try it
 
-1. Select a theme. All six previews follow the selected mode. System follows the device and defaults to light without a dark preference.
+1. Select a theme. All nine previews follow the selected mode. System follows the device and defaults to light without a dark preference.
 2. Choose Clear, Studio or Petal. Fan is exclusive to Chroma Bloom with Petal. Switching away resets the variant to Standard. Re-enable Fan explicitly when returning.
 3. Set font, shape and density independently. Change tabs, mark favorites or toggle Wi-Fi. Demo state survives appearance changes until reload.
 4. **Previous design** shows active settings. **Go to preview** returns to the draft. Discard restores the active choice. Load defaults changes the draft only.

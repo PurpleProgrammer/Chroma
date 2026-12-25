@@ -9,7 +9,7 @@ Use **Download preview as JSON** in the [configurator](../preferences/index.html
 | File | Contents |
 | --- | --- |
 | [Foundations](../foundations/tokens.json) | Units, spacing, type, shapes, density, input, motion and contrast |
-| [Themes](themes.json) | Six stable IDs, colors by mode, fonts, radii and exceptions |
+| [Themes](themes.json) | Nine stable IDs, colors by mode, fonts, radii and exceptions |
 | [Styles](../components/control-styles.json) | Allowed styles and variants |
 | [Components](components.json) | Shared rules and overrides by style and Fan |
 | [Demo defaults](../preferences/defaults.json) | Initial configurator settings |

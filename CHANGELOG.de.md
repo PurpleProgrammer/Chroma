@@ -2,6 +2,11 @@
 
 # Chroma · Changelog
 
+## 1.1.0 · In Vorbereitung
+
+- Aurum, Bordeaux, Byzanz, Helios und Orbis ergänzen Chroma Bloom, Jade, Monochrome und Parchment.
+- Ember und Nebula bleiben für bestehende Exporte verfügbar. Neue Konfigurationen verwenden die neun aktiven Themes.
+
 ## 1.0.0 · 23. Dezember 2026
 
 Erste stabile Version. [Veröffentlichung und Offline-Paket](https://github.com/PurpleProgrammer/Chroma/releases/tag/v1.0.0)

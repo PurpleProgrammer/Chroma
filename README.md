@@ -7,19 +7,21 @@
 **Chroma gives your apps a shared design language.**  
 Choose which themes each app offers. Light, Dark and System are always available, even with a single theme.
 
-[Themes](#one-view-six-themes) · [Quick start](#quick-start) · [Working with Claude](#working-with-claude) · [Web and Rust](#web-and-rust) · [Changes](#changes)
+[Themes](#one-view-nine-themes) · [Quick start](#quick-start) · [Working with Claude](#working-with-claude) · [Web and Rust](#web-and-rust) · [Changes](#changes)
 
-## One view, six themes
+## One view, nine themes
+
+**1.1.0 preview** · The gallery shows nine themes. The published 1.0.0 kit still contains the original six. To try the preview, download this branch and run `python3 handoff/build.py`. [Theme archive](archive/themes/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/themes-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/readme/themes-light.png">
-  <img alt="Night Train in Chroma Bloom, Ember, Jade, Monochrome, Nebula and Parchment" src="assets/readme/themes-light.png" width="100%">
+  <img alt="Night Train in Aurum, Bordeaux, Byzanz, Chroma Bloom, Helios, Jade, Monochrome, Orbis and Parchment" src="assets/readme/themes-light.png" width="100%">
 </picture>
 
 [Light preview](assets/readme/themes-light.png) · [Dark preview](assets/readme/themes-dark.png) · [Compare themes](themes/)
 
-Choose Jade alone and the app hides the theme picker. Add Ember and the picker offers exactly two themes, Ember and Jade.
+Choose Jade alone and the app hides the theme picker. Add Helios and the picker offers exactly two themes, Helios and Jade.
 
 [Components](components/) · [Foundations](foundations/) · [Logo and banner](assets/brand/)
 
@@ -45,7 +47,7 @@ By default, Claude shows the main view in light and dark modes and waits for a d
 
 [Handoff guide](handoff/) · [Claude instructions](CLAUDE.md) · [Acceptance checklist](handoff/acceptance.md)
 
-**Build from source** — [Download the source](https://github.com/PurpleProgrammer/Chroma/archive/refs/tags/v1.0.0.zip), extract it and run `python3 handoff/build.py` at the repository root with Python 3.9+ and Node.js 22.
+**Build from source** — [Download the main branch](https://github.com/PurpleProgrammer/Chroma/archive/refs/heads/main.zip), extract it and run `python3 handoff/build.py` at the repository root with Python 3.9+ and Node.js 22.
 
 ## Web and Rust
 

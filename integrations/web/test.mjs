@@ -12,7 +12,7 @@ vm.runInContext(html.split('<script>')[1].split('</script>')[0],context)
 const all=vm.runInContext(`keys.flatMap(theme=>Object.keys(labels).flatMap(style=>
   (hasFan({theme,style})?['standard','fan']:['standard']).flatMap(variant=>
     Object.keys(modes).map(mode=>buildProject({...defaults,theme,style,mode,variant})))))`,context)
-assert.equal(all.length,57)
+assert.equal(all.length,84)
 for(const p of all){
   for(const dark of [true,false]){
     const state=resolve(p,{theme:'retired'},{dark,touch:true,reduced:true})
@@ -53,7 +53,7 @@ assert.equal(app.select({theme:'ember'}).theme,'chroma-bloom')
 app.dispose()
 assert.equal(attrs.size,0);assert.deepEqual([...css],[['--ch-text','old']])
 assert(queries.every(q=>!q.fn))
-console.log('114 mode cases, invalid exports, live theme switching and disposal passed')
+console.log('168 mode cases, invalid exports, live theme switching and disposal passed')
 if(process.argv[2]){
  const output=readFileSync(process.argv[2],'utf8')
  const code=output.split('<script type="module">')[1].split('</script>')[0]
@@ -103,4 +103,15 @@ live.dispose()
 assert.deepEqual(css,previousCSS)
 delete custom.appColors.textRole.values.jade.light.selected
 assert.throws(()=>validate(custom))
-console.log('App colours passed for all six themes, both modes, both states and four uses')
+console.log('App colours passed for all nine themes, both modes, both states and four uses')
+
+// Old apps keep their own exported tokens. The picker must not alias their IDs.
+for (const id of ['ember','nebula']) {
+  assert(!all.some(p=>p.theme===id))
+  const legacy=structuredClone(all.find(p=>p.theme==='helios'))
+  legacy.theme=id
+  legacy.allowedThemes=[id]
+  legacy.themeTokens={[id]:legacy.themeTokens.helios}
+  validate(legacy)
+  assert.equal(resolve(legacy,{theme:'byzanz'},{dark:true}).theme,id)
+}

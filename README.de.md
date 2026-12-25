@@ -7,19 +7,21 @@
 **Chroma gibt deinen Apps eine gemeinsame Designsprache.**  
 Du bestimmst pro App, welche Themes zur Auswahl stehen. Hell, Dunkel und System bleiben unabhängig davon wählbar.
 
-[Themes](#eine-ansicht-sechs-themes) · [Schnelleinstieg](#schnelleinstieg) · [Mit Claude arbeiten](#mit-claude-arbeiten) · [Web und Rust](#web-und-rust) · [Änderungen](#änderungen)
+[Themes](#eine-ansicht-neun-themes) · [Schnelleinstieg](#schnelleinstieg) · [Mit Claude arbeiten](#mit-claude-arbeiten) · [Web und Rust](#web-und-rust) · [Änderungen](#änderungen)
 
-## Eine Ansicht, sechs Themes
+## Eine Ansicht, neun Themes
+
+**Vorschau 1.1.0** · Die folgenden Bilder zeigen neun Themes. Das veröffentlichte Paket 1.0.0 enthält noch die bisherigen sechs. Für die Vorschau diesen Branch herunterladen und `python3 handoff/build.py` ausführen. [Theme-Archiv](archive/themes/README.de.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/themes-dark.de.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/readme/themes-light.de.png">
-  <img alt="Musikplayer Nachtzug in Chroma Bloom, Ember, Jade, Monochrome, Nebula und Parchment" src="assets/readme/themes-light.de.png" width="100%">
+  <img alt="Musikplayer Nachtzug in Aurum, Bordeaux, Byzanz, Chroma Bloom, Helios, Jade, Monochrome, Orbis und Parchment" src="assets/readme/themes-light.de.png" width="100%">
 </picture>
 
 [Hell vergrössern](assets/readme/themes-light.de.png) · [Dunkel vergrössern](assets/readme/themes-dark.de.png) · [Themes vergleichen](themes/README.de.md)
 
-Wählst du nur Jade, entfällt der Theme-Wechsel in der App. Gibst du zusätzlich Ember frei, erscheinen genau diese beiden Themes zur Auswahl.
+Wählst du nur Jade, entfällt der Theme-Wechsel in der App. Gibst du zusätzlich Helios frei, erscheinen genau diese beiden Themes zur Auswahl.
 
 [Komponenten](components/README.de.md) · [Gestaltungsgrundlagen](foundations/README.de.md) · [Logo und Banner](assets/brand/README.de.md)
 
@@ -45,7 +47,7 @@ Standardmässig zeigt Claude dir zuerst die wichtigste Ansicht in Hell und Dunke
 
 [Anleitung zur Übergabe](handoff/README.de.md) · [Regeln für Claude](CLAUDE.de.md) · [Abnahme](handoff/acceptance.de.md)
 
-**Selbst bauen** — [Quellcode herunterladen](https://github.com/PurpleProgrammer/Chroma/archive/refs/tags/v1.0.0.zip), entpacken und im Projektstamm mit Python ab 3.9 und Node.js 22 `python3 handoff/build.py` ausführen.
+**Selbst bauen** — [Quellcode von main herunterladen](https://github.com/PurpleProgrammer/Chroma/archive/refs/heads/main.zip), entpacken und im Projektstamm mit Python ab 3.9 und Node.js 22 `python3 handoff/build.py` ausführen.
 
 ## Web und Rust
 

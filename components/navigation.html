@@ -162,6 +162,101 @@ article button:focus-visible{outline-offset:-2px}
 <script>
 const themes=[
   {
+    "id": "aurum",
+    "name": "Aurum",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#121212",
+        "panelbg": "#242320",
+        "fg": "#FFF8E6",
+        "accent": "#F1C354",
+        "alt": "#B89553",
+        "sel": "#49402A",
+        "ink": "#090910",
+        "muted": "#cbc5b7"
+      },
+      {
+        "bg": "#F5F1E6",
+        "panelbg": "#FFFDF7",
+        "fg": "#242016",
+        "accent": "#E9B934",
+        "alt": "#9D7120",
+        "sel": "#F6E5B3",
+        "ink": "#090910",
+        "muted": "#524e44",
+        "textAccent": "#704900"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux",
+    "name": "Bordeaux",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#390B0D",
+        "panelbg": "#581414",
+        "fg": "#FFF3E5",
+        "accent": "#FFA474",
+        "alt": "#FFA474",
+        "sel": "#8C2119",
+        "ink": "#3B0909",
+        "selText": "#FFF6EA",
+        "muted": "#d3c0b5"
+      },
+      {
+        "bg": "#F9DFCD",
+        "panelbg": "#FFF6EC",
+        "fg": "#4B1013",
+        "accent": "#8C2119",
+        "alt": "#E9915F",
+        "sel": "#872128",
+        "ink": "#FFFFFF",
+        "selText": "#FFF6EA",
+        "muted": "#713e3c"
+      }
+    ]
+  },
+  {
+    "id": "byzanz",
+    "name": "Byzanz",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#10172B",
+        "panelbg": "#1C2943",
+        "fg": "#FFF6DF",
+        "accent": "#FFD270",
+        "alt": "#C69246",
+        "sel": "#394661",
+        "ink": "#090910",
+        "muted": "#cac5b7"
+      },
+      {
+        "bg": "#ACC9ED",
+        "panelbg": "#DDEBFA",
+        "fg": "#0C2A58",
+        "accent": "#F2BF49",
+        "alt": "#B67814",
+        "sel": "#82AEE3",
+        "ink": "#090910",
+        "muted": "#2f4d79",
+        "textAccent": "#103D79"
+      }
+    ]
+  },
+  {
+    "id": "chroma-bloom",
     "name": "Chroma Bloom",
     "title": "Fraunces",
     "ui": "DM Sans",
@@ -191,6 +286,38 @@ const themes=[
     ]
   },
   {
+    "id": "helios",
+    "name": "Helios",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#201407",
+        "panelbg": "#392309",
+        "fg": "#FFF2D9",
+        "accent": "#EDA839",
+        "alt": "#EC8629",
+        "sel": "#633608",
+        "ink": "#090910",
+        "muted": "#cec1ab"
+      },
+      {
+        "bg": "#F8E7CD",
+        "panelbg": "#FFF8ED",
+        "fg": "#382000",
+        "accent": "#EDA331",
+        "alt": "#DC791C",
+        "sel": "#F1CB88",
+        "ink": "#090910",
+        "muted": "#624c2d",
+        "textAccent": "#7B3904"
+      }
+    ]
+  },
+  {
+    "id": "jade",
     "name": "Jade",
     "title": "Inter",
     "ui": "Inter",
@@ -230,64 +357,7 @@ const themes=[
     ]
   },
   {
-    "name": "Parchment",
-    "title": "Fraunces",
-    "ui": "DM Sans",
-    "radius": 6,
-    "panel": 10,
-    "modes": [
-      {
-        "bg": "#2B2019",
-        "panelbg": "#3A2C21",
-        "fg": "#FAE8C6",
-        "accent": "#EAC184",
-        "alt": "#B68652",
-        "ink": "#090910",
-        "sel": "#584532",
-        "muted": "#ccbca0"
-      },
-      {
-        "bg": "#F1DFBD",
-        "panelbg": "#FBF0D8",
-        "fg": "#402D20",
-        "accent": "#733D24",
-        "alt": "#C29355",
-        "ink": "#ffffff",
-        "sel": "#e4d2b9",
-        "muted": "#675443"
-      }
-    ]
-  },
-  {
-    "name": "Ember",
-    "title": "Inter",
-    "ui": "Inter",
-    "radius": 14,
-    "panel": 18,
-    "modes": [
-      {
-        "bg": "#160E0B",
-        "panelbg": "#281813",
-        "fg": "#FFF7F0",
-        "accent": "#FF8500",
-        "alt": "#FFB347",
-        "ink": "#090910",
-        "sel": "#4d2b10",
-        "muted": "#ccc4be"
-      },
-      {
-        "bg": "#FFF1E6",
-        "panelbg": "#FFFAF5",
-        "fg": "#391B0A",
-        "accent": "#C34600",
-        "alt": "#FF9F30",
-        "ink": "#ffffff",
-        "sel": "#f5dbcb",
-        "muted": "#654a3a"
-      }
-    ]
-  },
-  {
+    "id": "monochrome",
     "name": "Monochrome",
     "title": "IBM Plex Sans",
     "ui": "IBM Plex Sans",
@@ -317,31 +387,69 @@ const themes=[
     ]
   },
   {
-    "name": "Nebula",
+    "id": "orbis",
+    "name": "Orbis",
     "title": "Inter",
     "ui": "Inter",
     "radius": 14,
     "panel": 18,
     "modes": [
       {
-        "bg": "#090F1F",
-        "panelbg": "#19243B",
-        "fg": "#F5F7FC",
-        "accent": "#159BFF",
-        "alt": "#7655E8",
+        "bg": "#100828",
+        "panelbg": "#25144D",
+        "fg": "#FFF6FF",
+        "accent": "#FF8A24",
+        "alt": "#CB84FF",
+        "sel": "#522975",
+        "end": "#080617",
         "ink": "#090910",
-        "sel": "#18385c",
-        "muted": "#c1c4cb"
+        "artAccent": "#CB84FF",
+        "artInk": "#090910",
+        "muted": "#cac2d0"
       },
       {
-        "bg": "#E9EEFF",
-        "panelbg": "#F9FAFF",
-        "fg": "#111E40",
-        "accent": "#1852C6",
-        "alt": "#8062E1",
+        "bg": "#F2E8FF",
+        "panelbg": "#FFFAFF",
+        "fg": "#2A0F40",
+        "accent": "#FF8A24",
+        "alt": "#7826F3",
+        "sel": "#FFE0C2",
+        "end": "#FFF2EC",
+        "ink": "#090910",
+        "artAccent": "#7826F3",
+        "artInk": "#FFFFFF",
+        "muted": "#563f6a",
+        "textAccent": "#5622A0"
+      }
+    ]
+  },
+  {
+    "id": "parchment",
+    "name": "Parchment",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#2B2019",
+        "panelbg": "#3A2C21",
+        "fg": "#FAE8C6",
+        "accent": "#EAC184",
+        "alt": "#B68652",
+        "ink": "#090910",
+        "sel": "#584532",
+        "muted": "#ccbca0"
+      },
+      {
+        "bg": "#F1DFBD",
+        "panelbg": "#FBF0D8",
+        "fg": "#402D20",
+        "accent": "#733D24",
+        "alt": "#C29355",
         "ink": "#ffffff",
-        "sel": "#d3ddf5",
-        "muted": "#414c6a"
+        "sel": "#e4d2b9",
+        "muted": "#675443"
       }
     ]
   }
@@ -422,7 +530,7 @@ function render(){
  board.className=(bloom?'bloom ':'')+($('device').value==='mobile'?'mobile ':'')+(styles.length===1||$('device').value==='wide'?'single':'')
  const vars={...p,line:p.border||p.muted+'55',selText:p.selText||p.fg,r:t.radius+'px',panel:t.panel+'px',body:'400 14px/1.45 "'+t.ui+'",sans-serif',title:'"'+t.title+'",serif'}
  for(const [k,v] of Object.entries(vars))board.style.setProperty('--'+k,v)
- const color=i=>bloom?palette[mode][i%6]:t.name==='Nebula'&&!mode?'#64bdff':p.accent
+ const color=i=>bloom?palette[mode][i%6]:(p.textAccent||p.accent)
  const edge=i=>bloom?color(i):p.alt
  const colors=i=>`style="--key:${color(i)};--edge:${edge(i)}"`
  const {root,album,track,tab}=state,detail=album>=0,deep=track>=0
@@ -504,6 +612,7 @@ document.addEventListener('keydown',e=>{
  }
 })
 $('theme').innerHTML=themes.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('')
+$('theme').value=String(themes.findIndex(t=>t.id==='chroma-bloom'))
 for(const id of ['theme','mode','device','layout','effect'])$(id).onchange=render
 $('reset').onclick=()=>{
  state=first();historyStack=[];fav=new Set([1]);queue=new Set([2]);$('notice').textContent='Music library reset.';render()

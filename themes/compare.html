@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chroma 1.0 · Six themes</title>
+<title>Chroma 1.1 · Nine themes</title>
 <style>
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('../assets/fonts/Inter-400.ttf') format('truetype')}
 @font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url('../assets/fonts/Inter-700.ttf') format('truetype')}
@@ -21,7 +21,19 @@ section{border-top:1px solid #b4aaa1;min-width:0;container-type:inline-size}
 .pair{justify-content:space-between;margin:14px 0}.pair select{max-width:100%;font-weight:700}
 article{background:var(--bg);color:var(--fg);font-family:var(--body);padding:clamp(12px,4cqw,28px);border-radius:var(--panel);font-size:15px;position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 0 0 1px #8882}
 article:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.nebula:before{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--alt) 23%,transparent),transparent 55%)}
+select,option{color:#241829;background:#faf7f0}
+@media(min-width:1200px){main{width:96%;max-width:1450px}#grid:not(:has(.pair)){grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.line strong{font-size:20px}.line button{font-size:14px;padding:6px 10px}}
+.aurum .active,.byzanz .active,.bordeaux .active,.helios .active,.orbis .active{box-shadow:inset 4px 0 var(--alt)}
+.bordeaux .active,.bordeaux .eq{color:#fff6ea;fill:currentColor}
+body:not(.uniform) .bordeaux .art{--alt:#D97245;--panelbg:#FFE7C2;--accent:#9D3024;--ink:#59101A;--bg:#32090D}
+body:not(.uniform) .bordeaux[data-mode="1"] .art{--alt:#EE915F;--accent:#8C2119;--ink:#FFF3DF;--bg:#59101A}
+body:not(.uniform) .helios .art{--alt:#D76B19;--panelbg:#FFD28A;--accent:#EE9A2A;--ink:#402000;--bg:#201407}
+body:not(.uniform) .helios[data-mode="1"] .art{--alt:#E18A36;--panelbg:#FFE1A0;--accent:#F4B14F;--bg:#F8E7CD;--ink:#552604}
+body:not(.uniform) .helios .art path:nth-of-type(3){fill:#DC8424}
+body:not(.uniform) .helios .art path:last-child{stroke:#F8C977}
+body:not(.uniform) .byzanz[data-mode="1"] .art{--alt:#265990;--panelbg:#FFE4A1;--ink:#112E60}
+.orbis{background:linear-gradient(var(--bg),var(--end))}.orbis .art{--alt:#FF8A24;--accent:var(--artAccent);--ink:var(--artInk)}.orbis .active{box-shadow:inset 4px 0 var(--accent)}
+
 .parchment .record{border-bottom:3px double var(--alt);padding-bottom:18px}
 
 .eyebrow,.track,.record,.note{display:flex;align-items:center;gap:12px}
@@ -67,9 +79,9 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 </style>
 <main>
 <div class="chroma-language" role="navigation" aria-label="Language"><strong aria-current="page">English</strong><a hreflang="de-CH" lang="de-CH" href="compare.de.html">Deutsch</a></div>
-<header><strong>Chroma</strong><span>1.0 &nbsp; / &nbsp; Theme selection &nbsp; · &nbsp; Purple Design System</span></header>
-<h1>Six themes for Chroma</h1>
-<p>See all six Chroma themes in light and dark modes. Compare two views or use the same cover throughout. Playback controls are for display only.</p>
+<header><strong>Chroma</strong><span>1.1 &nbsp; / &nbsp; Theme selection &nbsp; · &nbsp; Purple Design System</span></header>
+<h1>Nine themes for Chroma</h1>
+<p>See all nine Chroma themes in light and dark modes. Compare two views or use the same cover throughout. Playback controls are for display only.</p>
 <div class="bar">
 <div class="group"><button id="all">Overview</button><button id="duo">Side by side</button></div>
 <div class="group" id="modes"><button id="dark">Dark</button><button id="light">Light</button></div>
@@ -79,15 +91,302 @@ footer{border-top:1px solid #b4aaa1;margin:36px 0;padding-top:16px}
 <footer><span id="summary" aria-live="polite">No favorites yet</span><span>Selections last until the page reloads.</span></footer>
 </main>
 <script>
-const data=[
-// Name, font, radius, background / surface / text / action / secondary color by mode
-['Chroma Bloom','E',8,'201226 352040 FFF6EB FF9A75 FEC552','FFF4DA FFFBF3 271528 8A164F FBBE32','The banner flower becomes the record label. Apricot or berry red marks the action.'],
-['Jade','A',14,null,null,'Celtic Editorial from Eolas. Forest green and gold trade places between modes.'],
-['Parchment','E',6,'2B2019 3A2C21 FAE8C6 EAC184 B68652','F1DFBD FBF0D8 402D20 733D24 C29355','Natural paper and sepia ink with fine fibers, ruled lines and a narrow fold.'],
-['Ember','A',14,'160E0B 281813 FFF7F0 FF8500 FFB347','FFF1E6 FFFAF5 391B0A C34600 FF9F30','Orange Pulse · A bold action against a warm backdrop.'],
-['Monochrome','B',6,'111111 242424 FAFAFA F5F5F5 969696','F3F3F3 FFFFFF 151515 161616 909090','Light and type alone establish the hierarchy.'],
-['Nebula','A',14,'090F1F 19243B F5F7FC 159BFF 7655E8','E9EEFF F9FAFF 111E40 1852C6 8062E1','MiiM · Blue and violet share the stage.']
+const themes=[
+  {
+    "id": "aurum",
+    "name": "Aurum",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#121212",
+        "panelbg": "#242320",
+        "fg": "#FFF8E6",
+        "accent": "#F1C354",
+        "alt": "#B89553",
+        "sel": "#49402A",
+        "ink": "#090910",
+        "muted": "#cbc5b7"
+      },
+      {
+        "bg": "#F5F1E6",
+        "panelbg": "#FFFDF7",
+        "fg": "#242016",
+        "accent": "#E9B934",
+        "alt": "#9D7120",
+        "sel": "#F6E5B3",
+        "ink": "#090910",
+        "muted": "#524e44",
+        "textAccent": "#704900"
+      }
+    ]
+  },
+  {
+    "id": "bordeaux",
+    "name": "Bordeaux",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#390B0D",
+        "panelbg": "#581414",
+        "fg": "#FFF3E5",
+        "accent": "#FFA474",
+        "alt": "#FFA474",
+        "sel": "#8C2119",
+        "ink": "#3B0909",
+        "selText": "#FFF6EA",
+        "muted": "#d3c0b5"
+      },
+      {
+        "bg": "#F9DFCD",
+        "panelbg": "#FFF6EC",
+        "fg": "#4B1013",
+        "accent": "#8C2119",
+        "alt": "#E9915F",
+        "sel": "#872128",
+        "ink": "#FFFFFF",
+        "selText": "#FFF6EA",
+        "muted": "#713e3c"
+      }
+    ]
+  },
+  {
+    "id": "byzanz",
+    "name": "Byzanz",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#10172B",
+        "panelbg": "#1C2943",
+        "fg": "#FFF6DF",
+        "accent": "#FFD270",
+        "alt": "#C69246",
+        "sel": "#394661",
+        "ink": "#090910",
+        "muted": "#cac5b7"
+      },
+      {
+        "bg": "#ACC9ED",
+        "panelbg": "#DDEBFA",
+        "fg": "#0C2A58",
+        "accent": "#F2BF49",
+        "alt": "#B67814",
+        "sel": "#82AEE3",
+        "ink": "#090910",
+        "muted": "#2f4d79",
+        "textAccent": "#103D79"
+      }
+    ]
+  },
+  {
+    "id": "chroma-bloom",
+    "name": "Chroma Bloom",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 8,
+    "panel": 12,
+    "modes": [
+      {
+        "bg": "#201226",
+        "panelbg": "#352040",
+        "fg": "#FFF6EB",
+        "accent": "#FF9A75",
+        "alt": "#FEC552",
+        "ink": "#090910",
+        "sel": "#573549",
+        "muted": "#cec4c0"
+      },
+      {
+        "bg": "#FFF4DA",
+        "panelbg": "#FFFBF3",
+        "fg": "#271528",
+        "accent": "#8A164F",
+        "alt": "#FBBE32",
+        "ink": "#ffffff",
+        "sel": "#ebd4d7",
+        "muted": "#57464f"
+      }
+    ]
+  },
+  {
+    "id": "helios",
+    "name": "Helios",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#201407",
+        "panelbg": "#392309",
+        "fg": "#FFF2D9",
+        "accent": "#EDA839",
+        "alt": "#EC8629",
+        "sel": "#633608",
+        "ink": "#090910",
+        "muted": "#cec1ab"
+      },
+      {
+        "bg": "#F8E7CD",
+        "panelbg": "#FFF8ED",
+        "fg": "#382000",
+        "accent": "#EDA331",
+        "alt": "#DC791C",
+        "sel": "#F1CB88",
+        "ink": "#090910",
+        "muted": "#624c2d",
+        "textAccent": "#7B3904"
+      }
+    ]
+  },
+  {
+    "id": "jade",
+    "name": "Jade",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#101C17",
+        "panelbg": "#192822",
+        "fg": "#F1EBDD",
+        "accent": "#D7B76E",
+        "alt": "#C2A15A",
+        "ink": "#17291F",
+        "sel": "#294A38",
+        "selText": "#DEF0D8",
+        "muted": "#C5D1C5",
+        "border": "#34463B",
+        "sky": "#22352C",
+        "leaf": "#D7B76E",
+        "shade": "#14231C"
+      },
+      {
+        "bg": "#F7F2E6",
+        "panelbg": "#FFFCF5",
+        "fg": "#18382D",
+        "accent": "#0F3B2E",
+        "alt": "#C2A15A",
+        "ink": "#FFFFFF",
+        "sel": "#DAE8DA",
+        "selText": "#163C2B",
+        "muted": "#4B5E52",
+        "border": "#D9CEBA",
+        "sky": "#F0E9DA",
+        "leaf": "#337153",
+        "shade": "#0F3B2E"
+      }
+    ]
+  },
+  {
+    "id": "monochrome",
+    "name": "Monochrome",
+    "title": "IBM Plex Sans",
+    "ui": "IBM Plex Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#111111",
+        "panelbg": "#242424",
+        "fg": "#FAFAFA",
+        "accent": "#F5F5F5",
+        "alt": "#969696",
+        "ink": "#090910",
+        "sel": "#484848",
+        "muted": "#c7c7c7"
+      },
+      {
+        "bg": "#F3F3F3",
+        "panelbg": "#FFFFFF",
+        "fg": "#151515",
+        "accent": "#161616",
+        "alt": "#909090",
+        "ink": "#ffffff",
+        "sel": "#d7d7d7",
+        "muted": "#464646"
+      }
+    ]
+  },
+  {
+    "id": "orbis",
+    "name": "Orbis",
+    "title": "Inter",
+    "ui": "Inter",
+    "radius": 14,
+    "panel": 18,
+    "modes": [
+      {
+        "bg": "#100828",
+        "panelbg": "#25144D",
+        "fg": "#FFF6FF",
+        "accent": "#FF8A24",
+        "alt": "#CB84FF",
+        "sel": "#522975",
+        "end": "#080617",
+        "ink": "#090910",
+        "artAccent": "#CB84FF",
+        "artInk": "#090910",
+        "muted": "#cac2d0"
+      },
+      {
+        "bg": "#F2E8FF",
+        "panelbg": "#FFFAFF",
+        "fg": "#2A0F40",
+        "accent": "#FF8A24",
+        "alt": "#7826F3",
+        "sel": "#FFE0C2",
+        "end": "#FFF2EC",
+        "ink": "#090910",
+        "artAccent": "#7826F3",
+        "artInk": "#FFFFFF",
+        "muted": "#563f6a",
+        "textAccent": "#5622A0"
+      }
+    ]
+  },
+  {
+    "id": "parchment",
+    "name": "Parchment",
+    "title": "Fraunces",
+    "ui": "DM Sans",
+    "radius": 6,
+    "panel": 10,
+    "modes": [
+      {
+        "bg": "#2B2019",
+        "panelbg": "#3A2C21",
+        "fg": "#FAE8C6",
+        "accent": "#EAC184",
+        "alt": "#B68652",
+        "ink": "#090910",
+        "sel": "#584532",
+        "muted": "#ccbca0"
+      },
+      {
+        "bg": "#F1DFBD",
+        "panelbg": "#FBF0D8",
+        "fg": "#402D20",
+        "accent": "#733D24",
+        "alt": "#C29355",
+        "ink": "#ffffff",
+        "sel": "#e4d2b9",
+        "muted": "#675443"
+      }
+    ]
+  }
 ]
+const descriptions={"aurum": "Onyx · Gold on black and ivory.", "bordeaux": "Cuvée · Deep wine red, apricot and cream.", "byzanz": "Navy and gold with a sky blue light mode.", "chroma-bloom": "A flower in the full Chroma spectrum.", "helios": "Amber and copper on brown and sand.", "jade": "Celtic Editorial · Forest green with gold accents.", "monochrome": "Black, white and neutral grays.", "orbis": "Pulsar Orange · Bright orange on violet.", "parchment": "Sepia ink on textured paper."}
+const data=themes.map(t=>[t.name,({Inter:'A','IBM Plex Sans':'B',Fraunces:'E'})[t.title],t.radius,descriptions[t.id]])
 </script>
 <script>
 const el=id=>document.getElementById(id)
@@ -99,7 +398,7 @@ function petals(cx,cy,r){
 let sameCover=false;function artwork(i){
  if(sameCover)return art.replace('class="art"','class="art" style="--alt:#d8844c;--panelbg:#ffedb1;--accent:#ac4335;--ink:#47243e;--bg:#171d36"')
  if(data[i][0]==='Jade')return art.replace('var(--alt)','var(--sky)').replace('var(--alt)','var(--leaf)').replace('var(--panelbg)','var(--alt)').replace('var(--accent)','var(--sel)').replace('var(--ink)','var(--shade)').replace('var(--bg)','var(--shade)').replace('stroke="var(--accent)"','stroke="var(--fg)"')
- if(i!==0)return art
+ if(data[i][0]!=='Chroma Bloom')return art
  const shape=petals(90,90,84)+'<circle cx="90" cy="90" r="9" fill="#281827"/>'
  return `<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" fill="var(--panelbg)"/>${shape}</svg>`
 }
@@ -112,49 +411,12 @@ const art=`<svg class="art" aria-hidden="true" viewBox="0 0 180 180">
 <path fill="var(--bg)" d="M0 142Q39 126 96 151T180 139V180H0Z"/>
 <path d="M22 180C45 145 153 170 150 143S64 144 75 121Q80 114 115 113" fill="none" stroke="var(--accent)" stroke-width="3"/>
 </svg>`
-const mix=(a,b,v)=>'#'+a.slice(1).match(/../g).map((x,i)=>Math.round(parseInt(x,16)*(1-v)+parseInt(b.slice(1+2*i,3+2*i),16)*v).toString(16).padStart(2,'0')).join('')
-const celtic=[
-  {
-    "bg": "#101C17",
-    "panelbg": "#192822",
-    "fg": "#F1EBDD",
-    "accent": "#D7B76E",
-    "alt": "#C2A15A",
-    "ink": "#17291F",
-    "sel": "#294A38",
-    "selText": "#DEF0D8",
-    "muted": "#C5D1C5",
-    "border": "#34463B",
-    "sky": "#22352C",
-    "leaf": "#D7B76E",
-    "shade": "#14231C"
-  },
-  {
-    "bg": "#F7F2E6",
-    "panelbg": "#FFFCF5",
-    "fg": "#18382D",
-    "accent": "#0F3B2E",
-    "alt": "#C2A15A",
-    "ink": "#FFFFFF",
-    "sel": "#DAE8DA",
-    "selText": "#163C2B",
-    "muted": "#4B5E52",
-    "border": "#D9CEBA",
-    "sky": "#F0E9DA",
-    "leaf": "#337153",
-    "shade": "#0F3B2E"
-  }
-]
-function palette(i,m){
- if(data[i][0]==="Jade")return celtic[m]
- const [bg,panelbg,fg,accent,alt]=data[i][3+m].split(' ').map(x=>'#'+x)
- return {bg,panelbg,fg,accent,alt,ink:m?'#ffffff':'#090910',sel:mix(panelbg,accent,.17),muted:mix(bg,fg,.78)}
-}
+function palette(i,m){return themes[i].modes[m]}
 function study(i,m){
  const [name,profile,r]=data[i], colors=palette(i,m), [title,body]=profiles[profile]
  const style=Object.entries(colors).map(([k,v])=>'--'+k+':'+v).join(';')
  return `<article data-mode="${m}" class="${(name.startsWith('Parchment')?'parchment ':'')+name.toLowerCase().replaceAll(' ','-')}" style="${style};--mode:${m};--body:'${body}',sans-serif;--title:'${title}',serif;--r:${r}px;--panel:${r===6?10:r+4}px">
- <div class="eyebrow"><span>MiiM &nbsp; / &nbsp; ALBUMS</span>${i===0?`<svg aria-hidden="true" width="36" height="36" viewBox="0 0 80 80">${petals(40,40,39)}</svg>`:''}<span>FLAC &nbsp; 24 BIT</span></div>
+ <div class="eyebrow"><span>MiiM &nbsp; / &nbsp; ALBUMS</span>${name==='Chroma Bloom'?`<svg aria-hidden="true" width="36" height="36" viewBox="0 0 80 80">${petals(40,40,39)}</svg>`:''}<span>FLAC &nbsp; 24 BIT</span></div>
  <div class="record">${artwork(i)}<div><h2>Night Train</h2><div class="artist">Elin Roth · 2026 · 3 tracks</div><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0L12 6L2 12Z"/></svg>Play</span></div></div>
  <div class="tracks"><div class="track"><span>01</span>Last Light<span>04:12</span></div>
  <div class="track active"><svg aria-label="Selected" class="eq" viewBox="0 0 20 16"><path d="M1 5H4V12H1ZM6 0H9V16H6ZM11 3H14V14H11ZM16 6H19V11H16Z"/></svg>Over the Pass<span>03:48</span></div>
@@ -174,13 +436,13 @@ function render(){
  el('grid').innerHTML=list.map(([i,m],j)=>{
  const side=j?'right':'left'
  const top=isPair?`<div class="pair"><select id="pick${j}" aria-label="Theme ${side}">${data.map(([n],k)=>`<option value="${k}" ${k===i?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Mode ${side}" id="mode${j}"><option value="0">Dark</option><option value="1" ${m?'selected':''}>Light</option></select></div>`:`<div class="line"><strong><small>${String(i+1).padStart(2,'0')}</small>${data[i][0]}</strong><button data-compare="${i}">Compare</button></div>`
- return `<section>${top}${study(i,m)}<p class="desc">${data[i][5]}</p><div class="actions"><button id="fav${j}" aria-pressed="${stars.has(i)}" data-fav="${i}">${stars.has(i)?'★ Favorite':'☆ Save'}</button>${isPair?'':'<button data-both="'+i+'">Light and dark</button>'}</div></section>`
+ return `<section>${top}${study(i,m)}<p class="desc">${data[i][3]}</p><div class="actions"><button id="fav${j}" aria-pressed="${stars.has(i)}" data-fav="${i}">${stars.has(i)?'★ Favorite':'☆ Save'}</button>${isPair?'':'<button data-both="'+i+'">Light and dark</button>'}</div></section>`
  }).join('')||'<p>Select “Save” in the overview to collect favorites here.</p>'
 }
 function compare(a,b){view='duo';pair=[a,b];render();el('duo').focus();el('duo').scrollIntoView({block:'center'})}
 for(const id of ['all','duo','star'])el(id).onclick=()=>{view=id;render()}
 for(const [i,id] of ['dark','light'].entries())el(id).onclick=()=>{mode=i;render()}
-el('cover').onclick=()=>{sameCover=!sameCover;el('cover').setAttribute('aria-pressed',String(sameCover));render()}
+el('cover').onclick=()=>{sameCover=!sameCover;document.body.classList.toggle('uniform',sameCover);el('cover').setAttribute('aria-pressed',String(sameCover));render()}
 el('grid').onchange=e=>{const id=e.target.id;pair[Number(id.slice(-1))][id.startsWith('mode')?1:0]=Number(e.target.value);render();el(id).focus()}
 el('grid').onclick=e=>{
  const {fav,compare:c,both}=e.target.dataset

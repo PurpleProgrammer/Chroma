@@ -1,5 +1,6 @@
 // No framework, file access or persistence required. The host owns its settings.
-const ids = ['chroma-bloom','ember','jade','monochrome','nebula','parchment']
+// Previously exported apps may still carry their own archived palettes.
+const ids = ["aurum", "bordeaux", "byzanz", "chroma-bloom", "helios", "jade", "monochrome", "orbis", "parchment", "ember", "nebula"]
 const modes = ['light','dark','system']
 const roles = 'canvas panel raised text muted border controlBorder primary onPrimary hover pressed selection onSelection focus success warning error secondary sliderFill'.split(' ')
 const groups = ['controls','fields','navigation','feedback','collections']

@@ -9,7 +9,7 @@ Der [Konfigurator](../preferences/index.de.html) erzeugt mit «Vorschau als JSON
 | Datei | Inhalt |
 | --- | --- |
 | [Grundwerte](../foundations/tokens.json) | Einheiten, Abstände, Schriftrollen, Formen, Dichte, Eingabeprofile, Bewegung und Kontrast |
-| [Themes](themes.json) | Sechs stabile IDs, Farben je Modus, Titel- und UI-Schrift, Radien und Ausnahmen |
+| [Themes](themes.json) | Neun stabile IDs, Farben je Modus, Titel- und UI-Schrift, Radien und Ausnahmen |
 | [Stilwahl](../components/control-styles.json) | Stile, Varianten und zulässige Kombinationen |
 | [Komponenten](components.json) | Gemeinsame Regeln für alle Komponenten, Abweichungen pro Stil und Fächer |
 | [App-Standard der Demo](../preferences/defaults.json) | Startwerte des Konfigurators |

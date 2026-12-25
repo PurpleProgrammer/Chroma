@@ -4,7 +4,7 @@
 
 ## Bedienelemente
 
-Klar (A), Studio (B) und Blütenblatt (C) sind wählbar. Fächer ist die optionale Untervariante von C für Chroma Bloom. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Die sechs Themes bleiben unverändert.
+Klar (A), Studio (B) und Blütenblatt (C) sind wählbar. Fächer ist die optionale Untervariante von C für Chroma Bloom. Alle vier Varianten zeigen Buttons, Schalter, Checkboxen und Radiobuttons für dieselbe Aufgabe in MiiM. Alle neun Themes stehen zur Auswahl.
 
 ![Vereinfachte Gegenüberstellung mit Chroma Bloom im Dunkelmodus](comparison.de.svg)
 
