@@ -287,13 +287,13 @@
         "muted": "#cac2d0"
       },
       "light": {
-        "bg": "#F2E8FF",
-        "panelbg": "#FFFAFF",
+        "bg": "#CBA8FF",
+        "panelbg": "#F4EEFF",
         "fg": "#2A0F40",
         "accent": "#FF8A24",
         "alt": "#7826F3",
         "sel": "#FFE0C2",
-        "end": "#FFF2EC",
+        "end": "#E8DBFF",
         "ink": "#090910",
         "artAccent": "#7826F3",
         "artInk": "#FFFFFF",

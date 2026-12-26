@@ -32,7 +32,8 @@ body:not(.uniform) .helios[data-mode="1"] .art{--alt:#E18A36;--panelbg:#FFE1A0;-
 body:not(.uniform) .helios .art path:nth-of-type(3){fill:#DC8424}
 body:not(.uniform) .helios .art path:last-child{stroke:#F8C977}
 body:not(.uniform) .byzanz[data-mode="1"] .art{--alt:#265990;--panelbg:#FFE4A1;--ink:#112E60}
-.orbis{background:linear-gradient(var(--bg),var(--end))}.orbis .art{--alt:#FF8A24;--accent:var(--artAccent);--ink:var(--artInk)}.orbis .active{box-shadow:inset 4px 0 var(--accent)}
+.orbis{background:linear-gradient(var(--bg),var(--end))}.orbis .art{--alt:#FF8A24;--accent:var(--artAccent);--ink:var(--artInk)}.orbis[data-mode="1"] .art{--bg:#F2E8FF}
+.orbis .active{box-shadow:inset 4px 0 var(--accent)}
 
 .parchment .record{border-bottom:3px double var(--alt);padding-bottom:18px}
 
@@ -339,13 +340,13 @@ const themes=[
         "muted": "#cac2d0"
       },
       {
-        "bg": "#F2E8FF",
-        "panelbg": "#FFFAFF",
+        "bg": "#CBA8FF",
+        "panelbg": "#F4EEFF",
         "fg": "#2A0F40",
         "accent": "#FF8A24",
         "alt": "#7826F3",
         "sel": "#FFE0C2",
-        "end": "#FFF2EC",
+        "end": "#E8DBFF",
         "ink": "#090910",
         "artAccent": "#7826F3",
         "artInk": "#FFFFFF",

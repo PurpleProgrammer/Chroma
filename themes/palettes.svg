@@ -119,8 +119,8 @@
 <rect x="209" y="47" width="62" height="20" fill="#FF8A24"/>
 <rect x="274" y="47" width="62" height="20" fill="#FFF6FF"/>
 </g>
-<g transform="translate(0 120)"><rect width="354" height="80" rx="10" fill="#F2E8FF"/><text x="14" y="32" fill="#2A0F40" font-size="20" font-weight="bold" font-family="Inter, sans-serif">Night Train</text>
-<rect x="14" y="47" width="62" height="20" fill="#FFFAFF"/>
+<g transform="translate(0 120)"><rect width="354" height="80" rx="10" fill="#CBA8FF"/><text x="14" y="32" fill="#2A0F40" font-size="20" font-weight="bold" font-family="Inter, sans-serif">Night Train</text>
+<rect x="14" y="47" width="62" height="20" fill="#F4EEFF"/>
 <rect x="79" y="47" width="62" height="20" fill="#FFE0C2"/>
 <rect x="144" y="47" width="62" height="20" fill="#7826F3"/>
 <rect x="209" y="47" width="62" height="20" fill="#FF8A24"/>
