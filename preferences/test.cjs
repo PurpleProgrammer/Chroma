@@ -68,6 +68,13 @@ for(const key of keys){
  for(let mask=0;mask<2**keys.length;mask++){
   const extras=keys.filter((_,i)=>mask&(1<<i))
   const config=buildProject(draft,extras)
+  for(const id of config.allowedThemes){
+   const entry=config.themeTokens[id]
+   for(const mode of ['light','dark']){
+    assert.deepEqual(entry.colors[mode],catalog[id].colors[mode])
+    assert.equal(entry.roles[mode].canvas,entry.colors[mode].bg)
+   }
+  }
   assert.equal(config.allowedThemes.length,new Set([key,...extras]).size)
   assert.equal(config.allowedThemes.join(','),Object.keys(config.themeTokens).join(','))
   assert.equal(config.showThemePicker,config.allowedThemes.length>1)
@@ -136,6 +143,11 @@ for(const id of ['aurum','byzanz','helios','orbis']){
 assert.equal(catalog.orbis.colors.dark.accent,'#FF8A24')
 assert.equal(catalog.orbis.colors.light.accent,'#FF8A24')
 assert.equal(catalog.bordeaux.colors.light.accent,'#8C2119')
+const orbis=buildProject({...defaults,theme:'orbis'},[]).themeTokens.orbis
+assert.equal(orbis.roles.light.canvas,'#CBA8FF')
+assert.equal(orbis.colors.light.end,'#E8DBFF')
+assert.equal(orbis.roles.light.panel,'#F4EEFF')
+assert.equal(orbis.roles.light.primary,'#FF8A24')
 assert.equal(count,2688)
 `)
 console.log('2688 resolved token combinations including focus and Jade slider contrast passed.')

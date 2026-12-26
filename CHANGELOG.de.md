@@ -2,6 +2,10 @@
 
 # Chroma · Changelog
 
+## In Vorbereitung
+
+- Orbis Hell verwendet den Amethyst-Verlauf und eine lavendelfarbene Listenfläche. Die orangefarbene Aktion und Orbis Dunkel bleiben unverändert.
+
 ## 1.1.0 · 25. Dezember 2026
 
 - Aurum, Bordeaux, Byzanz, Helios und Orbis ergänzen Chroma Bloom, Jade, Monochrome und Parchment.

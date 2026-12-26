@@ -2,6 +2,10 @@
 
 # Chroma changelog
 
+## Unreleased
+
+- Orbis Light now uses the Amethyst gradient and a lavender panel. The orange action and Orbis Dark stay unchanged.
+
 ## 1.1.0 · 25 December 2026
 
 - Aurum, Bordeaux, Byzanz, Helios and Orbis join Chroma Bloom, Jade, Monochrome and Parchment.
