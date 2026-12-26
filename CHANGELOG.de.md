@@ -2,9 +2,10 @@
 
 # Chroma · Changelog
 
-## In Vorbereitung
+## 1.1.1 · 26. Dezember 2026
 
 - Orbis Hell verwendet den Amethyst-Verlauf und eine lavendelfarbene Listenfläche. Die orangefarbene Aktion und Orbis Dunkel bleiben unverändert.
+- Bei beiden JSON-Downloads steht nun, dass jedes gewählte Theme Hell und Dunkel enthält. Der Modus bestimmt die Startansicht. Das JSON-Format bleibt unverändert.
 
 ## 1.1.0 · 25. Dezember 2026
 

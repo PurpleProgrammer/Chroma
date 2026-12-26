@@ -2,7 +2,7 @@
 
 ![Chroma – Purple Design System (PDS)](assets/brand/chroma-banner.png)
 
-[![Chroma tests on main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Chroma 1.1.0](https://img.shields.io/badge/Chroma-1.1.0-7041a5)](https://github.com/PurpleProgrammer/Chroma/releases/tag/v1.1.0)
+[![Chroma tests on main](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml/badge.svg?branch=main)](https://github.com/PurpleProgrammer/Chroma/actions/workflows/chroma.yml) [![Chroma 1.1.1](https://img.shields.io/badge/Chroma-1.1.1-7041a5)](https://github.com/PurpleProgrammer/Chroma/releases/tag/v1.1.1)
 
 **Chroma gives your apps a shared design language.**  
 Choose which themes each app offers. Light, Dark and System are always available, even with a single theme.
@@ -29,7 +29,7 @@ Choose Jade alone and the app hides the theme picker. Add Helios and the picker 
 
 English is the default. Select **Deutsch** on any page for German. The language of the handoff page determines the language of your Claude brief.
 
-[Download the Chroma 1.1.0 offline kit](https://github.com/PurpleProgrammer/Chroma/releases/download/v1.1.0/Chroma_1.1.0_Claude_Handoff.zip)
+[Download the Chroma 1.1.1 offline kit](https://github.com/PurpleProgrammer/Chroma/releases/download/v1.1.1/Chroma_1.1.1_Claude_Handoff.zip)
 
 1. Extract the entire ZIP and open `START.html`.
 2. Select **Configure design**. Enter your app name, choose the initial theme and pick a control style.
@@ -47,7 +47,7 @@ By default, Claude shows the main view in light and dark modes and waits for a d
 
 [Handoff guide](handoff/) · [Claude instructions](CLAUDE.md) · [Acceptance checklist](handoff/acceptance.md)
 
-**Build from source** — [Download the source](https://github.com/PurpleProgrammer/Chroma/archive/refs/tags/v1.1.0.zip), extract it and run `python3 handoff/build.py` at the repository root with Python 3.9+ and Node.js 22.
+**Build from source** — [Download the source](https://github.com/PurpleProgrammer/Chroma/archive/refs/tags/v1.1.1.zip), extract it and run `python3 handoff/build.py` at the repository root with Python 3.9+ and Node.js 22.
 
 ## Web and Rust
 
@@ -59,6 +59,11 @@ Both platforms use the same [design tokens](tokens/). Choose the adapter that ma
 [Integration and tests](integrations/) · [Sample profile](tokens/example.json)
 
 ## Changes
+
+### 1.1.1 · 26 December 2026
+
+- Orbis Light now uses the Amethyst gradient and a lavender panel. The orange action and Orbis Dark stay unchanged.
+- Both JSON download buttons now explain that every selected theme includes Light and Dark. The mode sets the initial appearance. The JSON format is unchanged.
 
 ### 1.1.0 · 25 December 2026
 

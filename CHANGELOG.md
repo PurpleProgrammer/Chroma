@@ -2,9 +2,10 @@
 
 # Chroma changelog
 
-## Unreleased
+## 1.1.1 · 26 December 2026
 
 - Orbis Light now uses the Amethyst gradient and a lavender panel. The orange action and Orbis Dark stay unchanged.
+- Both JSON download buttons now explain that every selected theme includes Light and Dark. The mode sets the initial appearance. The JSON format is unchanged.
 
 ## 1.1.0 · 25 December 2026
 
